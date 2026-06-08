@@ -127,7 +127,7 @@ export default function FarmersPage() {
           <div className="space-y-4">
             {advisories.map((item) => (
               <div key={item.id} className="p-4 rounded-xl bg-white dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 hover:border-green-200 dark:hover:border-green-500/20 transition-colors">
-                <div className="flex items-center gap-3 mb-2">
+                <div className="flex items-center flex-wrap gap-3 mb-2">
                   <Badge color="green">{item.crop}</Badge>
                   <Badge color="slate">{item.season}</Badge>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-auto">{item.district}</span>

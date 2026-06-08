@@ -134,7 +134,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
           ) : officials.length > 0 ? (
             <div className="space-y-4">
               <div className="flex items-start gap-4">
-                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center text-2xl shadow-xl text-white">
+                 <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center text-2xl shadow-xl text-white">
                    {officials[0].role.includes('MP') ? '🏛️' : '⚖️'}
                  </div>
                  <div>

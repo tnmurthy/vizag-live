@@ -84,10 +84,11 @@ export default function TransportPage() {
         {filtered.map(arrival => (
           <CivicCard 
             key={arrival.id} 
-            className="p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group transition-all" 
+            className="p-4 sm:p-6 group transition-all" 
             accentColor={arrival.type === 'train' ? "civic" : "alert"}
           >
-            <div className="flex items-center gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-4 sm:gap-6">
               <div className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl flex flex-col items-center justify-center shadow-sm ${
                 arrival.type === 'train' ? 'bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400' : 'bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 text-amber-600 dark:text-amber-400'
               }`}>
@@ -112,6 +113,7 @@ export default function TransportPage() {
                 {arrival.eta}<span className="text-xs sm:text-sm ml-1 text-slate-500 dark:text-slate-400">MIN</span>
               </p>
             </div>
+              </div>
           </CivicCard>
         ))}
       </div>

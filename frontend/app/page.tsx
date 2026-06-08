@@ -99,7 +99,7 @@ export default function Home() {
           {/* Your Area Consolidated Widget */}
           <CivicCard title="Your Ward Updates" accentColor="civic" className="bg-slate-50/50 dark:bg-white/[0.02]">
             <div className="flex items-center gap-4 pb-4 mb-4 border-b border-slate-100 dark:border-white/5">
-              <div className="w-12 h-12 rounded-full bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-slate-400 flex items-center justify-center">
+              <div className="w-12 h-12 shrink-0 rounded-full bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-slate-400 flex items-center justify-center">
                 <User size={24} />
               </div>
               <div>
