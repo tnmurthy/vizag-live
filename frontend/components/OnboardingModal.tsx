@@ -8,10 +8,32 @@ import Button from "@/components/ui/Button";
 
 const DISTRICS = [
   { id: "all", name: "Andhra Pradesh" },
+  { id: "srikakulam", name: "Srikakulam" },
+  { id: "parvathipuram_manyam", name: "Parvathipuram Manyam" },
+  { id: "vizianagaram", name: "Vizianagaram" },
   { id: "visakhapatnam", name: "Visakhapatnam" },
-  { id: "vijayawada", name: "Vijayawada" },
+  { id: "alluri_sitharama_raju", name: "Alluri Sitharama Raju" },
+  { id: "anakapalli", name: "Anakapalli" },
+  { id: "kakinada", name: "Kakinada" },
+  { id: "east_godavari", name: "East Godavari" },
+  { id: "konaseema", name: "Dr. B.R. Ambedkar Konaseema" },
+  { id: "eluru", name: "Eluru" },
+  { id: "west_godavari", name: "West Godavari" },
+  { id: "ntr", name: "NTR" },
+  { id: "krishna", name: "Krishna" },
+  { id: "palnadu", name: "Palnadu" },
   { id: "guntur", name: "Guntur" },
+  { id: "bapatla", name: "Bapatla" },
+  { id: "prakasam", name: "Prakasam" },
+  { id: "spsr_nellore", name: "SPSR Nellore" },
+  { id: "kurnool", name: "Kurnool" },
+  { id: "nandyal", name: "Nandyal" },
+  { id: "anantapur", name: "Anantapur" },
+  { id: "sri_sathya_sai", name: "Sri Sathya Sai" },
+  { id: "ysr_kadapa", name: "YSR Kadapa" },
+  { id: "annamayya", name: "Annamayya" },
   { id: "tirupati", name: "Tirupati" },
+  { id: "chittoor", name: "Chittoor" },
 ];
 
 const LANGUAGES = [
@@ -118,7 +140,7 @@ export default function OnboardingModal() {
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
                   <MapPin size={12} /> Select District
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto custom-scrollbar pr-1">
                   {DISTRICS.map(district => (
                     <button
                       key={district.id}

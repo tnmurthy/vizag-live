@@ -35,5 +35,5 @@ Run the migration in `supabase/migrations/20260606_v2_init.sql` via the Supabase
 - [x] **Transport Layer**: Live arrival board for Metro and Bus services.
 - [x] **Hyperlocal Alerts**: Geofenced broadcast system for official warnings.
 - [x] **Public Works Tracker**: Milestone-based infrastructure transparency.
-- [x] **District Dashboards**: Aggregated metrics for all 33 districts.
+- [x] **District Dashboards**: Aggregated metrics for all 26 districts.
 

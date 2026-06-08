@@ -12,7 +12,12 @@ def seed_vizag_data():
     )
 
     districts = [
-        "Visakhapatnam", "Anakapalle", "Vizianagaram", "Srikakulam", "Kakinada"
+        "Srikakulam", "Parvathipuram Manyam", "Vizianagaram", "Visakhapatnam", 
+        "Alluri Sitharama Raju", "Anakapalli", "Kakinada", "East Godavari", 
+        "Dr. B.R. Ambedkar Konaseema", "Eluru", "West Godavari", "NTR", 
+        "Krishna", "Palnadu", "Guntur", "Bapatla", "Prakasam", "SPSR Nellore", 
+        "Kurnool", "Nandyal", "Anantapur", "Sri Sathya Sai", "YSR Kadapa", 
+        "Annamayya", "Tirupati", "Chittoor"
     ]
 
     print(f"🌱 Seeding Vizag-centric mock data...")
