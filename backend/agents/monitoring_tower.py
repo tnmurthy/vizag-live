@@ -79,5 +79,5 @@ class MonitoringTower:
 if __name__ == "__main__":
     tower = MonitoringTower()
     # Test audit
-    tower.audit_agent_accuracy("HMWSSB_Scraper", "Reservoir Level: 1785.4 ft")
+    tower.audit_agent_accuracy("GVMC_Scraper", "Reservoir Level: 44.5 ft")
     tower.heart_beat("News_Aggregator", 2)

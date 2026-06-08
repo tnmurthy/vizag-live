@@ -21,7 +21,7 @@ class JobsAgent:
                 company="T-Hub Startup",
                 category="it",
                 salary="₹6L - ₹8L",
-                location="Cyberabad / Hitech City",
+                location="Vizag IT Hill / Madhurawada",
                 match_score=95
             ),
             JobPosting(

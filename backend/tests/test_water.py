@@ -7,7 +7,7 @@ class TestWaterAgent(unittest.TestCase):
         self.agent = WaterAgent()
 
     def test_next_window_calculation(self):
-        area_id = "ghmc-95"
+        area_id = "gvmc-65"
         # Mock schedule: Everyday at 4 PM
         schedules = [
             {"day_of_week": i, "start_time": "16:00:00", "duration_minutes": 120}

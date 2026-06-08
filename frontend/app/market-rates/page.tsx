@@ -80,7 +80,7 @@ export default function MarketRatesPage() {
         <div>
           <h1 className="text-2xl font-black tracking-tight uppercase text-slate-900 dark:text-white">Market Rates</h1>
           <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">
-            Gold • Silver • Fuel • Mandi Commodities — Hyderabad
+            Gold • Silver • Fuel • Mandi Commodities — Visakhapatnam
           </p>
         </div>
       </header>

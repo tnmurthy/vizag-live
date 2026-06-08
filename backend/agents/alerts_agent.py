@@ -56,7 +56,7 @@ class AlertsAgent:
                 type="emergency",
                 severity="critical",
                 title="Heavy Rain Warning",
-                message="Flash flood risk in Jubilee Hills Ward 95. Avoid low-lying areas.",
+                message="Flash flood risk in Gajuwaka Ward 65. Avoid low-lying areas.",
                 is_active=True
             ),
             AreaAlert(

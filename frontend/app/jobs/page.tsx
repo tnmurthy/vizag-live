@@ -12,8 +12,8 @@ export default function JobsPage() {
   useEffect(() => {
     // Mocking API call
     setJobs([
-      { id: 1, title: 'Data Analyst', company: 'Vizag AI Mission (T-AIM)', cat: 'government', salary: '₹8L - ₹12L', match: 95, loc: 'Hyderabad' },
-      { id: 2, title: 'Ward Volunteer', company: 'GHMC', cat: 'government', salary: '₹2.5L - ₹4L', match: 88, loc: selectedArea?.name || 'Local' },
+      { id: 1, title: 'Data Analyst', company: 'Vizag AI Mission', cat: 'government', salary: '₹8L - ₹12L', match: 95, loc: 'Visakhapatnam' },
+      { id: 2, title: 'Ward Volunteer', company: 'GVMC', cat: 'government', salary: '₹2.5L - ₹4L', match: 88, loc: selectedArea?.name || 'Local' },
       { id: 3, title: 'Retail Associate', company: 'Reliance Trends', cat: 'retail', salary: '₹3L - ₹5L', match: 72, loc: selectedArea?.parent || 'Regional' },
     ]);
   }, [selectedArea]);

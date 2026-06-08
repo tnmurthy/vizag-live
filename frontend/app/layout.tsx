@@ -75,7 +75,7 @@ export default function RootLayout({
                <div className="flex items-center gap-6">
                   <Link href="/" className="text-xl font-black tracking-tighter text-slate-900 dark:text-white flex items-center gap-2">
                     <span className="w-8 h-8 rounded bg-vizag-green text-white flex items-center justify-center text-xs">TL</span>
-                    <span className="hidden sm:inline">TELANGANA.LIVE</span>
+                    <span className="hidden sm:inline">VIZAG.LIVE</span>
                   </Link>
                   
                   {/* Desktop Mega-Menu */}

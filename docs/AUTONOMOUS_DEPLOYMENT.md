@@ -6,12 +6,12 @@ This document defines the scheduling matrix for the platform's autonomous agents
 
 | Category | Agent | Target Source | Frequency | Cron Expression | Impact |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Safety** | `RainfallScraper` | TSDPS Sensors | **Every 15 Mins** | `*/15 * * * *` | Triggers immediate flood/rain push alerts. |
-| **Utility** | `PowerScraper` | TSSPDCL Portal | **Every 30 Mins** | `*/30 * * * *` | Updates live grid status and outage ETA. |
-| **Utility** | `HMWSSBScraper` | HMWSSB Portal | **Hourly** | `0 * * * *` | Refreshes water countdowns and reservoir levels. |
-| **Market** | `MandiScraper` | TS Marketing Dept | **Daily (Morning)**| `0 6 * * *` | Updates daily commodity wholesale/retail prices. |
+| **Safety** | `RainfallScraper` | TSDPS Sensors (Vizag) | **Every 15 Mins** | `*/15 * * * *` | Triggers immediate flood/rain push alerts. |
+| **Utility** | `PowerScraper` | APEPDCL Portal | **Every 30 Mins** | `*/30 * * * *` | Updates live grid status and outage ETA. |
+| **Utility** | `GVMCScraper` | GVMC Portal | **Hourly** | `0 * * * *` | Refreshes water countdowns and reservoir levels. |
+| **Market** | `MandiScraper` | AP Marketing Dept | **Daily (Morning)**| `0 6 * * *` | Updates daily commodity wholesale/retail prices. |
 | **Bridge** | `BridgeAgent` | V1 Supabase | **Hourly** | `0 * * * *` | Syncs legacy news/reports to V2 AI engine. |
-| **Accountability**| `TenderScraper` | e-Procurement | **Daily (Midnight)**| `0 0 * * *` | Finds new public works projects in specific wards. |
+| **Accountability**| `TenderScraper` | e-Procurement (AP) | **Daily (Midnight)**| `0 0 * * *` | Finds new public works projects in specific wards. |
 | **Accountability**| `LADFundScraper` | Planning Dept | **Weekly** | `0 0 * * 0` | Updates MLA/MP budget utilization bars. |
 | **Culture** | `PanchangAgent` | Almanac API | **Daily (Midnight)**| `0 0 * * *` | Refreshes Tithi, Nakshatra, and Sunrise data. |
 | **Audit** | `MonitoringTower` | Internal Agents | **Post-Run** | N/A | Triggered internally by `main_ingestion.py` |
@@ -44,7 +44,7 @@ jobs:
           
       - name: Install dependencies
         run: |
-          cd v2/backend
+          cd backend
           pip install -r requirements.txt
           
       - name: Run Master Ingestion Engine
@@ -53,7 +53,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          cd v2/backend
+          cd backend
           python main_ingestion.py
 ```
 

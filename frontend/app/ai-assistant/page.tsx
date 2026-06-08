@@ -92,7 +92,7 @@ export default function AIAssistantPage() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about Rythu Bandhu, power cuts, or water timings..."
+              placeholder="Ask about YSR Rythu Bharosa, power cuts, or water timings..."
               className="flex-grow bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-900 placeholder:text-slate-400"
             />
             <button 

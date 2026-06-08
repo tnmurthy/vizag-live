@@ -23,16 +23,16 @@ class TenderScraper:
         # For this implementation, we simulate the parsed official data structure
         mock_tenders = [
             {
-                "id": "TND-HYD-2026-001",
-                "title": "Renovation of Community Hall in Ward 95",
-                "department": "GHMC - Engineering",
+                "id": "TND-VZG-2026-001",
+                "title": "Renovation of Community Hall in Gajuwaka Ward 65",
+                "department": "GVMC - Engineering",
                 "budget": 2500000,
                 "deadline_days": 15,
                 "desc": "Complete interior and structural renovation of the existing ward community center."
             },
             {
-                "id": "TND-HYD-2026-002",
-                "title": "BT Road Laying - Banjara Hills Ph 3",
+                "id": "TND-VZG-2026-002",
+                "title": "BT Road Laying - Rushikonda Beach Road",
                 "department": "MA&UD - Roads",
                 "budget": 4500000,
                 "deadline_days": 20,
@@ -68,4 +68,4 @@ class TenderScraper:
 
 if __name__ == "__main__":
     scraper = TenderScraper()
-    scraper.scrape_active_tenders("Hyderabad")
+    scraper.scrape_active_tenders("Visakhapatnam")

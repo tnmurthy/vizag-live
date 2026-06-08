@@ -5,7 +5,7 @@ from datetime import datetime
 
 class RainfallScraper:
     """
-    Official Scraper for TSDPS (Vizag State Development Planning Society).
+    Official Scraper for Vizag State Development Planning Society.
     Targets high-precision rainfall data for flood risk management.
     """
     def __init__(self):
@@ -18,12 +18,12 @@ class RainfallScraper:
     def scrape_current_rainfall(self, district_name: str):
         print(f"🌧️ Scraping Rainfall Data for {district_name}...")
         
-        # In production, we'd use requests to parse the TSDPS automated weather station (AWS) data
+        # In production, we'd use requests to parse the automated weather station (AWS) data
         # For this implementation, we simulate the parsed official data structure
         mock_rainfall = [
-            {"ward": "Jubilee Hills", "rainfall_mm": 45.5, "status": "heavy"},
-            {"ward": "Banjara Hills", "rainfall_mm": 22.0, "status": "moderate"},
-            {"ward": "Gachibowli", "rainfall_mm": 8.5, "status": "light"}
+            {"ward": "Gajuwaka", "rainfall_mm": 45.5, "status": "heavy"},
+            {"ward": "Madhurawada", "rainfall_mm": 22.0, "status": "moderate"},
+            {"ward": "Rushikonda", "rainfall_mm": 8.5, "status": "light"}
         ]
         
         for data in mock_rainfall:
@@ -56,4 +56,4 @@ class RainfallScraper:
 
 if __name__ == "__main__":
     scraper = RainfallScraper()
-    scraper.scrape_current_rainfall("Hyderabad")
+    scraper.scrape_current_rainfall("Visakhapatnam")

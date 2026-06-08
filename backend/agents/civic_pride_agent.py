@@ -17,9 +17,9 @@ class BudgetItem(BaseModel):
 class ODOPAgent:
     def get_district_product(self, area_id: str) -> Optional[ODOPItem]:
         # Simulated logic - in real app query odop_data table
-        # Seeded data for Hyderabad and Siddipet
+        # Seeded data for Visakhapatnam and Siddipet
         products = {
-            "Hyderabad": ODOPItem(
+            "Visakhapatnam": ODOPItem(
                 id="1", 
                 product_name="Lac Bangles & Pearls", 
                 category="Handicrafts", 
@@ -35,7 +35,7 @@ class ODOPAgent:
             )
         }
         # In real app, we'd lookup by area_id. For demo, we match by simple name logic if passed.
-        return products.get("Hyderabad") # Default for stub
+        return products.get("Visakhapatnam") # Default for stub
 
 class BudgetAgent:
     def get_budget_breakdown(self, area_id: Optional[str] = None) -> List[BudgetItem]:

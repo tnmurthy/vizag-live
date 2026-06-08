@@ -13,7 +13,7 @@ class TestNewsAgent(unittest.TestCase):
         agent = NewsAgent()
         title = "Pipeline leak causes water shortage in Gachibowli"
         content = "A major pipeline burst near DLF has disrupted supply for 48 hours."
-        district = "Hyderabad"
+        district = "Visakhapatnam"
         
         classification = agent.classify_article(title, content, district)
         

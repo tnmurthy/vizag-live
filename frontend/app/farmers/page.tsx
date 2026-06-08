@@ -43,12 +43,12 @@ export default function FarmersPage() {
           const data = await agriRes.json();
           setAdvisories(data);
         } else {
-          // Fallback advisory data
+          // Fallback advisory data for AP/Vizag
           setAdvisories([
-            { id: '1', crop: 'Paddy (Kharif)', season: 'Kharif 2026', advisory: 'Pre-monsoon land preparation recommended. Apply basal dose of DAP at 100 kg/ha.', district: 'Nalgonda' },
-            { id: '2', crop: 'Cotton', season: 'Kharif 2026', advisory: 'Bt cotton seed availability confirmed. Sowing window: June 15 - July 15 for optimal yield.', district: 'Adilabad' },
-            { id: '3', crop: 'Maize', season: 'Kharif 2026', advisory: 'Seed treatment with Thiram @ 3g/kg recommended. Ensure proper spacing of 60x20 cm.', district: 'Karimnagar' },
-            { id: '4', crop: 'Red Gram (Tur)', season: 'Kharif 2026', advisory: 'Intercrop with sorghum for better land utilization. Apply Rhizobium culture before sowing.', district: 'Mahbubnagar' },
+            { id: '1', crop: 'Paddy (Kharif)', season: 'Kharif 2026', advisory: 'Pre-monsoon land preparation recommended. Apply basal dose of DAP at 100 kg/ha.', district: 'Visakhapatnam' },
+            { id: '2', crop: 'Sugar Cane', season: 'Kharif 2026', advisory: 'Anakapalle market rates for Jaggery are rising. Ensure timely harvest and transport.', district: 'Anakapalle' },
+            { id: '3', crop: 'Maize', season: 'Kharif 2026', advisory: 'Seed treatment with Thiram @ 3g/kg recommended. Ensure proper spacing of 60x20 cm.', district: 'Vizianagaram' },
+            { id: '4', crop: 'Groundnut', season: 'Kharif 2026', advisory: 'Apply Gypsum @ 500 kg/ha at the time of pegging for better pod development.', district: 'Srikakulam' },
           ]);
         }
 
@@ -69,7 +69,7 @@ export default function FarmersPage() {
     new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(val);
 
   const quickLinks = [
-    { name: 'Rythu Bandhu', desc: '₹10,000/acre input support', href: '/schemes', icon: Sprout, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
+    { name: 'YSR Rythu Bharosa', desc: '₹13,500/year input support', href: '/schemes', icon: Sprout, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
     { name: 'Mandi Prices', desc: 'Live commodity rates', href: '/market-rates', icon: BarChart3, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-500/10' },
     { name: 'Weather Alerts', desc: 'IMD forecasts & rainfall', href: '/news', icon: CloudRain, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-500/10' },
     { name: 'Water Status', desc: 'Irrigation & supply', href: '/water', icon: Droplets, color: 'text-cyan-500', bg: 'bg-cyan-50 dark:bg-cyan-500/10' },
@@ -172,8 +172,8 @@ export default function FarmersPage() {
       <CivicCard title="Active Farmer Schemes" accentColor="blue">
         <div className="space-y-3">
           {[
-            { name: 'Rythu Bandhu', benefit: '₹10,000/acre per season', status: 'Active' },
-            { name: 'Rythu Bima', benefit: 'Life insurance cover of ₹5 lakh', status: 'Active' },
+            { name: 'YSR Rythu Bharosa', benefit: '₹13,500/year', status: 'Active' },
+            { name: 'YSR Bima', benefit: 'Life insurance cover of ₹5 lakh', status: 'Active' },
             { name: 'PM-KISAN', benefit: '₹6,000/year in 3 instalments', status: 'Active' },
             { name: 'Crop Insurance (PMFBY)', benefit: 'Premium subsidy for Kharif crops', status: 'Enrollment Open' },
           ].map((scheme, i) => (

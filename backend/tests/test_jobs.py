@@ -6,7 +6,7 @@ class TestJobsAgent(unittest.TestCase):
         self.agent = JobsAgent()
 
     def test_job_matching_logic(self):
-        area_id = "ghmc-95"
+        area_id = "gvmc-65"
         user_prefs = {"category": "it"}
         jobs = self.agent.get_matched_jobs(area_id, user_prefs)
         
@@ -16,7 +16,7 @@ class TestJobsAgent(unittest.TestCase):
         self.assertGreaterEqual(it_jobs[0].match_score, 90)
 
     def test_local_job_prioritization(self):
-        area_id = "ghmc-95"
+        area_id = "gvmc-65"
         jobs = self.agent.get_matched_jobs(area_id, {})
         
         # Verify local job is present

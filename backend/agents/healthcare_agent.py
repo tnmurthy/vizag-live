@@ -15,18 +15,18 @@ class HealthcareAgent:
         return [
             HealthFacility(
                 id="H-01",
-                name="Jubilee Hills Basthi Dawakhana",
+                name="Gajuwaka Wellness Center",
                 type="Basthi Dawakhana",
-                address="Near Road No 45, Jubilee Hills",
-                phone="040-12345678",
+                address="Near Sector 4, Gajuwaka",
+                phone="0891-1234567",
                 timings="09:00 AM - 04:00 PM"
             ),
             HealthFacility(
                 id="H-02",
-                name="Banjara Hills Wellness Center",
+                name="Madhurawada Health Point",
                 type="Wellness Center",
-                address="Lane 12, Banjara Hills",
-                phone="040-87654321",
+                address="Near IT Hill No 1, Madhurawada",
+                phone="0891-8765432",
                 timings="08:00 AM - 08:00 PM"
             )
         ]

@@ -144,7 +144,7 @@ async def get_market_rates(market: Optional[str] = None):
     return res.data
 
 @router.get("/pulse/rates/daily")
-async def get_daily_rates(city: str = "Hyderabad"):
+async def get_daily_rates(city: str = "Visakhapatnam"):
     from supabase import create_client
     from core.config import settings
     sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
@@ -209,7 +209,7 @@ async def chat_with_ai(request: QueryRequest):
 async def get_works_summary(area_id: str):
     projects = [
         {
-            "id": "flyover-jubilee", "title": "Jubilee Hills Flyover Ext", "status": "in_progress",
+            "id": "flyover-gajuwaka", "title": "Gajuwaka Flyover Construction", "status": "in_progress",
             "total_budget": 150000000, "spent_budget": 85000000,
             "milestones": [{"label": "Foundation", "status": "completed"}, {"label": "Pillars", "status": "completed"}]
         }
@@ -219,7 +219,7 @@ async def get_works_summary(area_id: str):
 
 @router.post("/schemes/check", response_model=List[SchemeEligibility])
 async def check_schemes(user_profile: dict):
-    schemes = [{"id": "rythu-bandhu", "benefits": "₹10,000 per acre", "eligibility_json": {"occupation": "farmer"}}]
+    schemes = [{"id": "ysr-rythu-bharosa", "benefits": "₹13,500 per year", "eligibility_json": {"occupation": "farmer"}}]
     agent = SchemesAgent()
     return agent.evaluate_eligibility(user_profile, schemes)
 
@@ -251,4 +251,3 @@ async def get_officials(area_id: str):
         query = query.eq("area_id", area_id)
     res = query.execute()
     return res.data
-

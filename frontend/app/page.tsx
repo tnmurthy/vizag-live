@@ -113,7 +113,7 @@ export default function Home() {
                <CitizenPollWidget />
             </div>
             
-            <Link href={`/${selectedArea?.slug || 'hyderabad'}`} className="block text-center w-full py-2.5 rounded-lg bg-slate-900 dark:bg-white/10 text-white text-xs font-bold uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-white/20 transition-colors">
+            <Link href={`/${selectedArea?.slug || 'visakhapatnam'}`} className="block text-center w-full py-2.5 rounded-lg bg-slate-900 dark:bg-white/10 text-white text-xs font-bold uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-white/20 transition-colors">
               Full District Dashboard
             </Link>
           </CivicCard>
@@ -134,8 +134,8 @@ export default function Home() {
              {showMap && (
                <div className="h-64 sm:h-80 w-full animate-in slide-in-from-top-4 duration-300">
                  <CivicMap points={[
-                    { id: '1', lat: 17.4326, lng: 78.4071, title: 'Jubilee Hills Mee Seva', type: 'meeseva' },
-                    { id: '2', lat: 17.4165, lng: 78.4446, title: 'Ward 95 Drainage Work', type: 'work' },
+                    { id: '1', lat: 17.6868, lng: 83.2185, title: 'GVMC Office', type: 'meeseva' },
+                    { id: '2', lat: 17.6800, lng: 83.2000, title: 'Ward 65 Pipeline Work', type: 'work' },
                  ]} />
                </div>
              )}

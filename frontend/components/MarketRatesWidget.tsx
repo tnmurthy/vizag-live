@@ -10,7 +10,7 @@ export default function MarketRatesWidget() {
   useEffect(() => {
     const fetchRates = async () => {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/rates/daily?city=Hyderabad`);
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/rates/daily?city=Visakhapatnam`);
         const data = await res.json();
         setRates(data);
       } catch (error) {
@@ -44,14 +44,14 @@ export default function MarketRatesWidget() {
             <div className="flex justify-between items-center py-2 border-b border-slate-50">
                <div className="flex items-center gap-2">
                   <span className="text-xs">⛽</span>
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Petrol (Hyd)</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Petrol (Vizag)</span>
                </div>
                <span className="text-sm font-mono font-black text-slate-900">₹{rates?.fuel?.petrol_price || '109.66'}</span>
             </div>
             <div className="flex justify-between items-center py-2">
                <div className="flex items-center gap-2">
                   <span className="text-xs">🚚</span>
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Diesel (Hyd)</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Diesel (Vizag)</span>
                </div>
                <span className="text-sm font-mono font-black text-slate-900">₹{rates?.fuel?.diesel_price || '97.82'}</span>
             </div>

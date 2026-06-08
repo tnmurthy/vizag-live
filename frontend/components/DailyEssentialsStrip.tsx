@@ -11,7 +11,7 @@ export default function DailyEssentialsStrip() {
     const fetchRates = async () => {
       try {
         const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
-        const response = await fetch(`${backendUrl}/api/v2/civic/pulse/rates/daily?city=Hyderabad`);
+        const response = await fetch(`${backendUrl}/api/v2/civic/pulse/rates/daily?city=Visakhapatnam`);
         if (!response.ok) throw new Error('Failed to fetch daily rates');
         const data = await response.json();
         

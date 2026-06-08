@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 // Mock data based on v1 stories
 const districts = [
-  { id: 1, name: "Hyderabad", image: "https://picsum.photos/seed/hyd/200/200", hasUnseen: true },
+  { id: 1, name: "Visakhapatnam", image: "https://picsum.photos/seed/viz/200/200", hasUnseen: true },
   { id: 2, name: "Warangal", image: "https://picsum.photos/seed/war/200/200", hasUnseen: true },
   { id: 3, name: "Karimnagar", image: "https://picsum.photos/seed/kar/200/200", hasUnseen: false },
   { id: 4, name: "Nizamabad", image: "https://picsum.photos/seed/niz/200/200", hasUnseen: false },

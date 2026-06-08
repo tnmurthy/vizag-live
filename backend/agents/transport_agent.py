@@ -19,7 +19,7 @@ class TransportAgent:
                 id="M-101",
                 type="metro",
                 route="Blue Line",
-                station="Jubilee Hills Check Post",
+                station="RTC Complex / Dwaraka Nagar",
                 eta_minutes=4,
                 status="On-time",
                 platform="1"

@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="text-xl font-black tracking-tighter text-white flex items-center gap-2 mb-4">
               <span className="w-8 h-8 rounded bg-vizag-green text-white flex items-center justify-center text-xs">TL</span>
-              TELANGANA.LIVE
+              VIZAG.LIVE
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed mb-4">
               The official hyper-local civic intelligence portal for Vizag citizens. Real-time data, news, and services.

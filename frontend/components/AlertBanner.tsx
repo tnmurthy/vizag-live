@@ -17,7 +17,7 @@ export default function AlertBanner() {
       id: 'A-101',
       severity: 'critical',
       title: 'HEAVY RAIN WARNING',
-      message: `Flash flood risk in ${selectedArea?.name || 'GHMC area'}. Avoid low-lying areas.`,
+      message: `Flash flood risk in ${selectedArea?.name || 'GVMC area'}. Avoid low-lying areas.`,
       is_active: true
     };
     

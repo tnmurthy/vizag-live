@@ -16,5 +16,5 @@ class EmergencyAgent:
         return [
             Contact(id="1", category="medical", name="Ambulance", phone="108", is_local=False),
             Contact(id="2", category="police", name="Police Control Room", phone="100", is_local=False),
-            Contact(id="3", category="medical", name="Jubilee Hills Clinic", phone="040-23456789", is_local=True),
+            Contact(id="3", category="medical", name="Vizag City Clinic", phone="0891-2345678", is_local=True),
         ]

@@ -63,7 +63,7 @@ export default function PowerPage() {
         </h2>
         <p className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest max-w-md">
           {isNormal 
-            ? 'TSSPDCL reports stable power supply in your zone.' 
+            ? 'APEPDCL reports stable power supply in your zone.' 
             : 'Unscheduled interruption reported in local sub-station.'}
         </p>
       </CivicCard>

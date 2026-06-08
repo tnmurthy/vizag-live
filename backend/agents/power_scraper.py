@@ -6,33 +6,34 @@ from datetime import datetime, timedelta
 
 class PowerScraper:
     """
-    Official Scraper for TSSPDCL (Vizag State Southern Power Distribution).
-    Targets real-time outage alerts and planned maintenance.
+    Official Scraper for APEPDCL (Eastern Power Distribution Company of AP).
+    Targets real-time outage alerts and planned maintenance for Vizag and surroundings.
     """
     def __init__(self):
-        self.url = "https://www.tssouthernpower.com/"
+        self.url = "https://www.apeasternpower.com/"
         self.supabase: Client = create_client(
             os.environ.get("SUPABASE_URL"),
             os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
         )
 
     def scrape_active_outages(self, district_name: str):
-        print(f"⚡ Scraping Active Power Outages for {district_name}...")
+        print(f"⚡ Scraping Active Power Outages for {district_name} (APEPDCL)...")
         
-        # In production, we'd use requests to parse the dynamic outage map/table
-        # For this implementation, we simulate the parsed official data structure
+        # In production, we'd use requests to parse APEPDCL's outage dashboard
+        # For this implementation, we simulate Vizag-specific maintenance
         mock_outages = [
             {
                 "type": "unplanned",
                 "status": "active",
-                "reason": "Transformer failure near Sector 4",
-                "affected_customers": 120,
-                "eta_restoration_minutes": 90
+                "reason": "Line fault due to coastal winds in Bheemili",
+                "affected_customers": 450,
+                "eta_restoration_minutes": 120
             }
         ]
         
         area_res = self.supabase.table("areas").select("id").eq("name", district_name).execute()
         if not area_res.data:
+            print(f"  ⚠️ District '{district_name}' not found.")
             return
             
         area_id = area_res.data[0]["id"]
@@ -50,21 +51,21 @@ class PowerScraper:
             
             try:
                 self.supabase.table("power_outages").insert(payload).execute()
-                print(f"  ✅ Logged {outage['type']} outage for {district_name}")
+                print(f"  ✅ Logged {outage['type']} outage for {district_name} (Vizag)")
             except Exception as e:
                 print(f"  ❌ Error logging outage: {e}")
 
     def scrape_planned_maintenance(self, district_name: str):
-        print(f"⚡ Scraping Planned Maintenance for {district_name}...")
+        print(f"⚡ Scraping Planned Maintenance for {district_name} (APEPDCL)...")
         
-        # Simulated data from official maintenance schedule
+        # Simulated data from APEPDCL's scheduled maintenance portal
         mock_planned = [
             {
                 "type": "planned",
                 "status": "active",
-                "reason": "Grid upgrade work",
-                "start_time": (datetime.now() + timedelta(days=1)).replace(hour=10, minute=0).isoformat(),
-                "expected_restoration": (datetime.now() + timedelta(days=1)).replace(hour=14, minute=0).isoformat()
+                "reason": "Substation maintenance in Gajuwaka",
+                "start_time": (datetime.now() + timedelta(days=1)).replace(hour=8, minute=0).isoformat(),
+                "expected_restoration": (datetime.now() + timedelta(days=1)).replace(hour=12, minute=0).isoformat()
             }
         ]
         
@@ -90,5 +91,6 @@ class PowerScraper:
 
 if __name__ == "__main__":
     scraper = PowerScraper()
-    scraper.scrape_active_outages("Hyderabad")
-    scraper.scrape_planned_maintenance("Hyderabad")
+    # Testing with Vizag district seeded in migration
+    scraper.scrape_active_outages("Visakhapatnam")
+    scraper.scrape_planned_maintenance("Visakhapatnam")

@@ -7,7 +7,7 @@ export default function PowerTariffWidget() {
   const [units, setUnits] = useState(100);
 
   const calculateBill = (u: number) => {
-    // Simplified TSSPDCL Domestic LT-I Category
+    // Simplified APEPDCL Domestic LT-I Category
     if (u <= 50) return u * 1.45;
     if (u <= 100) return (50 * 1.45) + (u - 50) * 2.60;
     if (u <= 200) return (50 * 1.45) + (50 * 2.60) + (u - 100) * 4.30;
@@ -33,7 +33,7 @@ export default function PowerTariffWidget() {
         </div>
         
         <div className="p-3 rounded-lg bg-blue-50 border border-blue-100 text-[10px] font-bold text-blue-800 uppercase tracking-tight leading-relaxed">
-           Estimate based on <span className="underline">TSSPDCL LT-I (Domestic)</span> slab rates. Fixed charges & taxes extra.
+           Estimate based on <span className="underline">APEPDCL LT-I (Domestic)</span> slab rates. Fixed charges & taxes extra.
         </div>
       </div>
     </CivicCard>

@@ -16,20 +16,20 @@ class MeeSevaAgent:
         return [
             MeeSevaCenter(
                 id="M-01",
-                name="Jubilee Hills Mee Seva",
-                address="Plot 45, Road No 36, Jubilee Hills",
-                phone="040-23456789",
-                lat=17.4326,
-                lng=78.4071,
+                name="Gajuwaka Mee Seva",
+                address="Sector 2, Gajuwaka Main Road",
+                phone="0891-2345678",
+                lat=17.6800,
+                lng=83.2000,
                 services=["Aadhar", "Income", "Caste", "Passport"]
             ),
             MeeSevaCenter(
                 id="M-02",
-                name="Banjara Hills Service Point",
-                address="Road No 12, Banjara Hills",
-                phone="040-98765432",
-                lat=17.4165,
-                lng=78.4446,
+                name="Madhurawada Service Point",
+                address="Near Rama Naidu Studio, Madhurawada",
+                phone="0891-9876543",
+                lat=17.7800,
+                lng=83.3500,
                 services=["Property Tax", "Driving License"]
             )
         ]

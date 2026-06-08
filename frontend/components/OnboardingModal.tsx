@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 
 const DISTRICS = [
   { id: "all", name: "Vizag State" },
-  { id: "hyderabad", name: "Hyderabad" },
+  { id: "visakhapatnam", name: "Visakhapatnam" },
   { id: "warangal", name: "Warangal" },
   { id: "karimnagar", name: "Karimnagar" },
   { id: "nizamabad", name: "Nizamabad" },

@@ -152,7 +152,7 @@ export default function PublicWorksPage() {
            <h2 className="text-sm font-black uppercase tracking-widest text-slate-500">Upcoming Tenders & Planned Works</h2>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
-                { id: 'TND-01', title: 'Community Hall Renovation', dept: 'GHMC Engineering', budget: '₹25 L', deadline: '15 Days' },
+                { id: 'TND-01', title: 'Community Hall Renovation', dept: 'GVMC Engineering', budget: '₹25 L', deadline: '15 Days' },
                 { id: 'TND-02', title: 'Smart Street Lighting Ph III', dept: 'MA&UD', budget: '₹1.8 Cr', deadline: '22 Days' }
               ].map(tender => (
                 <CivicCard key={tender.id} className="p-5 bg-white border-dashed" accentColor="blue">

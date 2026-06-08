@@ -35,7 +35,7 @@ export default function HomepageNewsFeed() {
             id: 'mock1',
             category: 'civic',
             published_at: new Date().toISOString(),
-            title: 'New infrastructure model launched for Greater Hyderabad',
+            title: 'New infrastructure model launched for Greater Visakhapatnam',
             content: 'The state government announced a revolutionary shift towards transparency in public works, introducing a blockchain-based tracking system for all road repairs.',
             ai_relevance_score: 92,
             is_verified: true,

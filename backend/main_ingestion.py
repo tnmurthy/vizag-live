@@ -1,69 +1,58 @@
-import time
 import os
+import time
 from datetime import datetime
-from dotenv import load_dotenv
-
-# Import all agents
-from agents.hmwssb_scraper import HMWSSBScraper
-from agents.mandi_scraper import MandiScraper
+from agents.gvmc_scraper import GVMCScraper
 from agents.power_scraper import PowerScraper
-from agents.lad_fund_scraper import LADFundScraper
+from agents.mandi_scraper import MandiScraper
+from agents.news_agent import NewsAgent
 from agents.tender_scraper import TenderScraper
 from agents.rainfall_scraper import RainfallScraper
-from agents.bridge_agent import BridgeAgent
 from agents.monitoring_tower import MonitoringTower
 
-# Load environment
-load_dotenv('.env')
-
-class IngestionEngine:
+class MainIngestion:
+    """
+    Orchestrates all agents to perform scheduled data ingestion.
+    """
     def __init__(self):
-        self.sentry = MonitoringTower()
-        self.bridge = BridgeAgent()
-        
+        self.tower = MonitoringTower()
+
     def run_all(self):
-        print(f"🚀 [{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Pulse Ingestion Cycle Started")
+        print(f"🚀 Starting Global Ingestion Cycle: {datetime.now()}")
         
-        # 1. Sync Legacy Data (Bridge)
-        self._execute_agent("Bridge_Agent", self.bridge.sync_news)
-        self._execute_agent("Bridge_Agent_Reports", self.bridge.sync_reports)
-
-        # 2. Run Scrapers
-        hmwssb = HMWSSBScraper()
-        self._execute_agent("HMWSSB_Scraper", hmwssb.scrape_reservoir_levels)
-        self._execute_agent("HMWSSB_Timings", lambda: hmwssb.scrape_supply_timings("Hyderabad"))
-
-        mandi = MandiScraper()
-        self._execute_agent("Mandi_Scraper", mandi.scrape_daily_prices)
+        # 1. Utility Scrapers
+        gvmc = GVMCScraper()
+        self._execute_agent("GVMC_Scraper", gvmc.scrape_reservoir_levels)
+        self._execute_agent("GVMC_Timings", lambda: gvmc.scrape_supply_timings("Visakhapatnam"))
 
         power = PowerScraper()
-        self._execute_agent("Power_Outage_Scraper", lambda: power.scrape_active_outages("Hyderabad"))
+        self._execute_agent("Power_Outage_Scraper", lambda: power.scrape_active_outages("Visakhapatnam"))
+        
+        # 2. Market & News
+        mandi = MandiScraper()
+        self._execute_agent("Mandi_Scraper", mandi.scrape_daily_prices)
+        
+        news = NewsAgent()
+        self._execute_agent("News_Discovery_Agent", news.discover_news)
 
+        # 3. Governance & Safety
         tender = TenderScraper()
-        self._execute_agent("Tender_Scraper", lambda: tender.scrape_active_tenders("Hyderabad"))
-
+        self._execute_agent("Tender_Scraper", lambda: tender.scrape_active_tenders("Visakhapatnam"))
+        
         rainfall = RainfallScraper()
-        self._execute_agent("Rainfall_Safety_Agent", lambda: rainfall.scrape_current_rainfall("Hyderabad"))
+        self._execute_agent("Rainfall_Safety_Agent", lambda: rainfall.scrape_current_rainfall("Visakhapatnam"))
 
-        lad = LADFundScraper()
-        self._execute_agent("LAD_Fund_Tracker", lad.scrape_lad_utilization)
-
-        print(f"✨ [{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Pulse Ingestion Cycle Complete.")
+        print(f"🏁 Ingestion Cycle Complete: {datetime.now()}")
 
     def _execute_agent(self, name, func):
-        start_time = time.time()
         try:
-            print(f"  → Running {name}...")
+            start_time = time.time()
             func()
-            latency = int(time.time() - start_time)
-            self.sentry.heart_beat(name, latency)
-            # Perform AI Accuracy Audit on result (Simplified for demo)
-            self.sentry.audit_agent_accuracy(name, f"Last run successful at {datetime.now()}")
+            duration = time.time() - start_time
+            self.tower.log_agent_run(name, "success", duration)
         except Exception as e:
-            print(f"  ❌ {name} Failed: {e}")
-            # The sentry will mark this as failing in Supabase
+            print(f"❌ Agent {name} failed: {e}")
+            self.tower.log_agent_run(name, "failure", 0, str(e))
 
 if __name__ == "__main__":
-    engine = IngestionEngine()
-    # Run once
-    engine.run_all()
+    ingestion = MainIngestion()
+    ingestion.run_all()
