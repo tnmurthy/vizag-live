@@ -16,8 +16,8 @@ export default function SOSPage() {
       { id: 2, name: 'Police Control Room', phone: '100', cat: 'police', is_local: false },
       { id: 3, name: 'Fire Department', phone: '101', cat: 'fire', is_local: false },
       { id: 4, name: 'Women Helpline', phone: '181', cat: 'women', is_local: false },
-      { id: 5, name: 'Local Ward Hospital', phone: '040-23456789', cat: 'medical', is_local: true },
-      { id: 6, name: 'Mandal Police Station', phone: '040-98765432', cat: 'police', is_local: true },
+      { id: 5, name: 'Local Ward Hospital', phone: '0891-23456789', cat: 'medical', is_local: true },
+      { id: 6, name: 'Mandal Police Station', phone: '0891-98765432', cat: 'police', is_local: true },
     ]);
   }, []);
 

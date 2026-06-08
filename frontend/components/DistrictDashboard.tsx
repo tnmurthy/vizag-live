@@ -174,8 +174,8 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
         <CivicCard title="Local Ward Officials">
           <div className="space-y-4">
             {[
-              { role: 'Corporator', name: 'K. Venkatesh' },
-              { role: 'Ward Officer', name: 'M. Sridevi' }
+              { role: 'Corporator', name: 'P. Srinivasa Rao' },
+              { role: 'Ward Officer', name: 'B. Lakshmi' }
             ].map((o, i) => (
               <div key={i} className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs text-slate-400">👤</div>

@@ -21,20 +21,20 @@ class OfficialsAgent:
             Official(
                 id="OFF-001",
                 area_id=area_id,
-                role="MLA",
-                name="K. Chandrashekar Rao",
-                party="BRS",
-                contact_json={"twitter": "@KCR_Official", "email": "mla.gajwel@vizag.gov.in"},
-                image_url="https://example.com/kcr.jpg"
+                role="MP",
+                name="M. Sribharat",
+                party="TDP",
+                contact_json={"twitter": "@sribharat_m", "email": "mp.vizag@sansad.nic.in"},
+                image_url="https://picsum.photos/seed/mp/200/200"
             ),
             Official(
                 id="OFF-002",
                 area_id=area_id,
-                role="MP",
-                name="B. Sanjay Kumar",
-                party="BJP",
-                contact_json={"twitter": "@bandisanjay_bjp"},
-                image_url="https://example.com/sanjay.jpg"
+                role="MLA",
+                name="Vamsi Krishna Srinivas",
+                party="JSP",
+                contact_json={"twitter": "@vamsi_jsp"},
+                image_url="https://picsum.photos/seed/mla/200/200"
             )
         ]
 

@@ -24,13 +24,13 @@ class FeatureParityAgent:
     """
     def get_nearby_parks(self, area_id: str) -> List[ParkInfo]:
         return [
-            ParkInfo(name="KBR National Park", type="National Park", crowd_status="Moderate", timings="06:00 - 18:00"),
-            ParkInfo(name="Lumbini Park", type="Lakeside", crowd_status="Light", timings="09:00 - 21:00")
+            ParkInfo(name="Kailasagiri Park", type="Hilltop Park", crowd_status="Moderate", timings="06:00 - 20:00"),
+            ParkInfo(name="VMRDA City Central Park", type="City Park", crowd_status="Light", timings="09:00 - 21:00")
         ]
 
     def get_nearby_ration_shops(self, area_id: str) -> List[RationShop]:
         return [
-            RationShop(shop_number="HYD-001", dealer="K. Ramaiah", phone="040-23456781", quota=85)
+            RationShop(shop_number="VZG-001", dealer="K. Ramaiah", phone="0891-23456781", quota=85)
         ]
 
     def get_crop_advisories(self) -> List[AgriAdvisory]:

@@ -20,9 +20,9 @@ class LADFundScraper:
         # In production, we'd use requests to parse the Planning Department portal
         # For this implementation, we simulate the parsed data for high-profile reps
         mock_funds = [
-            {"name": "Asaduddin Owaisi", "total": 50000000, "spent": 42500000},
-            {"name": "T. Harish Rao", "total": 30000000, "spent": 28000000},
-            {"name": "Kadiyam Srihari", "total": 30000000, "spent": 12000000}
+            {"name": "M. Sribharat", "total": 50000000, "spent": 42500000},
+            {"name": "Vamsi Krishna Srinivas", "total": 30000000, "spent": 28000000},
+            {"name": "G. Hari Venkata Kumari", "total": 30000000, "spent": 12000000}
         ]
         
         for item in mock_funds:
