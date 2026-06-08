@@ -8,7 +8,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : {};
-  const title = data.title || 'Civic Alert - Telangana.live';
+  const title = data.title || 'Civic Alert - Vizag.live';
   const options = {
     body: data.message || 'New hyper-local update in your area.',
     icon: '/icons/icon-192x192.png',

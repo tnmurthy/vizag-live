@@ -5,11 +5,11 @@ from datetime import datetime
 
 class RainfallScraper:
     """
-    Official Scraper for TSDPS (Telangana State Development Planning Society).
+    Official Scraper for TSDPS (Vizag State Development Planning Society).
     Targets high-precision rainfall data for flood risk management.
     """
     def __init__(self):
-        self.url = "https://tsdps.telangana.gov.in/"
+        self.url = "https://tsdps.vizag.gov.in/"
         self.supabase: Client = create_client(
             os.environ.get("SUPABASE_URL"),
             os.environ.get("SUPABASE_SERVICE_ROLE_KEY")

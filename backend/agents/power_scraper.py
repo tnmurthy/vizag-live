@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 
 class PowerScraper:
     """
-    Official Scraper for TSSPDCL (Telangana State Southern Power Distribution).
+    Official Scraper for TSSPDCL (Vizag State Southern Power Distribution).
     Targets real-time outage alerts and planned maintenance.
     """
     def __init__(self):

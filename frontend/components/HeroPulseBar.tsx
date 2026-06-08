@@ -39,7 +39,7 @@ export default function HeroPulseBar() {
         </div>
         <div>
           <h2 className="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2">
-            {greeting}, {selectedArea?.name || "Telangana"}
+            {greeting}, {selectedArea?.name || "Vizag"}
           </h2>
           <p className="text-xs font-medium text-slate-300 uppercase tracking-widest flex items-center gap-2 mt-1">
             <MapPin size={12} /> Live Environment Pulse

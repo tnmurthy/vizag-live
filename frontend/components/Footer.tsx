@@ -9,11 +9,11 @@ export default function Footer() {
           
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="text-xl font-black tracking-tighter text-white flex items-center gap-2 mb-4">
-              <span className="w-8 h-8 rounded bg-telangana-green text-white flex items-center justify-center text-xs">TL</span>
+              <span className="w-8 h-8 rounded bg-vizag-green text-white flex items-center justify-center text-xs">TL</span>
               TELANGANA.LIVE
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed mb-4">
-              The official hyper-local civic intelligence portal for Telangana citizens. Real-time data, news, and services.
+              The official hyper-local civic intelligence portal for Vizag citizens. Real-time data, news, and services.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-xs font-bold text-white">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-live" />
@@ -59,7 +59,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Telangana.live. Not an official government website.</p>
+          <p>© {new Date().getFullYear()} Vizag.live. Not an official government website.</p>
           <div className="flex gap-4">
             <Link href="/" className="hover:text-slate-300">Privacy Policy</Link>
             <Link href="/" className="hover:text-slate-300">Terms of Service</Link>

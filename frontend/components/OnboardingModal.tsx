@@ -7,7 +7,7 @@ import { Check, MapPin, Globe, ShieldCheck } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 const DISTRICS = [
-  { id: "all", name: "Telangana State" },
+  { id: "all", name: "Vizag State" },
   { id: "hyderabad", name: "Hyderabad" },
   { id: "warangal", name: "Warangal" },
   { id: "karimnagar", name: "Karimnagar" },
@@ -54,7 +54,7 @@ export default function OnboardingModal() {
             </div>
           </div>
           <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white uppercase">
-            {step === 1 ? "Welcome to Telangana" : "Personalize"}
+            {step === 1 ? "Welcome to Vizag" : "Personalize"}
           </h2>
           <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mt-2 uppercase tracking-widest">
             {step === 1 ? "The next-generation civic portal" : "Choose your district & language"}

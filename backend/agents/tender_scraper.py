@@ -6,11 +6,11 @@ from datetime import datetime, timedelta
 
 class TenderScraper:
     """
-    Official Scraper for Telangana e-Procurement / e-Tenders.
+    Official Scraper for Vizag e-Procurement / e-Tenders.
     Targets upcoming public works and infrastructure projects.
     """
     def __init__(self):
-        self.url = "https://tender.telangana.gov.in/"
+        self.url = "https://tender.vizag.gov.in/"
         self.supabase: Client = create_client(
             os.environ.get("SUPABASE_URL"),
             os.environ.get("SUPABASE_SERVICE_ROLE_KEY")

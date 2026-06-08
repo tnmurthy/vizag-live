@@ -3,7 +3,7 @@ import os
 
 class ModelRegistry:
     """
-    Centralized registry for all AI models used in Telangana.live 2.0.
+    Centralized registry for all AI models used in Vizag.live 2.0.
     Ensures easy migration if models are deprecated or retired.
     """
     

@@ -62,7 +62,7 @@ export default function HomepageNewsFeed() {
     <div className="space-y-4">
       <div className="flex items-center justify-between px-1">
         <h2 className="heading-section text-slate-500">Intelligence Feed</h2>
-        <Link href="/news" className="text-xs font-bold text-telangana-green uppercase tracking-wide hover:underline">
+        <Link href="/news" className="text-xs font-bold text-vizag-green uppercase tracking-wide hover:underline">
           View All →
         </Link>
       </div>
@@ -82,7 +82,7 @@ export default function HomepageNewsFeed() {
         ) : (
           news.map((item) => (
             <Link key={item.id} href={`/news/${item.id}`} className="block group">
-              <CivicCard className="flex flex-row gap-4 p-4 transition-all group-hover:border-telangana-green/30 group-hover:shadow-md dark:group-hover:bg-white/[0.02]">
+              <CivicCard className="flex flex-row gap-4 p-4 transition-all group-hover:border-vizag-green/30 group-hover:shadow-md dark:group-hover:bg-white/[0.02]">
                 <div className="w-16 h-16 rounded-lg bg-slate-100 dark:bg-white/5 flex-shrink-0 flex items-center justify-center text-2xl border border-slate-200 dark:border-white/10 overflow-hidden relative">
                   {(item.image_url || extractImageFromHtml(item.content)) ? (
                     <img src={item.image_url || extractImageFromHtml(item.content) || ''} alt="" className="w-full h-full object-cover" />
@@ -93,7 +93,7 @@ export default function HomepageNewsFeed() {
                 
                 <div className="flex-1 flex flex-col justify-center min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-telangana-green">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-vizag-green">
                       {item.category}
                     </span>
                     <span className="text-[10px] text-slate-400">•</span>
@@ -102,7 +102,7 @@ export default function HomepageNewsFeed() {
                     </span>
                   </div>
                   
-                  <h3 className="text-sm font-bold leading-tight text-slate-900 dark:text-white group-hover:text-telangana-green transition-colors truncate">
+                  <h3 className="text-sm font-bold leading-tight text-slate-900 dark:text-white group-hover:text-vizag-green transition-colors truncate">
                     {item.title}
                   </h3>
                   

@@ -75,7 +75,7 @@ export default function ReportPage() {
     <div className="max-w-4xl mx-auto space-y-12 animate-in fade-in duration-500">
       <section className="space-y-8">
         <header className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-telangana-green/10 flex items-center justify-center text-telangana-green shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-vizag-green/10 flex items-center justify-center text-vizag-green shrink-0">
             <AlertCircle size={24} />
           </div>
           <div>
@@ -85,7 +85,7 @@ export default function ReportPage() {
         </header>
 
         {!result ? (
-          <CivicCard className="p-6 md:p-10 border-t-4 border-t-telangana-green">
+          <CivicCard className="p-6 md:p-10 border-t-4 border-t-vizag-green">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Subject</label>
@@ -94,7 +94,7 @@ export default function ReportPage() {
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-telangana-green/50 focus:border-telangana-green transition-all text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                  className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-vizag-green/50 focus:border-vizag-green transition-all text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   placeholder="e.g. Streetlight not working in Lane 4"
                 />
               </div>
@@ -106,7 +106,7 @@ export default function ReportPage() {
                   rows={4}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-telangana-green/50 focus:border-telangana-green transition-all text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 custom-scrollbar"
+                  className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-vizag-green/50 focus:border-vizag-green transition-all text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 custom-scrollbar"
                   placeholder="Describe the issue in detail..."
                 />
               </div>
@@ -197,11 +197,11 @@ export default function ReportPage() {
          <h2 className="heading-section text-slate-500">Community Pulse: {selectedArea?.name || 'Local'} Issues</h2>
          <div className="grid grid-cols-1 gap-4">
             {localReports.map(report => (
-              <CivicCard key={report.id} className="p-5 group hover:border-telangana-green/30 transition-all cursor-pointer">
+              <CivicCard key={report.id} className="p-5 group hover:border-vizag-green/30 transition-all cursor-pointer">
                  <div className="flex justify-between items-start mb-3">
                     <div className="space-y-2">
                        <Badge color="slate">{report.category}</Badge>
-                       <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase leading-tight group-hover:text-telangana-green transition-colors">{report.title}</h3>
+                       <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase leading-tight group-hover:text-vizag-green transition-colors">{report.title}</h3>
                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{report.time}</p>
                     </div>
                     <UpvoteButton reportId={report.id} initialCount={report.upvotes} />

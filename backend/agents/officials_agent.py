@@ -24,7 +24,7 @@ class OfficialsAgent:
                 role="MLA",
                 name="K. Chandrashekar Rao",
                 party="BRS",
-                contact_json={"twitter": "@KCR_Official", "email": "mla.gajwel@telangana.gov.in"},
+                contact_json={"twitter": "@KCR_Official", "email": "mla.gajwel@vizag.gov.in"},
                 image_url="https://example.com/kcr.jpg"
             ),
             Official(

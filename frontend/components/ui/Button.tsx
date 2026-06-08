@@ -15,7 +15,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseClasses = "inline-flex items-center justify-center font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
     
     const variants = {
-      primary: "bg-telangana-green text-white hover:bg-telangana-green-light focus:ring-telangana-green",
+      primary: "bg-vizag-green text-white hover:bg-vizag-green-light focus:ring-vizag-green",
       secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 focus:ring-slate-500",
       ghost: "bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10 focus:ring-slate-500",
       danger: "bg-red-500 text-white hover:bg-red-600 focus:ring-red-500",

@@ -178,7 +178,7 @@ export default function PublicWorksPage() {
            </div>
            <div className="bg-slate-50 border border-slate-200 p-4 rounded-lg text-center">
               <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
-                Tender data is synchronized with the official <span className="text-blue-600 underline">Telangana e-Procurement Portal</span>.
+                Tender data is synchronized with the official <span className="text-blue-600 underline">Vizag e-Procurement Portal</span>.
               </p>
            </div>
         </section>

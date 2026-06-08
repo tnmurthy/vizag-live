@@ -50,7 +50,7 @@ export default function NewsArticlePage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 animate-in fade-in duration-500">
-      <Link href="/news" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-telangana-green transition-colors">
+      <Link href="/news" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-vizag-green transition-colors">
         <ArrowLeft size={16} /> Back to Intelligence Feed
       </Link>
 
@@ -128,7 +128,7 @@ export default function NewsArticlePage({ params }: { params: Promise<{ id: stri
           <p className="text-sm text-slate-500 dark:text-slate-400">
             This article may have been removed or the ID is invalid.
           </p>
-          <Link href="/news" className="inline-block mt-6 text-xs font-bold uppercase tracking-widest text-telangana-green hover:underline">
+          <Link href="/news" className="inline-block mt-6 text-xs font-bold uppercase tracking-widest text-vizag-green hover:underline">
             ← Back to All News
           </Link>
         </CivicCard>

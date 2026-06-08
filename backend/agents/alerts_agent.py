@@ -31,7 +31,7 @@ class AlertsAgent:
 
         # 2. Trigger Web Push
         private_key = os.getenv("VAPID_PRIVATE_KEY")
-        email = os.getenv("VAPID_EMAIL", "admin@telangana.live")
+        email = os.getenv("VAPID_EMAIL", "admin@vizag.live")
         
         for sub in subscriptions.data:
             try:

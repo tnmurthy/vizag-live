@@ -40,7 +40,7 @@ class RAGAgent:
     def generate_answer(self, query: str, context: list):
         context_str = "\n".join([item['content'] for item in context])
         prompt = f"""
-        You are the Telangana.live AI Assistant. 
+        You are the Vizag.live AI Assistant. 
         Use the following context to answer the citizen's question accurately.
         If the answer is not in the context, say you don't know and advise them to contact local officials.
         

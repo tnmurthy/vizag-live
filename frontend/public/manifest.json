@@ -1,7 +1,7 @@
 {
-  "name": "Telangana.live 2.0",
+  "name": "Vizag.live 2.0",
   "short_name": "TL.live",
-  "description": "Hyper-local Civic Intelligence for Telangana",
+  "description": "Hyper-local Civic Intelligence for Vizag",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8fafc",

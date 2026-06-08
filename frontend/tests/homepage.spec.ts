@@ -5,10 +5,10 @@ test('homepage loads successfully without crashing', async ({ page }) => {
   await page.goto('http://localhost:3000');
 
   // Verify the page title
-  await expect(page).toHaveTitle(/Telangana.live/);
+  await expect(page).toHaveTitle(/Vizag.live/);
 
   // Check that the Onboarding Modal appears
-  const onboardingTitle = page.locator('h2', { hasText: 'Welcome to Telangana' });
+  const onboardingTitle = page.locator('h2', { hasText: 'Welcome to Vizag' });
   await expect(onboardingTitle).toBeVisible();
 
   // Complete onboarding

@@ -5,7 +5,7 @@ import CivicCard from '@/components/ui/CivicCard';
 
 export default function AIAssistantPage() {
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: 'Hello! I am your Telangana.live AI Assistant. How can I help you with government schemes, water schedules, or civic services today?' }
+    { role: 'assistant', content: 'Hello! I am your Vizag.live AI Assistant. How can I help you with government schemes, water schedules, or civic services today?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);

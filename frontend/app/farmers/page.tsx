@@ -162,7 +162,7 @@ export default function FarmersPage() {
               </tbody>
             </table>
           </div>
-          <Link href="/market-rates" className="block text-center mt-4 text-xs font-bold uppercase tracking-widest text-telangana-green hover:underline">
+          <Link href="/market-rates" className="block text-center mt-4 text-xs font-bold uppercase tracking-widest text-vizag-green hover:underline">
             View All Market Rates →
           </Link>
         </CivicCard>
@@ -186,7 +186,7 @@ export default function FarmersPage() {
             </div>
           ))}
         </div>
-        <Link href="/schemes" className="block text-center mt-4 text-xs font-bold uppercase tracking-widest text-telangana-green hover:underline">
+        <Link href="/schemes" className="block text-center mt-4 text-xs font-bold uppercase tracking-widest text-vizag-green hover:underline">
           View All Government Schemes →
         </Link>
       </CivicCard>

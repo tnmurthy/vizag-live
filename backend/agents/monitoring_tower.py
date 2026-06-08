@@ -27,7 +27,7 @@ class MonitoringTower:
         return
         
         prompt = f"""
-        You are the Telangana.live Accuracy Auditor.
+        You are the Vizag.live Accuracy Auditor.
         Review the following data output from the '{agent_name}' agent.
         
         Data to Verify:

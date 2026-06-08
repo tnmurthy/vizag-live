@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.v2 import civic
 from core.config import settings
 
-app = FastAPI(title="Telangana.live Compute Engine", version="2.0.0")
+app = FastAPI(title="Vizag.live Compute Engine", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,

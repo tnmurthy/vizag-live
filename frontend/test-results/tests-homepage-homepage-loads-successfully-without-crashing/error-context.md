@@ -37,7 +37,7 @@ Call log:
       - generic [ref=e13]:
         - text: 🏛️
         - img [ref=e15]
-      - heading "Welcome to Telangana" [level=2] [ref=e18]
+      - heading "Welcome to Vizag" [level=2] [ref=e18]
       - paragraph [ref=e19]: The next-generation civic portal
     - generic [ref=e21]:
       - generic [ref=e22]:
@@ -77,7 +77,7 @@ Call log:
   - main [ref=e60]:
     - generic [ref=e61]:
       - generic [ref=e62]:
-        - paragraph [ref=e64]: "Now Viewing: Telangana (State)"
+        - paragraph [ref=e64]: "Now Viewing: Vizag (State)"
         - button "Select Your Area" [ref=e65]:
           - img [ref=e66]
           - text: Select Your Area
@@ -85,7 +85,7 @@ Call log:
         - generic [ref=e70]:
           - img [ref=e72]
           - generic [ref=e74]:
-            - heading "Good afternoon, Telangana" [level=2] [ref=e75]
+            - heading "Good afternoon, Vizag" [level=2] [ref=e75]
             - paragraph [ref=e76]:
               - img [ref=e77]
               - text: Live Environment Pulse
@@ -130,7 +130,7 @@ Call log:
         - generic [ref=e125]:
           - img [ref=e127]
           - generic [ref=e129]:
-            - generic [ref=e130]: criticalTelangana
+            - generic [ref=e130]: criticalVizag
             - paragraph [ref=e131]: "HEAVY RAIN WARNING: Flash flood risk in GHMC area. Avoid low-lying areas."
         - button [ref=e132]:
           - img [ref=e133]
@@ -346,7 +346,7 @@ Call log:
         - generic [ref=e373]:
           - link "TLTELANGANA.LIVE" [ref=e374] [cursor=pointer]:
             - /url: /
-          - paragraph [ref=e375]: The official hyper-local civic intelligence portal for Telangana citizens. Real-time data, news, and services.
+          - paragraph [ref=e375]: The official hyper-local civic intelligence portal for Vizag citizens. Real-time data, news, and services.
           - generic [ref=e376]: Powered by AI + 45 Sources
         - generic [ref=e377]:
           - heading "Daily Essentials" [level=4] [ref=e378]
@@ -386,7 +386,7 @@ Call log:
           - link "Open SOS Dashboard" [ref=e405] [cursor=pointer]:
             - /url: /sos
       - generic [ref=e406]:
-        - paragraph [ref=e407]: © 2026 Telangana.live. Not an official government website.
+        - paragraph [ref=e407]: © 2026 Vizag.live. Not an official government website.
         - generic [ref=e408]:
           - link "Privacy Policy" [ref=e409] [cursor=pointer]:
             - /url: /privacy
@@ -431,10 +431,10 @@ Call log:
   5  |   await page.goto('http://localhost:3000');
   6  | 
   7  |   // Verify the page title
-  8  |   await expect(page).toHaveTitle(/Telangana.live/);
+  8  |   await expect(page).toHaveTitle(/Vizag.live/);
   9  | 
   10 |   // Check that the Onboarding Modal appears
-  11 |   const onboardingTitle = page.locator('h2', { hasText: 'Welcome to Telangana' });
+  11 |   const onboardingTitle = page.locator('h2', { hasText: 'Welcome to Vizag' });
   12 |   await expect(onboardingTitle).toBeVisible();
   13 | 
   14 |   // Complete onboarding

@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
     VAPID_PRIVATE_KEY: str = os.getenv("VAPID_PRIVATE_KEY", "")
-    VAPID_EMAIL: str = os.getenv("VAPID_EMAIL", "admin@telangana.live")
+    VAPID_EMAIL: str = os.getenv("VAPID_EMAIL", "admin@vizag.live")
 
     class Config:
         env_file = ".env"

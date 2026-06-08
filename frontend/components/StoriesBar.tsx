@@ -25,7 +25,7 @@ export default function StoriesBar() {
           <div key={d.id} className="flex flex-col items-center gap-2 cursor-pointer group min-w-max" onClick={() => setActiveStory(d.id)}>
             <div className={cn(
               "p-1 rounded-full transition-all duration-300",
-              d.hasUnseen ? "bg-gradient-to-tr from-telangana-green to-emerald-300" : "bg-slate-200 dark:bg-white/10",
+              d.hasUnseen ? "bg-gradient-to-tr from-vizag-green to-emerald-300" : "bg-slate-200 dark:bg-white/10",
               "group-hover:scale-105"
             )}>
               <div className="w-16 h-16 rounded-full border-2 border-white dark:border-dark-bg overflow-hidden relative bg-slate-100">

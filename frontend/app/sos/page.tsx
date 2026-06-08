@@ -28,7 +28,7 @@ export default function SOSPage() {
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black tracking-tight uppercase text-slate-900">SOS DIRECTORY</h1>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Critical contacts for {selectedArea?.name || 'Telangana'}</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Critical contacts for {selectedArea?.name || 'Vizag'}</p>
         </div>
         <button className="bg-red-600 text-white px-6 py-2 rounded-lg font-black text-[10px] uppercase tracking-widest animate-pulse shadow-md">
           Emergency Mode

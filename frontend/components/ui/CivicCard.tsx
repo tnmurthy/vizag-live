@@ -43,7 +43,7 @@ export default function CivicCard({
   };
 
   const accentClasses = {
-    civic: "border-t-telangana-green",
+    civic: "border-t-vizag-green",
     success: "border-t-success",
     danger: "border-t-red-500",
     alert: "border-t-amber-500",

@@ -8,7 +8,7 @@ import { Search, MapPin, X } from 'lucide-react';
 const MOCK_AREAS = [
   { id: 'ghmc-95', name: 'Jubilee Hills', type: 'ward', parent: 'Hyderabad' },
   { id: 'ac-160', name: 'Jubilee Hills', type: 'assembly_constituency', parent: 'Hyderabad PC' },
-  { id: 'pc-24', name: 'Hyderabad', type: 'parliamentary_constituency', parent: 'Telangana' },
+  { id: 'pc-24', name: 'Hyderabad', type: 'parliamentary_constituency', parent: 'Vizag' },
   { id: 'warangal-u', name: 'Hanmakonda', type: 'mandal', parent: 'Warangal' }
 ];
 
@@ -39,7 +39,7 @@ export default function RegionSelector({ onClose }: { onClose?: () => void }) {
             autoFocus
             type="text"
             placeholder="Search Ward, Mandal, AC or PC..."
-            className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 pl-10 text-sm focus:outline-none focus:border-telangana-green focus:ring-1 focus:ring-telangana-green transition-all"
+            className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 pl-10 text-sm focus:outline-none focus:border-vizag-green focus:ring-1 focus:ring-vizag-green transition-all"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

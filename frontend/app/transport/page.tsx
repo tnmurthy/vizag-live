@@ -51,7 +51,7 @@ export default function TransportPage() {
           </div>
           <div>
             <h1 className="text-2xl font-black tracking-tight uppercase text-slate-900 dark:text-white">TRANSIT BOARD</h1>
-            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">Live arrivals for {selectedArea?.name || 'Telangana'}</p>
+            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">Live arrivals for {selectedArea?.name || 'Vizag'}</p>
           </div>
         </div>
         

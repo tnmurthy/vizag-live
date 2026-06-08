@@ -12,7 +12,7 @@ export default function JobsPage() {
   useEffect(() => {
     // Mocking API call
     setJobs([
-      { id: 1, title: 'Data Analyst', company: 'Telangana AI Mission (T-AIM)', cat: 'government', salary: '₹8L - ₹12L', match: 95, loc: 'Hyderabad' },
+      { id: 1, title: 'Data Analyst', company: 'Vizag AI Mission (T-AIM)', cat: 'government', salary: '₹8L - ₹12L', match: 95, loc: 'Hyderabad' },
       { id: 2, title: 'Ward Volunteer', company: 'GHMC', cat: 'government', salary: '₹2.5L - ₹4L', match: 88, loc: selectedArea?.name || 'Local' },
       { id: 3, title: 'Retail Associate', company: 'Reliance Trends', cat: 'retail', salary: '₹3L - ₹5L', match: 72, loc: selectedArea?.parent || 'Regional' },
     ]);
@@ -25,7 +25,7 @@ export default function JobsPage() {
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black tracking-tight uppercase text-slate-900">CAREER HUB</h1>
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Hyper-local opportunities for {selectedArea?.name || 'Telangana'}</p>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Hyper-local opportunities for {selectedArea?.name || 'Vizag'}</p>
         </div>
         <div className="flex gap-2">
           {['all', 'government', 'it', 'retail', 'healthcare'].map(tab => (

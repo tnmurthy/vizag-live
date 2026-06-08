@@ -27,7 +27,7 @@ class JobsAgent:
             JobPosting(
                 id="J-02",
                 title="Ward Revenue Officer",
-                company="Govt of Telangana",
+                company="Govt of Vizag",
                 category="government",
                 salary="₹4L - ₹6L",
                 location=area_id,

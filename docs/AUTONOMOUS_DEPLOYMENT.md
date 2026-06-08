@@ -1,4 +1,4 @@
-# Telangana.live 2.0: Autonomous Deployment Strategy
+# Vizag.live 2.0: Autonomous Deployment Strategy
 
 This document defines the scheduling matrix for the platform's autonomous agents. By deploying these as Cron Jobs (via GitHub Actions, Vercel Cron, or Railway), the platform achieves 100% "Zero-Touch" operation.
 

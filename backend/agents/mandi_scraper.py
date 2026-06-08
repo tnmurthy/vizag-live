@@ -21,7 +21,7 @@ class MandiScraper:
         print("🌾 Scraping Daily Mandi Prices...")
         
         # In production, we'd use requests to parse the dynamic table
-        # For this implementation, we simulate the parsed official data for Telangana
+        # For this implementation, we simulate the parsed official data for Vizag
         mock_commodities = [
             {"market": "Mehdipatnam", "commodity": "Tomato", "min": 20, "max": 25, "modal": 22},
             {"market": "Bowenpally", "commodity": "Onion", "min": 15, "max": 18, "modal": 16},
@@ -32,7 +32,7 @@ class MandiScraper:
         for item in mock_commodities:
             payload = {
                 "market": item["market"],
-                "state": "Telangana",
+                "state": "Vizag",
                 "commodity": item["commodity"],
                 "min_price": item["min"],
                 "max_price": item["max"],

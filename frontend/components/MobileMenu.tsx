@@ -91,7 +91,7 @@ export default function MobileMenu() {
                         onClick={() => setIsOpen(false)}
                         className="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/10 flex items-center justify-center text-telangana-green">
+                        <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/10 flex items-center justify-center text-vizag-green">
                           <Icon size={18} />
                         </div>
                         <span className="font-bold text-sm">{item.name}</span>

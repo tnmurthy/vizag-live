@@ -166,7 +166,7 @@ export default function MarketRatesPage() {
             <Wheat size={20} className="text-green-600" />
           </div>
           <div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Latest agricultural commodity prices from Telangana mandis</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Latest agricultural commodity prices from Vizag mandis</p>
           </div>
         </div>
         {loading ? (

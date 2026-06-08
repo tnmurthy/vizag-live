@@ -29,7 +29,7 @@ export default function BottomNav() {
               href={item.href}
               className={cn(
                 "flex flex-col items-center justify-center w-full h-full space-y-1 transition-colors",
-                isActive ? "text-telangana-green" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                isActive ? "text-vizag-green" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               )}
               onClick={(e) => {
                 if (item.isAction) {
@@ -42,7 +42,7 @@ export default function BottomNav() {
               <div className="relative">
                 <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
                 {isActive && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-telangana-green animate-pulse" />
+                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-vizag-green animate-pulse" />
                 )}
               </div>
               <span className="text-[10px] font-bold tracking-wide">{item.name}</span>

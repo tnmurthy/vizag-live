@@ -1,4 +1,4 @@
-# Telangana.live v2 (Next.js + FastAPI)
+# Vizag.live v2 (Next.js + FastAPI)
 
 ## Development Setup
 

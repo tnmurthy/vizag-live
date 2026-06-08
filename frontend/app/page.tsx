@@ -38,12 +38,12 @@ export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Telangana.live",
-    "url": "https://telangana.live",
-    "description": "Hyperlocal intelligence dashboard for Telangana citizens.",
+    "name": "Vizag.live",
+    "url": "https://vizag.live",
+    "description": "Hyperlocal intelligence dashboard for Vizag citizens.",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://telangana.live/search?q={search_term_string}",
+      "target": "https://vizag.live/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -60,12 +60,12 @@ export default function Home() {
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-live" />
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            Now Viewing: <span className="text-slate-900 dark:text-white">{selectedArea ? `${selectedArea.name}, ${selectedArea.parent}` : 'Telangana (State)'}</span>
+            Now Viewing: <span className="text-slate-900 dark:text-white">{selectedArea ? `${selectedArea.name}, ${selectedArea.parent}` : 'Vizag (State)'}</span>
           </p>
         </div>
         <button 
           onClick={() => setShowSelector(true)}
-          className="text-[10px] font-black uppercase tracking-widest text-telangana-green hover:underline flex items-center gap-1"
+          className="text-[10px] font-black uppercase tracking-widest text-vizag-green hover:underline flex items-center gap-1"
         >
           <MapPin size={12} /> {t("select_area")}
         </button>
@@ -125,7 +125,7 @@ export default function Home() {
                className="w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
              >
                <div className="flex items-center gap-3">
-                 <Map className="text-telangana-green" size={20} />
+                 <Map className="text-vizag-green" size={20} />
                  <span className="font-bold text-sm">Interactive Civic Map</span>
                </div>
                {showMap ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}

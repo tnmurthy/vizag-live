@@ -48,7 +48,7 @@ export default function AlertBanner() {
                   {alert.severity}
                 </Badge>
                 <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                  {selectedArea?.name || 'Telangana'}
+                  {selectedArea?.name || 'Vizag'}
                 </span>
               </div>
               <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">

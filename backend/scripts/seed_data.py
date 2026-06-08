@@ -112,6 +112,6 @@ if __name__ == "__main__":
     try:
         id_map = seed_areas()
         seed_officials(id_map)
-        print("\n✨ Seeding Complete! Telangana.live 2.0 is now live-data ready.")
+        print("\n✨ Seeding Complete! Vizag.live 2.0 is now live-data ready.")
     except Exception as e:
         print(f"💥 Global Seeding Error: {e}")

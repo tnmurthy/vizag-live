@@ -17,8 +17,8 @@ import { Search } from "lucide-react";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Telangana.live 2.0 | Civic Intelligence Portal",
-  description: "Official hyper-local intelligence dashboard for Telangana citizens. Live updates on water, power, transport, and verified civic news.",
+  title: "Vizag.live 2.0 | Civic Intelligence Portal",
+  description: "Official hyper-local intelligence dashboard for Vizag citizens. Live updates on water, power, transport, and verified civic news.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -26,16 +26,16 @@ export const metadata: Metadata = {
     title: "TL.live",
   },
   openGraph: {
-    title: "Telangana.live 2.0",
-    description: "Your comprehensive civic dashboard for Telangana.",
-    url: "https://telangana.live",
-    siteName: "Telangana.live",
+    title: "Vizag.live 2.0",
+    description: "Your comprehensive civic dashboard for Vizag.",
+    url: "https://vizag.live",
+    siteName: "Vizag.live",
     images: [
       {
-        url: "https://telangana.live/og-image.jpg",
+        url: "https://vizag.live/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Telangana.live Civic Portal",
+        alt: "Vizag.live Civic Portal",
       },
     ],
     locale: "en_US",
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Telangana.live 2.0",
-    description: "The next-generation civic portal for Telangana citizens.",
-    images: ["https://telangana.live/og-image.jpg"],
+    title: "Vizag.live 2.0",
+    description: "The next-generation civic portal for Vizag citizens.",
+    images: ["https://vizag.live/og-image.jpg"],
   },
 };
 
@@ -74,18 +74,18 @@ export default function RootLayout({
             <header className="sticky top-0 z-[100] w-full bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-white/10 shadow-sm px-4 h-16 flex items-center justify-between">
                <div className="flex items-center gap-6">
                   <Link href="/" className="text-xl font-black tracking-tighter text-slate-900 dark:text-white flex items-center gap-2">
-                    <span className="w-8 h-8 rounded bg-telangana-green text-white flex items-center justify-center text-xs">TL</span>
+                    <span className="w-8 h-8 rounded bg-vizag-green text-white flex items-center justify-center text-xs">TL</span>
                     <span className="hidden sm:inline">TELANGANA.LIVE</span>
                   </Link>
                   
                   {/* Desktop Mega-Menu */}
                    <nav className="hidden lg:flex items-center gap-5 text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                      <Link href="/news" className="hover:text-telangana-green transition-colors">News</Link>
-                      <Link href="/market-rates" className="hover:text-telangana-green transition-colors">Market Rates</Link>
-                      <Link href="/farmers" className="hover:text-telangana-green transition-colors">Farmers</Link>
-                      <Link href="/schemes" className="hover:text-telangana-green transition-colors">Schemes</Link>
-                      <Link href="/jobs" className="hover:text-telangana-green transition-colors">Jobs</Link>
-                      <Link href="/panchang" className="hover:text-telangana-green transition-colors">Panchang</Link>
+                      <Link href="/news" className="hover:text-vizag-green transition-colors">News</Link>
+                      <Link href="/market-rates" className="hover:text-vizag-green transition-colors">Market Rates</Link>
+                      <Link href="/farmers" className="hover:text-vizag-green transition-colors">Farmers</Link>
+                      <Link href="/schemes" className="hover:text-vizag-green transition-colors">Schemes</Link>
+                      <Link href="/jobs" className="hover:text-vizag-green transition-colors">Jobs</Link>
+                      <Link href="/panchang" className="hover:text-vizag-green transition-colors">Panchang</Link>
                    </nav>
                </div>
                
@@ -95,7 +95,7 @@ export default function RootLayout({
                     <input 
                       type="text" 
                       placeholder="Search..." 
-                      className="bg-slate-100 dark:bg-white/5 border border-transparent focus:border-telangana-green focus:ring-1 focus:ring-telangana-green rounded-full py-1.5 pl-9 pr-4 text-sm w-48 transition-all group-hover:bg-slate-200 dark:group-hover:bg-white/10"
+                      className="bg-slate-100 dark:bg-white/5 border border-transparent focus:border-vizag-green focus:ring-1 focus:ring-vizag-green rounded-full py-1.5 pl-9 pr-4 text-sm w-48 transition-all group-hover:bg-slate-200 dark:group-hover:bg-white/10"
                     />
                     <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   </div>

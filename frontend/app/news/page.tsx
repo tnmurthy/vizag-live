@@ -41,9 +41,9 @@ export default function NewsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Civic Pulse - Telangana News",
-    "description": "AI-classified high-impact civic news for Telangana citizens.",
-    "url": "https://telangana.live/news"
+    "name": "Civic Pulse - Vizag News",
+    "description": "AI-classified high-impact civic news for Vizag citizens.",
+    "url": "https://vizag.live/news"
   };
 
   return (
@@ -59,7 +59,7 @@ export default function NewsPage() {
           </div>
           <div>
             <h1 className="text-2xl font-black tracking-tight uppercase text-slate-900 dark:text-white">CIVIC PULSE</h1>
-            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">AI-classified updates for {selectedArea?.name || 'Telangana'}</p>
+            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">AI-classified updates for {selectedArea?.name || 'Vizag'}</p>
           </div>
         </div>
         
