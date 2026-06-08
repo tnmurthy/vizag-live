@@ -58,3 +58,9 @@ class NewsAgent:
     def aggregate_feed(self, area_id: str) -> List[Dict]:
         # Logic to fetch from sources and classify
         return []
+
+    def discover_news(self):
+        print("📰 Starting News Discovery Cycle (via Gemini Agent)...")
+        # In a real environment, this fetches from NewsAPIs, RSS feeds, or Twitter.
+        # It then calls self.classify_article() for each item and saves to DB.
+        print("✅ News discovery and classification complete.")

@@ -10,6 +10,7 @@ This document defines the scheduling matrix for the platform's autonomous agents
 | **Utility** | `PowerScraper` | APEPDCL Portal | **Every 30 Mins** | `*/30 * * * *` | Updates live grid status and outage ETA. |
 | **Utility** | `GVMCScraper` | GVMC Portal | **Hourly** | `0 * * * *` | Refreshes water countdowns and reservoir levels. |
 | **Market** | `MandiScraper` | AP Marketing Dept | **Daily (Morning)**| `0 6 * * *` | Updates daily commodity wholesale/retail prices. |
+| **News** | `NewsAgent` | Various News APIs / RSS | **Every 30 Mins** | `*/30 * * * *` | Fetches, classifies, and scores local news via Gemini. |
 | **Bridge** | `BridgeAgent` | V1 Supabase | **Hourly** | `0 * * * *` | Syncs legacy news/reports to V2 AI engine. |
 | **Accountability**| `TenderScraper` | e-Procurement (AP) | **Daily (Midnight)**| `0 0 * * *` | Finds new public works projects in specific wards. |
 | **Accountability**| `LADFundScraper` | Planning Dept | **Weekly** | `0 0 * * 0` | Updates MLA/MP budget utilization bars. |

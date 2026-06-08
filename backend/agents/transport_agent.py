@@ -11,24 +11,24 @@ class TransitArrival(BaseModel):
     platform: str = None
 
 class TransportAgent:
-    def get_live_arrivals(self, area_id: str, transit_type: str = 'metro') -> List[TransitArrival]:
+    def get_live_arrivals(self, area_id: str, transit_type: str = 'train') -> List[TransitArrival]:
         # Simulated logic for the stub
-        # In real app, we'd fetch from HMRL/TSRTC APIs
+        # In real app, we'd fetch from APSRTC Live Track API
         return [
             TransitArrival(
-                id="M-101",
-                type="metro",
-                route="Blue Line",
+                id="B-10K",
+                type="bus",
+                route="10K (RTC Complex to Kailasagiri)",
                 station="RTC Complex / Dwaraka Nagar",
                 eta_minutes=4,
                 status="On-time",
-                platform="1"
+                platform="Platform 2"
             ),
             TransitArrival(
-                id="B-404",
+                id="B-38Y",
                 type="bus",
-                route="222L",
-                station="Road No 36",
+                route="38Y (Duvvada to RTC Complex)",
+                station="Duvvada Station",
                 eta_minutes=12,
                 status="Delayed",
                 platform="Bus Stop"

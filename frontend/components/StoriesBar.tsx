@@ -60,7 +60,7 @@ export default function StoriesBar() {
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-4 bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20">
               {districts.find(d => d.id === activeStory)?.name} Update
             </span>
-            <h2 className="text-2xl md:text-4xl font-black mb-6 leading-tight">New Metro Line Extension Approved</h2>
+            <h2 className="text-2xl md:text-4xl font-black mb-6 leading-tight">New BRTS Line Extension Approved</h2>
             <p className="text-slate-300 md:text-lg max-w-md mx-auto mb-8">
               The cabinet has approved the 12km extension connecting major IT corridors to the existing network.
             </p>

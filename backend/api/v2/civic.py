@@ -75,7 +75,7 @@ async def get_hyperlocal_alerts(area_id: str = None):
     return agent.get_active_alerts(area_id)
 
 @router.get("/transport/arrivals", response_model=List[TransitArrival])
-async def get_transit_arrivals(area_id: str, type: str = 'metro'):
+async def get_transit_arrivals(area_id: str, type: str = 'bus'):
     agent = TransportAgent()
     return agent.get_live_arrivals(area_id, type)
 

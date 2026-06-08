@@ -21,9 +21,9 @@ class ODOPAgent:
         products = {
             "Visakhapatnam": ODOPItem(
                 id="1", 
-                product_name="Lac Bangles & Pearls", 
+                product_name="Etikoppaka Toys", 
                 category="Handicrafts", 
-                description="Exquisite traditional bangles from Lad Bazaar and world-famous pearls.",
+                description="GI-tagged traditional lacquerware toys made from soft wood and natural dyes.",
                 buy_url="https://lepakshihandicrafts.gov.in"
             ),
             "Siddipet": ODOPItem(

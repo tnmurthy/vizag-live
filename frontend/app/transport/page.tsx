@@ -10,21 +10,21 @@ import { Train, Bus, Info, ArrowRight, Navigation2, CreditCard, AlertCircle } fr
 export default function TransportPage() {
   const { selectedArea } = useArea();
   const [arrivals, setArrivals] = useState<any[]>([]);
-  const [activeMode, setActiveTab] = useState('metro');
+  const [activeMode, setActiveTab] = useState('train');
 
   useEffect(() => {
     const fetchArrivals = async () => {
       if (!selectedArea) return;
       try {
         const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
-        // Need to fetch both metro and bus, or just fetch all
-        const resMetro = await fetch(`${backendUrl}/api/v2/civic/transport/arrivals?area_id=${selectedArea.id}&type=metro`);
+        // Need to fetch both train and bus, or just fetch all
+        const resTrain = await fetch(`${backendUrl}/api/v2/civic/transport/arrivals?area_id=${selectedArea.id}&type=train`);
         const resBus = await fetch(`${backendUrl}/api/v2/civic/transport/arrivals?area_id=${selectedArea.id}&type=bus`);
         
         let allArrivals: any[] = [];
-        if (resMetro.ok) {
-          const metroData = await resMetro.json();
-          allArrivals = [...allArrivals, ...metroData];
+        if (resTrain.ok) {
+          const trainData = await resTrain.json();
+          allArrivals = [...allArrivals, ...trainData];
         }
         if (resBus.ok) {
           const busData = await resBus.json();
@@ -57,14 +57,14 @@ export default function TransportPage() {
         
         <div className="flex bg-slate-100 dark:bg-white/5 p-1 rounded-xl border border-slate-200 dark:border-white/10 self-start md:self-auto">
           <button 
-            onClick={() => setActiveTab('metro')}
+            onClick={() => setActiveTab('train')}
             className={`px-6 py-2 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-2 ${
-              activeMode === 'metro' 
+              activeMode === 'train' 
                 ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm border border-slate-200 dark:border-white/10' 
                 : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
-            <Train size={14} /> Metro
+            <Train size={14} /> Train
           </button>
           <button 
             onClick={() => setActiveTab('bus')}
@@ -85,13 +85,13 @@ export default function TransportPage() {
           <CivicCard 
             key={arrival.id} 
             className="p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group transition-all" 
-            accentColor={arrival.type === 'metro' ? "blue" : "amber"}
+            accentColor={arrival.type === 'train' ? "blue" : "amber"}
           >
             <div className="flex items-center gap-4 sm:gap-6">
               <div className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl flex flex-col items-center justify-center shadow-sm ${
-                arrival.type === 'metro' ? 'bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400' : 'bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 text-amber-600 dark:text-amber-400'
+                arrival.type === 'train' ? 'bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400' : 'bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 text-amber-600 dark:text-amber-400'
               }`}>
-                {arrival.type === 'metro' ? <Train size={24} /> : <Bus size={24} />}
+                {arrival.type === 'train' ? <Train size={24} /> : <Bus size={24} />}
                 <span className="text-[9px] font-black uppercase tracking-widest mt-1">{arrival.route.split(' ')[0]}</span>
               </div>
               
@@ -122,7 +122,7 @@ export default function TransportPage() {
           <div className="flex items-start gap-3 p-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20">
             <Info size={18} className="text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
             <p className="text-[11px] sm:text-xs font-bold text-blue-800 dark:text-blue-300 leading-relaxed uppercase tracking-widest">
-              Blue Line frequency: 5m. Green Line: 2m signal delay at MGBS.
+              Route 10K running every 15m. Heavy traffic near NAD Junction affecting 38Y ETAs.
             </p>
           </div>
         </CivicCard>
