@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
 import { Sun, Moon, Star, Calendar, Clock, Sunrise, Sunset } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 interface PanchangData {
   date: string;

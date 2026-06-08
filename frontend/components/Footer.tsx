@@ -3,7 +3,7 @@ import { ShieldAlert } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300 py-12 pb-24 md:pb-12 mt-20">
+    <footer className="bg-slate-900 text-slate-300 py-12 pb-28 md:pb-12 mt-20">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           

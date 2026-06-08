@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
-import { stripHtml, extractImageFromHtml } from '@/lib/utils';
+import { stripHtml, extractImageFromHtml, getBackendUrl } from '@/lib/utils';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { useArea } from '@/lib/AreaContext';
@@ -21,7 +21,7 @@ export default function NewsPage() {
       try {
         const minScore = highImpactOnly ? 80 : 0;
         const areaParam = selectedArea ? `&area_id=${selectedArea.id}` : '';
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         const url = `${backendUrl}/api/v2/civic/news/feed?category=${activeCat}&min_score=${minScore}${areaParam}`;
         
         const response = await fetch(url);

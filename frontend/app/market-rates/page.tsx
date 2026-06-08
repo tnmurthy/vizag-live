@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
 import { TrendingUp, TrendingDown, Minus, Fuel, Gem, Wheat, BarChart3 } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 interface GoldRate {
   id: string;
@@ -43,7 +44,7 @@ export default function MarketRatesPage() {
     const fetchRates = async () => {
       setLoading(true);
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         
         const [dailyRes, mandiRes] = await Promise.all([
           fetch(`${backendUrl}/api/v2/civic/pulse/rates/daily`),
@@ -202,6 +203,13 @@ export default function MarketRatesPage() {
           <div className="text-center py-12 text-slate-400 dark:text-slate-500">
             <Wheat size={48} className="mx-auto mb-4 opacity-30" />
             <p className="text-sm italic">No mandi data available yet. Run the ingestion engine to fetch latest prices.</p>
+          </div>
+        )}
+      </CivicCard>
+    </div>
+  );
+}
+o fetch latest prices.</p>
           </div>
         )}
       </CivicCard>

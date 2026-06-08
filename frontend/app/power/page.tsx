@@ -6,6 +6,7 @@ import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { useArea } from '@/lib/AreaContext';
 import { Zap, AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function PowerPage() {
   const { selectedArea } = useArea();
@@ -16,7 +17,7 @@ export default function PowerPage() {
     const fetchPowerAlerts = async () => {
       if (!selectedArea) return;
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         const response = await fetch(`${backendUrl}/api/v2/civic/power/alerts?area_id=${selectedArea.id}`);
         if (!response.ok) throw new Error('Failed to fetch power alerts');
         const data = await response.json();

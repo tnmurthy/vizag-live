@@ -7,6 +7,7 @@ import Button from '@/components/ui/Button';
 import { useArea } from '@/lib/AreaContext';
 import UpvoteButton from '@/components/UpvoteButton';
 import { AlertCircle, Camera, MapPin, CheckCircle2 } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function ReportPage() {
   const { selectedArea } = useArea();
@@ -53,7 +54,8 @@ export default function ReportPage() {
     setIsSubmitting(true);
     
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/report/submit`, {
+      const backendUrl = getBackendUrl();
+      const response = await fetch(`${backendUrl}/api/v2/civic/report/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

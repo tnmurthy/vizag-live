@@ -97,10 +97,23 @@ async def get_news_feed(area_id: Optional[str] = None, category: Optional[str] =
     res = query.execute()
     return res.data
 
+from agents.tourism_agent import TourismAgent, AttractionStatus
+from agents.coastal_agent import CoastalAgent, BeachCondition
+
+@router.get("/tourism/status", response_model=List[AttractionStatus])
+async def get_tourism_status(area_id: str):
+    agent = TourismAgent()
+    return agent.get_attractions_status(area_id)
+
+@router.get("/coastal/safety", response_model=List[BeachCondition])
+async def get_beach_safety(area_id: str):
+    agent = CoastalAgent()
+    return agent.get_beach_safety(area_id)
+
 @router.get("/pulse/environment", response_model=EnvironmentalMetric)
-async def get_environment_stats(area_id: str):
+async def get_environment_stats(area_id: str, area_name: str = ""):
     agent = EnvironmentAgent()
-    return agent.get_latest_stats(area_id)
+    return agent.get_latest_stats(area_id, area_name)
 
 @router.get("/pulse/traffic", response_model=TrafficSnapshot)
 async def get_traffic_status(area_id: str):

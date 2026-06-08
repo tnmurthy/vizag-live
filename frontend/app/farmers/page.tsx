@@ -5,6 +5,7 @@ import Link from 'next/link';
 import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
 import { Wheat, CloudRain, Leaf, TrendingUp, Sprout, BarChart3, Sun, Droplets } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 interface CropAdvisory {
   id: string;
@@ -33,7 +34,7 @@ export default function FarmersPage() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         const [agriRes, mandiRes] = await Promise.all([
           fetch(`${backendUrl}/api/v2/civic/pulse/parity/agri`).catch(() => null),
           fetch(`${backendUrl}/api/v2/civic/pulse/rates/market`).catch(() => null),

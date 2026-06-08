@@ -16,7 +16,7 @@ export default function WaterPage() {
     const fetchWaterSchedule = async () => {
       if (!selectedArea) return;
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         const response = await fetch(`${backendUrl}/api/v2/civic/water/next?area_id=${selectedArea.id}`);
         if (!response.ok) throw new Error('Failed to fetch water schedule');
         const data = await response.json();

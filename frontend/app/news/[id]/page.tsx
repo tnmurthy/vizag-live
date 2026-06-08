@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Activity, Newspaper, Calendar, Tag } from 'lucide-react';
 import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
-import { stripHtml, extractImageFromHtml } from '@/lib/utils';
+import { stripHtml, extractImageFromHtml, getBackendUrl } from '@/lib/utils';
 
 interface NewsArticle {
   id: string;
@@ -29,7 +29,7 @@ export default function NewsArticlePage({ params }: { params: Promise<{ id: stri
     const fetchArticle = async () => {
       setLoading(true);
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         // Fetch all news and find the matching article by ID
         const res = await fetch(`${backendUrl}/api/v2/civic/news/feed?min_score=0`);
         if (res.ok) {

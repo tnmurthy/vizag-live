@@ -5,6 +5,8 @@ import CivicCard from "@/components/ui/CivicCard";
 import Link from "next/link";
 import AlertBanner from "@/components/AlertBanner";
 import FundFlowSankey from "@/components/visuals/FundFlowSankey";
+import IndustrialAQIWidget from "@/components/IndustrialAQIWidget";
+import BeachSafetyWidget from "@/components/BeachSafetyWidget";
 
 export default function DistrictDashboard({ slug }: { slug: string }) {
   const [officials, setOfficials] = useState<any[]>([]);
@@ -16,7 +18,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
     const fetchOfficials = async () => {
       setIsLoading(true);
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         const response = await fetch(`${backendUrl}/api/v2/civic/officials?area_id=all`);
         const data = await response.json();
         setOfficials(data);
@@ -202,6 +204,24 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
                <p className="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Health</p>
                <p className="text-xs font-bold text-slate-600 uppercase tracking-tight leading-tight">Mega health camp this Sunday at Ward Office.</p>
              </div>
+          </div>
+        </CivicCard>
+
+      </div>
+    </div>
+  );
+}
+ssName="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Health</p>
+               <p className="text-xs font-bold text-slate-600 uppercase tracking-tight leading-tight">Mega health camp this Sunday at Ward Office.</p>
+             </div>
+          </div>
+        </CivicCard>
+
+      </div>
+    </div>
+  );
+}
+        </div>
           </div>
         </CivicCard>
 

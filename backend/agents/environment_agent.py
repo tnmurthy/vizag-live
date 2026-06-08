@@ -17,16 +17,17 @@ class TrafficSnapshot(BaseModel):
     incidents_count: int
 
 class EnvironmentAgent:
-    def get_latest_stats(self, area_id: str) -> EnvironmentalMetric:
-        # Simulated logic for the stub
-        # In real app, fetch from CPCB / OpenWeather APIs
+    def get_latest_stats(self, area_id: str, area_name: str = "") -> EnvironmentalMetric:
+        # Simulated logic for Vizag industrial vs coastal zones
+        is_industrial = "gajuwaka" in area_name.lower() or "autonagar" in area_name.lower()
+        
         return EnvironmentalMetric(
             area_id=area_id,
-            aqi=42,
-            aqi_status="Good",
-            wind_speed_kmh=12.5,
-            humidity_pct=65,
-            temp_c=32.4
+            aqi=145 if is_industrial else 42,
+            aqi_status="Poor" if is_industrial else "Good",
+            wind_speed_kmh=18.5,
+            humidity_pct=75, # Coastal humidity
+            temp_c=30.4
         )
 
 class MobilityAgent:

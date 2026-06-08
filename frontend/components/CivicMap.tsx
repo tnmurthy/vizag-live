@@ -36,13 +36,13 @@ export default function CivicMap({ points }: { points: MapPoint[] }) {
     setIsMounted(true);
   }, []);
 
-  if (!isMounted) return <div className="h-[400px] bg-slate-100 animate-pulse rounded-xl" />;
+  if (!isMounted) return <div className="h-full w-full bg-slate-100 animate-pulse rounded-xl" />;
 
   const center: [number, number] = points.length > 0 ? [points[0].lat, points[0].lng] : [17.3850, 78.4867];
 
   return (
-    <CivicCard title="Civic Eyes: Interactive Map" subtitle="Live Geospatial Transparency" className="w-full h-[500px]">
-      <MapContainer center={center} zoom={13} style={{ height: '100%', width: '100%', borderRadius: '8px' }}>
+    <div className="w-full h-full relative">
+      <MapContainer center={center} zoom={13} style={{ height: '100%', width: '100%', borderRadius: '8px', zIndex: 0 }}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -59,6 +59,6 @@ export default function CivicMap({ points }: { points: MapPoint[] }) {
           </Marker>
         ))}
       </MapContainer>
-    </CivicCard>
+    </div>
   );
 }

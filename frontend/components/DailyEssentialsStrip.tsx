@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { Flame, Droplet, Zap, CircleDollarSign } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, getBackendUrl } from "@/lib/utils";
+
+import { getBackendUrl } from '@/lib/utils';
 
 export default function DailyEssentialsStrip() {
   const [items, setItems] = useState<any[]>([]);
@@ -10,7 +12,7 @@ export default function DailyEssentialsStrip() {
   useEffect(() => {
     const fetchRates = async () => {
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = getBackendUrl();
         const response = await fetch(`${backendUrl}/api/v2/civic/pulse/rates/daily?city=Visakhapatnam`);
         if (!response.ok) throw new Error('Failed to fetch daily rates');
         const data = await response.json();
