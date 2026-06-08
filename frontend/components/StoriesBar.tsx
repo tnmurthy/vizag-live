@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 // Mock data based on v1 stories
 const districts = [
   { id: 1, name: "Visakhapatnam", image: "https://picsum.photos/seed/viz/200/200", hasUnseen: true },
-  { id: 2, name: "Warangal", image: "https://picsum.photos/seed/war/200/200", hasUnseen: true },
-  { id: 3, name: "Karimnagar", image: "https://picsum.photos/seed/kar/200/200", hasUnseen: false },
-  { id: 4, name: "Nizamabad", image: "https://picsum.photos/seed/niz/200/200", hasUnseen: false },
-  { id: 5, name: "Khammam", image: "https://picsum.photos/seed/kha/200/200", hasUnseen: false },
+  { id: 2, name: "Vijayawada", image: "https://picsum.photos/seed/vij/200/200", hasUnseen: true },
+  { id: 3, name: "Guntur", image: "https://picsum.photos/seed/gun/200/200", hasUnseen: false },
+  { id: 4, name: "Tirupati", image: "https://picsum.photos/seed/tir/200/200", hasUnseen: false },
+  { id: 5, name: "Kurnool", image: "https://picsum.photos/seed/kur/200/200", hasUnseen: false },
 ];
 
 export default function StoriesBar() {

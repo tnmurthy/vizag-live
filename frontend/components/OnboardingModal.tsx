@@ -7,11 +7,11 @@ import { Check, MapPin, Globe, ShieldCheck } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 const DISTRICS = [
-  { id: "all", name: "Vizag State" },
+  { id: "all", name: "Andhra Pradesh" },
   { id: "visakhapatnam", name: "Visakhapatnam" },
-  { id: "warangal", name: "Warangal" },
-  { id: "karimnagar", name: "Karimnagar" },
-  { id: "nizamabad", name: "Nizamabad" },
+  { id: "vijayawada", name: "Vijayawada" },
+  { id: "guntur", name: "Guntur" },
+  { id: "tirupati", name: "Tirupati" },
 ];
 
 const LANGUAGES = [
