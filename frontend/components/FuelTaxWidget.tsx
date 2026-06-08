@@ -4,7 +4,7 @@ import CivicCard from './ui/CivicCard';
 
 export default function FuelTaxWidget() {
   return (
-    <CivicCard title="Fuel Tax Breakdown" subtitle="Price Transparency" accentColor="amber">
+    <CivicCard title="Fuel Tax Breakdown" subtitle="Price Transparency" accentColor="alert">
       <div className="space-y-4">
         <div className="flex justify-between items-end border-b border-slate-100 pb-2">
            <div>

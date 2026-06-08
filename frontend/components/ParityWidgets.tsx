@@ -40,7 +40,7 @@ export default function ParityWidgets() {
       </CivicCard>
 
       {/* Agri Intelligence (Farmer Parity) */}
-      <CivicCard title="Agri Pulse" subtitle="Farmer Advisories" accentColor="green">
+      <CivicCard title="Agri Pulse" subtitle="Farmer Advisories" accentColor="success">
          <div className="space-y-3">
             {agri.map((item, idx) => (
               <div key={idx} className="p-3 rounded-lg bg-emerald-50 border border-emerald-100">

@@ -56,7 +56,7 @@ export default function AIAssistantPage() {
         </div>
       </header>
 
-      <CivicCard className="flex-grow flex flex-col overflow-hidden bg-white" accentColor="blue">
+      <CivicCard className="flex-grow flex flex-col overflow-hidden bg-white" accentColor="civic">
         <div 
           ref={scrollRef}
           className="flex-grow overflow-y-auto p-6 space-y-6 scroll-smooth bg-slate-50/30"

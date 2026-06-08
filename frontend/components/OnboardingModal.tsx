@@ -23,7 +23,7 @@ const LANGUAGES = [
 export default function OnboardingModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
-  const { selectedArea, setSelectedArea } = useArea();
+  const { selectedArea, setArea } = useArea();
   const { locale: currentLocale, setLocale: changeLanguage } = useLocale();
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export default function OnboardingModal() {
                   {LANGUAGES.map(lang => (
                     <button
                       key={lang.code}
-                      onClick={() => changeLanguage(lang.code)}
+                      onClick={() => changeLanguage(lang.code as any)}
                       className={`py-3 rounded-xl border text-sm font-bold transition-all ${
                         currentLocale === lang.code 
                           ? "bg-blue-500 text-white border-blue-600 shadow-md" 
@@ -122,7 +122,7 @@ export default function OnboardingModal() {
                   {DISTRICS.map(district => (
                     <button
                       key={district.id}
-                      onClick={() => setSelectedArea(district)}
+                      onClick={() => setArea(district as any)}
                       className={`py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-widest text-left transition-all flex justify-between items-center ${
                         selectedArea?.id === district.id 
                           ? "bg-emerald-500 text-white border-emerald-600 shadow-md" 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import GlassCard from './ui/GlassCard';
+import CivicCard from './ui/CivicCard';
 
 const LANGUAGES = [
   { code: 'en', name: 'English', native: 'English' },

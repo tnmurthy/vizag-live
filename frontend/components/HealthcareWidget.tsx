@@ -30,7 +30,7 @@ export default function HealthcareWidget() {
   if (isLoading) return <div className="h-48 animate-pulse bg-slate-100 rounded-xl" />;
 
   return (
-    <CivicCard title="Local Healthcare" subtitle="Nearby YSR UPHCs" accentColor="green">
+    <CivicCard title="Local Healthcare" subtitle="Nearby YSR UPHCs" accentColor="success">
       <div className="space-y-4">
         <div className="grid grid-cols-1 gap-2">
           {facilities.length > 0 ? facilities.map((f, idx) => (

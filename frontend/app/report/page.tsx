@@ -112,10 +112,10 @@ export default function ReportPage() {
               </div>
 
               <div className="flex gap-4 pt-2">
-                <Button type="button" variant="outline" className="flex-1 py-6" leftIcon={<Camera size={20} />}>
+                <Button type="button" variant="secondary" className="flex-1 py-6" leftIcon={<Camera size={20} />}>
                   Add Photo
                 </Button>
-                <Button type="button" variant="outline" className="flex-1 py-6" leftIcon={<MapPin size={20} />}>
+                <Button type="button" variant="secondary" className="flex-1 py-6" leftIcon={<MapPin size={20} />}>
                   Add Location
                 </Button>
               </div>
@@ -139,7 +139,7 @@ export default function ReportPage() {
           </CivicCard>
         ) : (
           <div className="space-y-6">
-            <CivicCard className="p-8 animate-in fade-in slide-in-from-bottom-4 duration-500" accentColor="green" variant="glass">
+            <CivicCard className="p-8 animate-in fade-in slide-in-from-bottom-4 duration-500" accentColor="success" variant="glass">
               <div className="flex items-start justify-between mb-8">
                 <div>
                   <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Grievance Submitted!</h2>
@@ -180,7 +180,7 @@ export default function ReportPage() {
               </div>
 
               <div className="mt-8 pt-8 border-t border-slate-100 dark:border-white/10 flex gap-4">
-                <Button onClick={() => setResult(null)} variant="outline" className="flex-1 py-4">
+                <Button onClick={() => setResult(null)} variant="secondary" className="flex-1 py-4">
                   Submit Another
                 </Button>
                 <Button variant="primary" className="flex-1 py-4">

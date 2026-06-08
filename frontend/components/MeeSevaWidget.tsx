@@ -30,7 +30,7 @@ export default function MeeSevaWidget() {
   if (isLoading) return <div className="h-48 animate-pulse bg-slate-100 rounded-xl" />;
 
   return (
-    <CivicCard title="Mee Seva Centers" subtitle="Official Government Service Points" accentColor="blue">
+    <CivicCard title="Mee Seva Centers" subtitle="Official Government Service Points" accentColor="civic">
       <div className="space-y-4">
         <div className="grid grid-cols-1 gap-2">
           {centers.length > 0 ? centers.map((c, idx) => (

@@ -114,7 +114,7 @@ export default function NewsPage() {
           <CivicCard 
             key={item.id} 
             className="p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-start group hover:border-blue-400 dark:hover:border-blue-500/50 transition-all cursor-pointer" 
-            accentColor={item.category === 'weather' ? 'amber' : 'blue'}
+            accentColor={item.category === 'weather' ? 'alert' : 'civic'}
           >
             <div className="w-full md:w-48 h-48 rounded-xl bg-slate-50 dark:bg-slate-800 shrink-0 overflow-hidden border border-slate-100 dark:border-white/10 flex items-center justify-center text-5xl relative">
                {(item.image_url || extractImageFromHtml(item.content)) ? (

@@ -87,7 +87,7 @@ export default function MarketRatesPage() {
 
       {/* Gold & Silver */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <CivicCard accentColor="amber" className="relative overflow-hidden">
+        <CivicCard accentColor="alert" className="relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-amber-500/10 to-transparent rounded-bl-full" />
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center">
@@ -123,7 +123,7 @@ export default function MarketRatesPage() {
         </CivicCard>
 
         {/* Fuel Prices */}
-        <CivicCard accentColor="emerald" className="relative overflow-hidden">
+        <CivicCard accentColor="success" className="relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-emerald-500/10 to-transparent rounded-bl-full" />
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center">

@@ -40,7 +40,7 @@ export default function SchemesPage() {
       </header>
 
       {step === 1 && (
-        <CivicCard className="p-8 space-y-6" accentColor="green">
+        <CivicCard className="p-8 space-y-6" accentColor="success">
           <div className="space-y-4">
             <h2 className="text-sm font-black uppercase tracking-wider text-slate-500">Step 1: Primary Occupation</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -66,7 +66,7 @@ export default function SchemesPage() {
       )}
 
       {step === 2 && (
-        <CivicCard className="p-8 space-y-6" accentColor="green">
+        <CivicCard className="p-8 space-y-6" accentColor="success">
           <div className="space-y-4">
             <h2 className="text-sm font-black uppercase tracking-wider text-slate-500">Step 2: Economic Details</h2>
             <div className="space-y-4">
@@ -113,7 +113,7 @@ export default function SchemesPage() {
           </h2>
           <div className="grid grid-cols-1 gap-4">
             {results.length > 0 ? results.map((res, idx) => (
-              <CivicCard key={idx} className={`${res.is_eligible ? 'bg-white' : 'bg-slate-50/50 opacity-75'}`} accentColor={res.is_eligible ? 'green' : 'amber'}>
+              <CivicCard key={idx} className={`${res.is_eligible ? 'bg-white' : 'bg-slate-50/50 opacity-75'}`} accentColor={res.is_eligible ? 'success' : 'alert'}>
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <h3 className="text-lg font-black tracking-tight text-slate-900 uppercase">{res.scheme_id.replace(/-/g, ' ')}</h3>

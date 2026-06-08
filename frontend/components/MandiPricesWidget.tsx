@@ -25,7 +25,7 @@ export default function MandiPricesWidget() {
   if (isLoading) return <div className="h-48 animate-pulse bg-slate-100 rounded-xl" />;
 
   return (
-    <CivicCard title="Mandi Watch" subtitle="Essential Commodity Prices" accentColor="green">
+    <CivicCard title="Mandi Watch" subtitle="Essential Commodity Prices" accentColor="success">
       <div className="space-y-4">
         <div className="grid grid-cols-1 gap-2">
           {prices.length > 0 ? prices.map((item, idx) => (

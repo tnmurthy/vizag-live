@@ -54,7 +54,7 @@ export default function PublicWorksPage() {
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Tracking infrastructure transparency in your ward</p>
         </div>
         <div className="flex gap-2">
-          <CivicCard className="px-4 py-2 border-slate-200" accentColor="green">
+          <CivicCard className="px-4 py-2 border-slate-200" accentColor="success">
             <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600">{summary?.active_count} Active Projects</span>
           </CivicCard>
         </div>
@@ -66,7 +66,7 @@ export default function PublicWorksPage() {
           <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Investment</p>
           <p className="text-xl font-black text-slate-900">₹{(summary?.total_investment / 10000000).toFixed(1)} Cr</p>
         </CivicCard>
-        <CivicCard className="text-center space-y-1" accentColor="green">
+        <CivicCard className="text-center space-y-1" accentColor="success">
           <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Completion Rate</p>
           <p className="text-xl font-black text-emerald-600">{summary?.completion_rate}%</p>
         </CivicCard>
@@ -82,7 +82,7 @@ export default function PublicWorksPage() {
           <h2 className="text-sm font-black uppercase tracking-widest text-slate-500">Active Infrastructure Projects</h2>
           <div className="grid grid-cols-1 gap-6">
             {projects.map((project) => (
-              <CivicCard key={project.id} className="p-6 md:p-8 space-y-6 bg-white" accentColor={project.status === 'completed' ? 'green' : 'blue'}>
+              <CivicCard key={project.id} className="p-6 md:p-8 space-y-6 bg-white" accentColor={project.status === 'completed' ? 'success' : 'civic'}>
                 <div className="flex flex-col md:flex-row justify-between gap-4">
                   <div className="space-y-1">
                     <h3 className="text-lg font-black tracking-tight text-slate-900 uppercase">{project.title}</h3>
@@ -155,7 +155,7 @@ export default function PublicWorksPage() {
                 { id: 'TND-01', title: 'Community Hall Renovation', dept: 'GVMC Engineering', budget: '₹25 L', deadline: '15 Days' },
                 { id: 'TND-02', title: 'Smart Street Lighting Ph III', dept: 'MA&UD', budget: '₹1.8 Cr', deadline: '22 Days' }
               ].map(tender => (
-                <CivicCard key={tender.id} className="p-5 bg-white border-dashed" accentColor="blue">
+                <CivicCard key={tender.id} className="p-5 bg-white border-dashed" accentColor="civic">
                    <div className="flex justify-between items-start mb-3">
                       <div>
                         <p className="text-[10px] font-black uppercase tracking-tighter text-blue-600">{tender.dept}</p>

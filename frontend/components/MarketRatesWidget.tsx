@@ -25,7 +25,7 @@ export default function MarketRatesWidget() {
   if (isLoading) return <div className="h-32 animate-pulse bg-slate-100 rounded-xl" />;
 
   return (
-    <CivicCard title="Daily Rates" subtitle="Market Intelligence" accentColor="amber">
+    <CivicCard title="Daily Rates" subtitle="Market Intelligence" accentColor="alert">
       <div className="space-y-4">
          {/* Gold & Silver */}
          <div className="grid grid-cols-2 gap-4">

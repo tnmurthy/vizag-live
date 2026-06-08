@@ -15,7 +15,7 @@ export default function PowerTariffWidget() {
   };
 
   return (
-    <CivicCard title="Power Tariff" subtitle="Bill Calculator" accentColor="blue">
+    <CivicCard title="Power Tariff" subtitle="Bill Calculator" accentColor="civic">
       <div className="space-y-4">
         <div>
           <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Monthly Units (kWh)</label>

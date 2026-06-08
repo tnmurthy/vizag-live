@@ -33,7 +33,7 @@ export default function BudgetWidget() {
   ];
 
   return (
-    <CivicCard title="Budget Explainer" subtitle="Where your tax money goes" accentColor="blue">
+    <CivicCard title="Budget Explainer" subtitle="Where your tax money goes" accentColor="civic">
       <div className="space-y-6">
         {/* Simplified Stacked Bar */}
         <div className="w-full h-8 flex rounded-lg overflow-hidden shadow-inner border border-slate-100">

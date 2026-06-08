@@ -52,7 +52,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
       <AlertBanner />
 
       {/* Financial Transparency Layer */}
-      <CivicCard title="LAD Fund Flow Transparency" subtitle="Tracking every rupee from allocation to on-ground assets" accentColor="blue" className="w-full">
+      <CivicCard title="LAD Fund Flow Transparency" subtitle="Tracking every rupee from allocation to on-ground assets" accentColor="civic" className="w-full">
          <FundFlowSankey data={{
            total: (officials[0]?.total_lad_allocation / 10000000) || 100, 
            admin: (officials[0]?.total_lad_allocation * 0.05 / 10000000) || 5,
@@ -73,7 +73,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         {/* Utility Status Widget */}
-        <CivicCard title="Live Utilities" accentColor="blue" className="lg:row-span-2">
+        <CivicCard title="Live Utilities" accentColor="civic" className="lg:row-span-2">
           <div className="space-y-4">
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-100">
                <div className="flex items-center gap-3">
@@ -102,7 +102,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
         </CivicCard>
 
         {/* Infrastructure Widget */}
-        <CivicCard title="Ward Infrastructure" className="lg:col-span-2" accentColor="green">
+        <CivicCard title="Ward Infrastructure" className="lg:col-span-2" accentColor="success">
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-3">
                  <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Active Works</p>
@@ -123,7 +123,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
         </CivicCard>
 
         {/* Elected Representative Widget (Live Data) */}
-        <CivicCard title="Elected Representative" accentColor="amber">
+        <CivicCard title="Elected Representative" accentColor="alert">
           {isLoading ? (
             <div className="animate-pulse space-y-4">
                <div className="flex gap-4 items-center">

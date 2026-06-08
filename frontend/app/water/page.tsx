@@ -75,7 +75,7 @@ export default function WaterPage() {
         {/* Countdown Card */}
         <CivicCard 
           variant="glass" 
-          accentColor="blue"
+          accentColor="civic"
           className="flex flex-col items-center justify-center text-center p-8 lg:p-10"
         >
           <div className="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-6 animate-pulse-slow">
@@ -95,7 +95,7 @@ export default function WaterPage() {
 
         {/* Status Card */}
         <div className="space-y-6">
-          <CivicCard title="Supply Status" accentColor="green" variant="default">
+          <CivicCard title="Supply Status" accentColor="success" variant="default">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 shrink-0 rounded-full bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 size={24} />
@@ -145,3 +145,4 @@ export default function WaterPage() {
     </div>
   );
 }
+

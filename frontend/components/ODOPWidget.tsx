@@ -30,7 +30,7 @@ export default function ODOPWidget() {
   if (!product) return null;
 
   return (
-    <CivicCard title="District Pride" subtitle="One District One Product (ODOP)" accentColor="amber">
+    <CivicCard title="District Pride" subtitle="One District One Product (ODOP)" accentColor="alert">
       <div className="space-y-4">
         <div className="flex gap-4 items-start">
           <div className="w-20 h-20 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-4xl shadow-sm">

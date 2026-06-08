@@ -47,7 +47,7 @@ export default function JobsPage() {
       {/* Jobs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filtered.map(job => (
-          <CivicCard key={job.id} className="p-6 space-y-6 group hover:border-blue-300 transition-all bg-white" accentColor={job.cat === 'government' ? "amber" : "blue"}>
+          <CivicCard key={job.id} className="p-6 space-y-6 group hover:border-blue-300 transition-all bg-white" accentColor={job.cat === 'government' ? "alert" : "civic"}>
             <div className="flex justify-between items-start">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">

@@ -55,7 +55,7 @@ export default function SOSPage() {
       {/* Contacts Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filtered.map(contact => (
-          <CivicCard key={contact.id} className="p-6 flex items-center justify-between group hover:border-red-200 transition-all bg-white" accentColor={contact.is_local ? "green" : "blue"}>
+          <CivicCard key={contact.id} className="p-6 flex items-center justify-between group hover:border-red-200 transition-all bg-white" accentColor={contact.is_local ? "success" : "civic"}>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${

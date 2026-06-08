@@ -5,7 +5,7 @@ import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { useArea } from '@/lib/AreaContext';
-import { Zap, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Zap, AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
 
 export default function PowerPage() {
   const { selectedArea } = useArea();
@@ -50,7 +50,7 @@ export default function PowerPage() {
         className={`p-10 text-center flex flex-col items-center justify-center ${
           isNormal ? '' : 'border-amber-500/30 dark:border-amber-500/30 bg-amber-50/50 dark:bg-amber-500/5'
         }`} 
-        accentColor={isNormal ? 'green' : 'amber'}
+        accentColor={isNormal ? 'success' : 'alert'}
       >
         <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-6 shadow-sm border ${
           isNormal ? 'bg-emerald-100 dark:bg-emerald-500/20 border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400' : 'bg-amber-100 dark:bg-amber-500/20 border-amber-200 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 animate-pulse-slow'
@@ -130,7 +130,7 @@ export default function PowerPage() {
       {/* Report Button */}
       <CivicCard className="p-8 text-center bg-slate-50/50 dark:bg-white/[0.02] border-dashed border-slate-200 dark:border-white/10 shadow-none flex flex-col items-center">
         <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">Experiencing a blackout not listed here?</p>
-        <Button variant="outline" rightIcon={<Zap size={16} />}>
+        <Button variant="secondary" rightIcon={<Zap size={16} />}>
           Report No-Power
         </Button>
       </CivicCard>

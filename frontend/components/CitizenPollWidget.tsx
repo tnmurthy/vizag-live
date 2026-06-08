@@ -13,7 +13,7 @@ export default function CitizenPollWidget() {
   };
 
   return (
-    <CivicCard title="Citizen Poll" subtitle="Local Voice" accentColor="blue">
+    <CivicCard title="Citizen Poll" subtitle="Local Voice" accentColor="civic">
       <div className="space-y-4">
         <p className="text-sm font-bold text-slate-900 uppercase leading-tight">
           Should the new ward park feature a community composting zone?

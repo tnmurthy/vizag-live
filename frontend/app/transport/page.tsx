@@ -85,7 +85,7 @@ export default function TransportPage() {
           <CivicCard 
             key={arrival.id} 
             className="p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group transition-all" 
-            accentColor={arrival.type === 'train' ? "blue" : "amber"}
+            accentColor={arrival.type === 'train' ? "civic" : "alert"}
           >
             <div className="flex items-center gap-4 sm:gap-6">
               <div className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl flex flex-col items-center justify-center shadow-sm ${
@@ -118,7 +118,7 @@ export default function TransportPage() {
 
       {/* Network Map / Info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
-        <CivicCard title="Service Alerts" accentColor="blue" className="bg-slate-50/50 dark:bg-white/[0.02]">
+        <CivicCard title="Service Alerts" accentColor="civic" className="bg-slate-50/50 dark:bg-white/[0.02]">
           <div className="flex items-start gap-3 p-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20">
             <Info size={18} className="text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
             <p className="text-[11px] sm:text-xs font-bold text-blue-800 dark:text-blue-300 leading-relaxed uppercase tracking-widest">
@@ -135,7 +135,7 @@ export default function TransportPage() {
               { label: 'Monthly Pass', icon: ArrowRight }, 
               { label: 'Complaint', icon: AlertCircle }
             ].map(link => (
-              <Button key={link.label} variant="outline" size="sm" className="justify-start px-3">
+              <Button key={link.label} variant="secondary" size="sm" className="justify-start px-3">
                 <link.icon size={14} className="mr-2" />
                 {link.label}
               </Button>

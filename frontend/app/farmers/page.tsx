@@ -141,7 +141,7 @@ export default function FarmersPage() {
 
       {/* Mandi Snapshot */}
       {mandi.length > 0 && (
-        <CivicCard title="Mandi Price Snapshot" accentColor="amber">
+        <CivicCard title="Mandi Price Snapshot" accentColor="alert">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
@@ -169,7 +169,7 @@ export default function FarmersPage() {
       )}
 
       {/* Government Schemes for Farmers */}
-      <CivicCard title="Active Farmer Schemes" accentColor="blue">
+      <CivicCard title="Active Farmer Schemes" accentColor="civic">
         <div className="space-y-3">
           {[
             { name: 'YSR Rythu Bharosa', benefit: '₹13,500/year', status: 'Active' },

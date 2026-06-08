@@ -33,7 +33,7 @@ export default function PanchangWidget() {
     <CivicCard 
       title={isTelugu ? "తెలుగు పంచాంగం" : "Telugu Panchangam"} 
       subtitle={new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-      accentColor="amber"
+      accentColor="alert"
     >
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-3">

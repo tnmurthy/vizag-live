@@ -36,7 +36,7 @@ export default function LivePulseWidget() {
   }, [selectedArea]);
 
   return (
-    <CivicCard title="Live Area Pulse" subtitle="Real-time Environment & Mobility" accentColor="blue">
+    <CivicCard title="Live Area Pulse" subtitle="Real-time Environment & Mobility" accentColor="civic">
       {isLoading ? (
         <div className="animate-pulse space-y-4">
           <div className="h-8 bg-slate-100 rounded w-full" />
