@@ -27,7 +27,7 @@ export default function AIAssistantPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/chat`, {
+      const response = await fetch(`/api/v2/civic/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: input }),

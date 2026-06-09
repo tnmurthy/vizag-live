@@ -14,17 +14,11 @@ export function stripHtml(html: string): string {
 /** Get the base API URL for the backend */
 export function getBackendUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-  if (envUrl) return envUrl;
+  if (envUrl && envUrl !== 'http://localhost:8000') return envUrl;
   
-  // Production fallback
-  if (typeof window !== 'undefined' && window.location.hostname === 'www.vizag.live') {
-    return 'https://www.vizag.live';
-  }
-  
-  if (typeof window !== 'undefined' && window.location.hostname === 'vizag-live.vercel.app') {
-    return 'https://vizag-live.vercel.app';
+  if (typeof window !== 'undefined') {
+    return '';
   }
 
-  // Local development fallback
   return 'http://localhost:8000';
 }

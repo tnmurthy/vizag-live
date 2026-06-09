@@ -17,7 +17,7 @@ export default function SchemesPage() {
   const handleCheck = async () => {
     setIsChecking(true);
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/schemes/check`, {
+      const response = await fetch(`/api/v2/civic/schemes/check`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(profile),

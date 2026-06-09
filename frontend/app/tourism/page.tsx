@@ -17,7 +17,7 @@ export default function TourismPage() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/tourism/status?area_id=${areaId}`);
+        const res = await fetch(`/api/v2/civic/tourism/status?area_id=${areaId}`);
         const data = await res.json();
         setAttractions(data);
       } catch (error) {

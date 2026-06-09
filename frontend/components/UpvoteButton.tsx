@@ -17,7 +17,7 @@ export default function UpvoteButton({ reportId, initialCount }: UpvoteButtonPro
     setIsVoting(true);
     
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/report/${reportId}/upvote`, {
+      const response = await fetch(`/api/v2/civic/report/${reportId}/upvote`, {
         method: 'POST'
       });
       const data = await response.json();

@@ -31,7 +31,7 @@ export default function PushNotifier() {
         });
 
         // Send to backend
-        await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/push/subscribe`, {
+        await fetch(`/api/v2/civic/push/subscribe`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

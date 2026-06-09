@@ -10,7 +10,7 @@ export default function NOCDashboard() {
   useEffect(() => {
     const fetchStatus = async () => {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/monitoring/status`);
+        const res = await fetch(`/api/v2/civic/monitoring/status`);
         const data = await res.json();
         setAgents(data);
       } catch (error) {

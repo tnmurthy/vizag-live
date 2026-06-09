@@ -12,7 +12,7 @@ export default function PanchangWidget() {
   useEffect(() => {
     const fetchPanchang = async () => {
       try {
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
         const res = await fetch(`${backendUrl}/api/v2/civic/pulse/panchang`);
         const data = await res.json();
         setData(data);

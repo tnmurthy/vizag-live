@@ -18,7 +18,7 @@ export default function HomepageNewsFeed() {
       setLoading(true);
       try {
         const areaParam = selectedArea ? `&area_id=${selectedArea.id}` : '';
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
         const url = `${backendUrl}/api/v2/civic/news/feed?category=all&limit=4${areaParam}`;
         
         const response = await fetch(url);

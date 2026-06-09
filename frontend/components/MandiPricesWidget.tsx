@@ -10,7 +10,7 @@ export default function MandiPricesWidget() {
   useEffect(() => {
     const fetchPrices = async () => {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/rates/market`);
+        const res = await fetch(`/api/v2/civic/pulse/rates/market`);
         const data = await res.json();
         setPrices(data);
       } catch (error) {

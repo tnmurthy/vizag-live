@@ -12,8 +12,8 @@ export default function ParityWidgets() {
     const fetchParityData = async () => {
       try {
         const [shlokaRes, agriRes] = await Promise.all([
-          fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/parity/shloka`),
-          fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/parity/agri`)
+          fetch(`/api/v2/civic/pulse/parity/shloka`),
+          fetch(`/api/v2/civic/pulse/parity/agri`)
         ]);
         setShloka(await shlokaRes.json());
         setAgri(await agriRes.json());

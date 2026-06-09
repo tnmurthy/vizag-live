@@ -14,7 +14,7 @@ export default function MeeSevaWidget() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
-        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
         const res = await fetch(`${backendUrl}/api/v2/civic/pulse/mee-seva?area_id=${areaId}`);
         const data = await res.json();
         setCenters(data);

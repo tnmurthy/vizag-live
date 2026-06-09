@@ -16,8 +16,8 @@ export default function LivePulseWidget() {
       try {
         const areaId = selectedArea?.id || 'all';
         const [envRes, trafficRes] = await Promise.all([
-          fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/environment?area_id=${areaId}`),
-          fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/traffic?area_id=${areaId}`)
+          fetch(`/api/v2/civic/pulse/environment?area_id=${areaId}`),
+          fetch(`/api/v2/civic/pulse/traffic?area_id=${areaId}`)
         ]);
         
         const envData = await envRes.json();

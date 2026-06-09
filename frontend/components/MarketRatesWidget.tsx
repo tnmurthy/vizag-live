@@ -10,7 +10,7 @@ export default function MarketRatesWidget() {
   useEffect(() => {
     const fetchRates = async () => {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/rates/daily?city=Visakhapatnam`);
+        const res = await fetch(`/api/v2/civic/pulse/rates/daily?city=Visakhapatnam`);
         const data = await res.json();
         setRates(data);
       } catch (error) {

@@ -16,7 +16,7 @@ export default function IndustrialAQIWidget() {
       try {
         const areaId = selectedArea?.id || 'all';
         const areaName = selectedArea?.name || '';
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/civic/pulse/environment?area_id=${areaId}&area_name=${areaName}`);
+        const res = await fetch(`/api/v2/civic/pulse/environment?area_id=${areaId}&area_name=${areaName}`);
         const data = await res.json();
         setEnv(data);
       } catch (error) {
