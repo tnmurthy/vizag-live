@@ -18,7 +18,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
     const fetchOfficials = async () => {
       setIsLoading(true);
       try {
-        const backendUrl = getBackendUrl();
+        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
         const response = await fetch(`${backendUrl}/api/v2/civic/officials?area_id=all`);
         const data = await response.json();
         setOfficials(data);

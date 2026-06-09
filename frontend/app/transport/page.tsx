@@ -16,7 +16,7 @@ export default function TransportPage() {
     const fetchArrivals = async () => {
       if (!selectedArea) return;
       try {
-        const backendUrl = getBackendUrl();
+        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
         // Need to fetch both train and bus, or just fetch all
         const resTrain = await fetch(`${backendUrl}/api/v2/civic/transport/arrivals?area_id=${selectedArea.id}&type=train`);
         const resBus = await fetch(`${backendUrl}/api/v2/civic/transport/arrivals?area_id=${selectedArea.id}&type=bus`);
