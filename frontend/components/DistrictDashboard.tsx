@@ -211,21 +211,3 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
     </div>
   );
 }
-ssName="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Health</p>
-               <p className="text-xs font-bold text-slate-600 uppercase tracking-tight leading-tight">Mega health camp this Sunday at Ward Office.</p>
-             </div>
-          </div>
-        </CivicCard>
-
-      </div>
-    </div>
-  );
-}
-        </div>
-          </div>
-        </CivicCard>
-
-      </div>
-    </div>
-  );
-}

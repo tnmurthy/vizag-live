@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { Flame, Droplet, Zap, CircleDollarSign } from "lucide-react";
 import { cn, getBackendUrl } from "@/lib/utils";
 
-import { getBackendUrl } from '@/lib/utils';
-
 export default function DailyEssentialsStrip() {
   const [items, setItems] = useState<any[]>([]);
 

@@ -209,10 +209,3 @@ export default function MarketRatesPage() {
     </div>
   );
 }
-o fetch latest prices.</p>
-          </div>
-        )}
-      </CivicCard>
-    </div>
-  );
-}
