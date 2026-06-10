@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function ParityWidgets() {
   const [shloka, setShloka] = useState<any>(null);
@@ -12,8 +13,8 @@ export default function ParityWidgets() {
     const fetchParityData = async () => {
       try {
         const [shlokaRes, agriRes] = await Promise.all([
-          fetch(`/api/v2/civic/pulse/parity/shloka`),
-          fetch(`/api/v2/civic/pulse/parity/agri`)
+          fetch(`${getBackendUrl()}/api/v2/civic/pulse/parity/shloka`),
+          fetch(`${getBackendUrl()}/api/v2/civic/pulse/parity/agri`)
         ]);
         setShloka(await shlokaRes.json());
         setAgri(await agriRes.json());

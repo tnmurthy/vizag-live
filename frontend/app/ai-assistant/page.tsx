@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function AIAssistantPage() {
   const [messages, setMessages] = useState([
@@ -27,7 +28,7 @@ export default function AIAssistantPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`/api/v2/civic/chat`, {
+      const response = await fetch(`${getBackendUrl()}/api/v2/civic/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: input }),

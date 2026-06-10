@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
 import { Factory, Wind, Activity, Info } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function IndustrialAQIWidget() {
   const { selectedArea } = useArea();
@@ -16,7 +17,7 @@ export default function IndustrialAQIWidget() {
       try {
         const areaId = selectedArea?.id || 'all';
         const areaName = selectedArea?.name || '';
-        const res = await fetch(`/api/v2/civic/pulse/environment?area_id=${areaId}&area_name=${areaName}`);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/pulse/environment?area_id=${areaId}&area_name=${areaName}`);
         const data = await res.json();
         setEnv(data);
       } catch (error) {

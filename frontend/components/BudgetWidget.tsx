@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function BudgetWidget() {
   const { selectedArea } = useArea();
@@ -14,7 +15,8 @@ export default function BudgetWidget() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
-        const res = await fetch(`/api/v2/civic/pulse/budget?area_id=${areaId}`);
+        const backendUrl = getBackendUrl();
+        const res = await fetch(`${backendUrl}/api/v2/civic/pulse/budget?area_id=${areaId}`);
         const data = await res.json();
         setBudget(data);
       } catch (error) {

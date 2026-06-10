@@ -6,6 +6,7 @@ import Badge from '@/components/ui/Badge';
 import { useArea } from '@/lib/AreaContext';
 import { Camera, Map, Users, Clock, Info, Compass, Ticket, ExternalLink } from 'lucide-react';
 import BeachSafetyWidget from '@/components/BeachSafetyWidget';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function TourismPage() {
   const { selectedArea } = useArea();
@@ -17,7 +18,7 @@ export default function TourismPage() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
-        const res = await fetch(`/api/v2/civic/tourism/status?area_id=${areaId}`);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/tourism/status?area_id=${areaId}`);
         const data = await res.json();
         setAttractions(data);
       } catch (error) {

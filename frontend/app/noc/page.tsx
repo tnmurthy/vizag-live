@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function NOCDashboard() {
   const [agents, setAgents] = useState<any[]>([]);
@@ -10,7 +11,7 @@ export default function NOCDashboard() {
   useEffect(() => {
     const fetchStatus = async () => {
       try {
-        const res = await fetch(`/api/v2/civic/monitoring/status`);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/monitoring/status`);
         const data = await res.json();
         setAgents(data);
       } catch (error) {

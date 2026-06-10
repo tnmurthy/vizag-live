@@ -30,7 +30,7 @@ export default function PanchangPage() {
     const fetchPanchang = async () => {
       setLoading(true);
       try {
-        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
+        const backendUrl = getBackendUrl();
         const res = await fetch(`${backendUrl}/api/v2/civic/pulse/panchang`);
         if (res.ok) {
           const data = await res.json();

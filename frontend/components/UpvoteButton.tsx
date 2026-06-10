@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getBackendUrl } from '@/lib/utils';
 
 interface UpvoteButtonProps {
   reportId: number;
@@ -17,7 +18,7 @@ export default function UpvoteButton({ reportId, initialCount }: UpvoteButtonPro
     setIsVoting(true);
     
     try {
-      const response = await fetch(`/api/v2/civic/report/${reportId}/upvote`, {
+      const response = await fetch(`${getBackendUrl()}/api/v2/civic/report/${reportId}/upvote`, {
         method: 'POST'
       });
       const data = await response.json();

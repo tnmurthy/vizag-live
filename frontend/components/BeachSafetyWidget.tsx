@@ -5,6 +5,7 @@ import CivicCard from './ui/CivicCard';
 import Badge from './ui/Badge';
 import { useArea } from '@/lib/AreaContext';
 import { Waves, Wind, AlertTriangle, Anchor } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function BeachSafetyWidget() {
   const { selectedArea } = useArea();
@@ -16,7 +17,7 @@ export default function BeachSafetyWidget() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
-        const res = await fetch(`/api/v2/civic/coastal/safety?area_id=${areaId}`);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/coastal/safety?area_id=${areaId}`);
         const data = await res.json();
         setBeaches(data);
       } catch (error) {

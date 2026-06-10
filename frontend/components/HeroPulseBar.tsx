@@ -13,6 +13,12 @@ export default function HeroPulseBar() {
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const bgGradient =
+    hour < 6  ? "from-indigo-950 via-purple-900 to-slate-900" :
+    hour < 11 ? "from-rose-900 via-orange-800 to-amber-800" :
+    hour < 17 ? "from-sky-900 via-blue-900 to-slate-900" :
+    hour < 20 ? "from-orange-900 via-rose-900 to-purple-950" :
+                "from-slate-950 via-indigo-950 to-slate-900";
 
   useEffect(() => {
     // In real app, fetch from /api/v2/civic/pulse/environment
@@ -32,7 +38,7 @@ export default function HeroPulseBar() {
   }
 
   return (
-    <div className="bg-gradient-to-r from-slate-900 to-slate-800 dark:from-dark-bg-secondary dark:to-dark-bg rounded-2xl p-4 sm:p-5 mb-6 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className={`bg-gradient-to-r ${bgGradient} rounded-2xl p-4 sm:p-5 mb-6 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-bottom-4 duration-700`}>
       <div className="flex items-center gap-4">
         <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-md">
           <Cloud className="text-white" size={24} />

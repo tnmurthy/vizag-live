@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function HealthcareWidget() {
   const { selectedArea } = useArea();
@@ -14,7 +15,7 @@ export default function HealthcareWidget() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
-        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
+        const backendUrl = getBackendUrl();
         const res = await fetch(`${backendUrl}/api/v2/civic/pulse/healthcare?area_id=${areaId}`);
         const data = await res.json();
         setFacilities(data);

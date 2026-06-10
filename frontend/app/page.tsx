@@ -16,9 +16,6 @@ import HomepageNewsFeed from '@/components/HomepageNewsFeed';
 import CitizenPollWidget from '@/components/CitizenPollWidget';
 import MeeSevaWidget from '@/components/MeeSevaWidget';
 import HealthcareWidget from '@/components/HealthcareWidget';
-import BudgetWidget from '@/components/BudgetWidget';
-import ODOPWidget from '@/components/ODOPWidget';
-import PanchangWidget from '@/components/PanchangWidget';
 import { Map, MapPin, ChevronDown, ChevronUp, User } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
@@ -33,7 +30,6 @@ export default function Home() {
   const { t } = useLocale();
   const [showSelector, setShowSelector] = useState(false);
   const [showMap, setShowMap] = useState(false);
-  const [showMore, setShowMore] = useState(false);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -84,17 +80,17 @@ export default function Home() {
       <StoriesBar />
       <AlertBanner />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 isolate">
         
         {/* Left Column (Primary Content) - 8 cols */}
-        <div className="lg:col-span-8 space-y-8">
+        <div className="lg:col-span-8 space-y-8 isolate">
           <QuickAccessGrid />
           <DailyEssentialsStrip />
           <HomepageNewsFeed />
         </div>
 
         {/* Right Column (Contextual Content) - 4 cols */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="lg:col-span-4 space-y-6 isolate">
           
           {/* Your Area Consolidated Widget */}
           <CivicCard title="Your Ward Updates" accentColor="civic" className="bg-slate-50/50 dark:bg-white/[0.02]">
@@ -144,31 +140,6 @@ export default function Home() {
           <MeeSevaWidget />
           <HealthcareWidget />
           
-        </div>
-      </div>
-
-      {/* Progressive Disclosure for secondary widgets */}
-      <div className="pt-8 mt-8 border-t border-slate-200 dark:border-white/10">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-black tracking-tight">Explore More Services</h2>
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            onClick={() => setShowMore(!showMore)}
-            rightIcon={showMore ? <ChevronUp size={16}/> : <ChevronDown size={16}/>}
-          >
-            {showMore ? "Show Less" : "Show All"}
-          </Button>
-        </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <PanchangWidget />
-          {showMore && (
-            <>
-              <div className="animate-in fade-in duration-500"><BudgetWidget /></div>
-              <div className="animate-in fade-in duration-500 delay-75"><ODOPWidget /></div>
-            </>
-          )}
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { useArea } from '@/lib/AreaContext';
 import { Train, Bus, Info, ArrowRight, Navigation2, CreditCard, AlertCircle } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function TransportPage() {
   const { selectedArea } = useArea();
@@ -16,7 +17,7 @@ export default function TransportPage() {
     const fetchArrivals = async () => {
       if (!selectedArea) return;
       try {
-        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
+        const backendUrl = getBackendUrl();
         // Need to fetch both train and bus, or just fetch all
         const resTrain = await fetch(`${backendUrl}/api/v2/civic/transport/arrivals?area_id=${selectedArea.id}&type=train`);
         const resBus = await fetch(`${backendUrl}/api/v2/civic/transport/arrivals?area_id=${selectedArea.id}&type=bus`);

@@ -14,12 +14,7 @@ export function stripHtml(html: string): string {
 /** Get the base API URL for the backend */
 export function getBackendUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-  if (envUrl && envUrl !== 'http://localhost:8000') return envUrl;
-  
-  if (typeof window !== 'undefined') {
-    return '';
-  }
-
+  if (envUrl) return envUrl;
   return 'http://localhost:8000';
 }
 
@@ -27,4 +22,18 @@ export function extractImageFromHtml(html: string): string | null {
   if (!html) return null;
   const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
   return match ? match[1] : null;
+}
+
+export function getCityFromArea(area: any): string {
+  if (!area) return 'Visakhapatnam';
+  const validCities = ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati', 'Kurnool'];
+  if (validCities.includes(area.name)) return area.name;
+  if (validCities.includes(area.parent)) return area.parent;
+  for (const city of validCities) {
+    if (area.name.toLowerCase().includes(city.toLowerCase()) || 
+        (area.parent && area.parent.toLowerCase().includes(city.toLowerCase()))) {
+      return city;
+    }
+  }
+  return 'Visakhapatnam';
 }

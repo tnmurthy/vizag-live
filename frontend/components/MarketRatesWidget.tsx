@@ -2,15 +2,19 @@
 
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
+import { getBackendUrl, getCityFromArea } from '@/lib/utils';
+import { useArea } from '@/lib/AreaContext';
 
 export default function MarketRatesWidget() {
+  const { selectedArea } = useArea();
   const [rates, setRates] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const city = getCityFromArea(selectedArea);
 
   useEffect(() => {
     const fetchRates = async () => {
       try {
-        const res = await fetch(`/api/v2/civic/pulse/rates/daily?city=Visakhapatnam`);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/pulse/rates/daily?city=${city}`);
         const data = await res.json();
         setRates(data);
       } catch (error) {
@@ -20,12 +24,14 @@ export default function MarketRatesWidget() {
       }
     };
     fetchRates();
-  }, []);
+  }, [city]);
 
   if (isLoading) return <div className="h-32 animate-pulse bg-slate-100 rounded-xl" />;
 
+  const displayCity = city === 'Visakhapatnam' ? 'Vizag' : city;
+
   return (
-    <CivicCard title="Daily Rates" subtitle="Market Intelligence" accentColor="alert">
+    <CivicCard title={`Daily Rates (${displayCity})`} subtitle="Market Intelligence" accentColor="alert">
       <div className="space-y-4">
          {/* Gold & Silver */}
          <div className="grid grid-cols-2 gap-4">
@@ -44,14 +50,14 @@ export default function MarketRatesWidget() {
             <div className="flex justify-between items-center py-2 border-b border-slate-50">
                <div className="flex items-center gap-2">
                   <span className="text-xs">⛽</span>
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Petrol (Vizag)</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Petrol ({displayCity})</span>
                </div>
                <span className="text-sm font-mono font-black text-slate-900">₹{rates?.fuel?.petrol_price || '109.66'}</span>
             </div>
             <div className="flex justify-between items-center py-2">
                <div className="flex items-center gap-2">
                   <span className="text-xs">🚚</span>
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Diesel (Vizag)</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Diesel ({displayCity})</span>
                </div>
                <span className="text-sm font-mono font-black text-slate-900">₹{rates?.fuel?.diesel_price || '97.82'}</span>
             </div>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useArea } from '@/lib/AreaContext';
 import CivicCard from './ui/CivicCard';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function PushNotifier() {
   const { selectedArea } = useArea();
@@ -31,7 +32,7 @@ export default function PushNotifier() {
         });
 
         // Send to backend
-        await fetch(`/api/v2/civic/push/subscribe`, {
+        await fetch(`${getBackendUrl()}/api/v2/civic/push/subscribe`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function MandiPricesWidget() {
   const [prices, setPrices] = useState<any[]>([]);
@@ -10,7 +11,7 @@ export default function MandiPricesWidget() {
   useEffect(() => {
     const fetchPrices = async () => {
       try {
-        const res = await fetch(`/api/v2/civic/pulse/rates/market`);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/pulse/rates/market`);
         const data = await res.json();
         setPrices(data);
       } catch (error) {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function SchemesPage() {
   const [step, setStep] = useState(1);
@@ -17,7 +18,7 @@ export default function SchemesPage() {
   const handleCheck = async () => {
     setIsChecking(true);
     try {
-      const response = await fetch(`/api/v2/civic/schemes/check`, {
+      const response = await fetch(`${getBackendUrl()}/api/v2/civic/schemes/check`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(profile),

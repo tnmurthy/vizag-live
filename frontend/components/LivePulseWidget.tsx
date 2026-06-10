@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function LivePulseWidget() {
   const { selectedArea } = useArea();
@@ -15,9 +16,10 @@ export default function LivePulseWidget() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
+        const backendUrl = getBackendUrl();
         const [envRes, trafficRes] = await Promise.all([
-          fetch(`/api/v2/civic/pulse/environment?area_id=${areaId}`),
-          fetch(`/api/v2/civic/pulse/traffic?area_id=${areaId}`)
+          fetch(`${backendUrl}/api/v2/civic/pulse/environment?area_id=${areaId}`),
+          fetch(`${backendUrl}/api/v2/civic/pulse/traffic?area_id=${areaId}`)
         ]);
         
         const envData = await envRes.json();

@@ -6,6 +6,7 @@ import Stat from '@/components/ui/Stat';
 import Badge from '@/components/ui/Badge';
 import { useArea } from '@/lib/AreaContext';
 import { Droplets, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function WaterPage() {
   const { selectedArea } = useArea();
@@ -16,7 +17,7 @@ export default function WaterPage() {
     const fetchWaterSchedule = async () => {
       if (!selectedArea) return;
       try {
-        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
+        const backendUrl = getBackendUrl();
         const response = await fetch(`${backendUrl}/api/v2/civic/water/next?area_id=${selectedArea.id}`);
         if (!response.ok) throw new Error('Failed to fetch water schedule');
         const data = await response.json();

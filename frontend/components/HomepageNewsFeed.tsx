@@ -4,9 +4,23 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useArea } from "@/lib/AreaContext";
 import CivicCard from "./ui/CivicCard";
-import Badge from "./ui/Badge";
 import Skeleton from "./ui/Skeleton";
-import { stripHtml, extractImageFromHtml } from "@/lib/utils";
+import { stripHtml, extractImageFromHtml , getBackendUrl } from '@/lib/utils';
+
+const categoryStyle: Record<string, string> = {
+  civic:   "bg-blue-50   text-blue-600   dark:bg-blue-900/30   dark:text-blue-400",
+  weather: "bg-sky-50    text-sky-600    dark:bg-sky-900/30    dark:text-sky-400",
+  health:  "bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
+  crime:   "bg-red-50    text-red-600    dark:bg-red-900/30    dark:text-red-400",
+};
+
+function timeAgo(iso: string) {
+  const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (diff < 60)  return 'just now';
+  if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff/3600)}h ago`;
+  return `${Math.floor(diff/86400)}d ago`;
+}
 
 export default function HomepageNewsFeed() {
   const { selectedArea } = useArea();
@@ -18,7 +32,7 @@ export default function HomepageNewsFeed() {
       setLoading(true);
       try {
         const areaParam = selectedArea ? `&area_id=${selectedArea.id}` : '';
-        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
+        const backendUrl = getBackendUrl();
         const url = `${backendUrl}/api/v2/civic/news/feed?category=all&limit=4${areaParam}`;
         
         const response = await fetch(url);
@@ -82,8 +96,8 @@ export default function HomepageNewsFeed() {
         ) : (
           news.map((item) => (
             <Link key={item.id} href={`/news/${item.id}`} className="block group">
-              <CivicCard className="flex flex-row gap-4 p-4 transition-all group-hover:border-vizag-green/30 group-hover:shadow-md dark:group-hover:bg-white/[0.02]">
-                <div className="w-16 h-16 rounded-lg bg-slate-100 dark:bg-white/5 flex-shrink-0 flex items-center justify-center text-2xl border border-slate-200 dark:border-white/10 overflow-hidden relative">
+              <CivicCard className="flex flex-row gap-4 p-4 transition-all group-hover:border-vizag-green/30 group-hover:-translate-y-0.5 group-hover:shadow-md dark:group-hover:bg-white/[0.02] duration-200">
+                <div className="w-20 h-20 rounded-xl bg-slate-100 dark:bg-white/5 flex-shrink-0 flex items-center justify-center text-2xl border border-slate-200 dark:border-white/10 overflow-hidden">
                   {(item.image_url || extractImageFromHtml(item.content)) ? (
                     <img src={item.image_url || extractImageFromHtml(item.content) || ''} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -93,29 +107,30 @@ export default function HomepageNewsFeed() {
                 
                 <div className="flex-1 flex flex-col justify-center min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-vizag-green">
+                    <span className={`text-[10px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded ${categoryStyle[item.category] || 'bg-slate-50 text-slate-600'}`}>
                       {item.category}
                     </span>
-                    <span className="text-[10px] text-slate-400">•</span>
-                    <span className="text-[10px] text-slate-400">
-                      {new Date(item.published_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                    <span className="text-[10px] text-slate-400" title={new Date(item.published_at).toLocaleString()}>
+                      {timeAgo(item.published_at)}
                     </span>
                   </div>
                   
-                  <h3 className="text-sm font-bold leading-tight text-slate-900 dark:text-white group-hover:text-vizag-green transition-colors truncate">
+                  <h3 className="text-sm font-bold leading-tight text-slate-900 dark:text-white group-hover:text-vizag-green transition-colors line-clamp-2">
                     {item.title}
                   </h3>
-                  
-                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mt-1">
-                    {stripHtml(item.content)}
-                  </p>
+
+                  {item.ai_relevance_score && (
+                    <div className="mt-2 flex items-center gap-2">
+                      <div className="flex-1 h-1.5 bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-gradient-to-r from-vizag-green to-emerald-400 rounded-full transition-all duration-700"
+                          style={{ width: `${item.ai_relevance_score}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] font-black text-vizag-green shrink-0">AI {item.ai_relevance_score}%</span>
+                    </div>
+                  )}
                 </div>
-                
-                {(item.is_verified || item.ai_relevance_score >= 80) && (
-                  <div className="hidden sm:flex items-center self-start">
-                    <Badge variant="aiScore" score={item.ai_relevance_score || 85}>AI Score</Badge>
-                  </div>
-                )}
               </CivicCard>
             </Link>
           ))

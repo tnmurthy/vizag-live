@@ -13,16 +13,17 @@ test('homepage loads successfully without crashing', async ({ page }) => {
 
   // Complete onboarding
   await page.click('button:has-text("Get Started")', { force: true });
-  await page.click('button:has-text("Start Exploring")', { force: true });
+  await page.click('button:has-text("Complete Setup")', { force: true });
 
   // Wait for the modal to disappear
   await expect(onboardingTitle).not.toBeVisible();
 
   // Check that key elements of the page are rendered
-  await expect(page.locator('text=Daily Essentials')).toBeVisible();
-  await expect(page.locator('text=Quick Access')).toBeVisible();
+  await expect(page.locator('main').locator('text=Daily Essentials').first()).toBeVisible();
+  await expect(page.locator('main').locator('text=Quick Access').first()).toBeVisible();
 
   // Ensure no "Failed to fetch" or generic error screens are visible
   const errorElement = page.locator('text=Failed to fetch');
   await expect(errorElement).toHaveCount(0);
+
 });

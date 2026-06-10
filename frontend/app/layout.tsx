@@ -105,7 +105,7 @@ export default function RootLayout({
                </div>
             </header>
 
-            <main className="container mx-auto px-4 py-8 pb-24 md:pb-8 max-w-7xl">
+            <main className="container mx-auto px-4 py-8 pb-28 md:pb-10 max-w-7xl">
               {children}
             </main>
 

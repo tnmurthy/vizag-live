@@ -7,6 +7,7 @@ import AlertBanner from "@/components/AlertBanner";
 import FundFlowSankey from "@/components/visuals/FundFlowSankey";
 import IndustrialAQIWidget from "@/components/IndustrialAQIWidget";
 import BeachSafetyWidget from "@/components/BeachSafetyWidget";
+import { getBackendUrl } from '@/lib/utils';
 
 export default function DistrictDashboard({ slug }: { slug: string }) {
   const [officials, setOfficials] = useState<any[]>([]);
@@ -18,7 +19,7 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
     const fetchOfficials = async () => {
       setIsLoading(true);
       try {
-        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
+        const backendUrl = getBackendUrl();
         const response = await fetch(`${backendUrl}/api/v2/civic/officials?area_id=all`);
         const data = await response.json();
         setOfficials(data);

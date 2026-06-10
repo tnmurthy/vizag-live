@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
+import { getBackendUrl } from '@/lib/utils';
 
 export default function ODOPWidget() {
   const { selectedArea } = useArea();
@@ -14,7 +15,7 @@ export default function ODOPWidget() {
       setIsLoading(true);
       try {
         const areaId = selectedArea?.id || 'all';
-        const res = await fetch(`/api/v2/civic/pulse/odop?area_id=${areaId}`);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/pulse/odop?area_id=${areaId}`);
         const data = await res.json();
         setProduct(data);
       } catch (error) {

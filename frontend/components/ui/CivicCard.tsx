@@ -52,7 +52,7 @@ export default function CivicCard({
 
   return (
     <div className={cn(
-      "rounded-xl overflow-hidden flex flex-col",
+      "rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md",
       variantClasses[variant],
       accentColor && `border-t-4 ${accentClasses[accentColor]}`,
       animateIn && "animate-liquid-in",

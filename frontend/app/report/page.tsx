@@ -20,7 +20,7 @@ export default function ReportPage() {
     const fetchLocalReports = async () => {
       if (!selectedArea) return;
       try {
-        const backendUrl = typeof window !== 'undefined' ? '' : (process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
+        const backendUrl = getBackendUrl();
         const response = await fetch(`${backendUrl}/api/v2/civic/reports?area_id=${selectedArea.id}`);
         if (!response.ok) throw new Error('Failed to fetch reports');
         const data = await response.json();

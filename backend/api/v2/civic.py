@@ -146,14 +146,20 @@ async def get_budget_explainer(area_id: Optional[str] = None):
     return agent.get_budget_breakdown(area_id)
 
 @router.get("/pulse/rates/market", response_model=List[dict])
-async def get_market_rates(market: Optional[str] = None):
+async def get_market_rates(city: Optional[str] = None, market: Optional[str] = None):
     from supabase import create_client
     from core.config import settings
     sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
-    query = sb.table("mandi_prices").select("*").order("date", desc=True).limit(20)
+    target_city = city or "Visakhapatnam"
+    query = sb.table("mandi_prices").select("*").eq("city", target_city).order("date", desc=True).limit(20)
     if market:
         query = query.eq("market", market)
     res = query.execute()
+    if not res.data and target_city != "Visakhapatnam":
+        fallback_query = sb.table("mandi_prices").select("*").eq("city", "Visakhapatnam").order("date", desc=True).limit(20)
+        if market:
+            fallback_query = fallback_query.eq("market", market)
+        res = fallback_query.execute()
     return res.data
 
 @router.get("/pulse/rates/daily")
@@ -163,9 +169,22 @@ async def get_daily_rates(city: str = "Visakhapatnam"):
     sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
     gold = sb.table("gold_rates").select("*").eq("city", city).order("date", desc=True).limit(1).execute()
     fuel = sb.table("fuel_prices").select("*").eq("city", city).order("date", desc=True).limit(1).execute()
+    gold_data = gold.data[0] if gold.data else None
+    fuel_data = fuel.data[0] if fuel.data else None
+    
+    if not gold_data and city != "Visakhapatnam":
+        fallback_gold = sb.table("gold_rates").select("*").eq("city", "Visakhapatnam").order("date", desc=True).limit(1).execute()
+        if fallback_gold.data:
+            gold_data = fallback_gold.data[0]
+            
+    if not fuel_data and city != "Visakhapatnam":
+        fallback_fuel = sb.table("fuel_prices").select("*").eq("city", "Visakhapatnam").order("date", desc=True).limit(1).execute()
+        if fallback_fuel.data:
+            fuel_data = fallback_fuel.data[0]
+            
     return {
-        "gold": gold.data[0] if gold.data else None,
-        "fuel": fuel.data[0] if fuel.data else None
+        "gold": gold_data,
+        "fuel": fuel_data
     }
 
 @router.get("/sos/contacts", response_model=List[Contact])

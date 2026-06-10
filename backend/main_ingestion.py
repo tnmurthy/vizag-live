@@ -4,6 +4,7 @@ from datetime import datetime
 from agents.gvmc_scraper import GVMCScraper
 from agents.power_scraper import PowerScraper
 from agents.mandi_scraper import MandiScraper
+from agents.rates_scraper import RatesScraper
 from agents.news_agent import NewsAgent
 from agents.tender_scraper import TenderScraper
 from agents.rainfall_scraper import RainfallScraper
@@ -17,7 +18,7 @@ class MainIngestion:
         self.tower = MonitoringTower()
 
     def run_all(self):
-        print(f"🚀 Starting Global Ingestion Cycle: {datetime.now()}")
+        print(f"Starting Global Ingestion Cycle: {datetime.now()}")
         
         # 1. Utility Scrapers
         gvmc = GVMCScraper()
@@ -31,6 +32,9 @@ class MainIngestion:
         mandi = MandiScraper()
         self._execute_agent("Mandi_Scraper", mandi.scrape_daily_prices)
         
+        rates = RatesScraper()
+        self._execute_agent("Rates_Scraper", rates.scrape_and_update_rates)
+        
         news = NewsAgent()
         self._execute_agent("News_Discovery_Agent", news.discover_news)
 
@@ -41,7 +45,7 @@ class MainIngestion:
         rainfall = RainfallScraper()
         self._execute_agent("Rainfall_Safety_Agent", lambda: rainfall.scrape_current_rainfall("Visakhapatnam"))
 
-        print(f"🏁 Ingestion Cycle Complete: {datetime.now()}")
+        print(f"Ingestion Cycle Complete: {datetime.now()}")
 
     def _execute_agent(self, name, func):
         try:
