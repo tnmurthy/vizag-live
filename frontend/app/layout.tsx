@@ -12,6 +12,7 @@ import BottomNav from "@/components/BottomNav";
 import MobileMenu from "@/components/MobileMenu";
 import Footer from "@/components/Footer";
 import OnboardingModal from "@/components/OnboardingModal";
+import GoogleAnalytics, { GTMNoScript } from "@/components/GoogleAnalytics";
 import { Search } from "lucide-react";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -61,6 +62,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} bg-slate-50 dark:bg-dark-bg text-slate-900 dark:text-white min-h-screen transition-colors duration-300`}>
+        <GTMNoScript />
+        <GoogleAnalytics />
         <LocaleProvider>
           <AreaProvider>
             <PWAHandler />

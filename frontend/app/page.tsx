@@ -46,6 +46,7 @@ export default function Home() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
+      <h1 className="sr-only">Vizag.live - Hyperlocal Civic Intelligence Dashboard for Visakhapatnam</h1>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

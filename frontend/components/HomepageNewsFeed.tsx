@@ -99,7 +99,7 @@ export default function HomepageNewsFeed() {
               <CivicCard className="flex flex-row gap-4 p-4 transition-all group-hover:border-vizag-green/30 group-hover:-translate-y-0.5 group-hover:shadow-md dark:group-hover:bg-white/[0.02] duration-200">
                 <div className="w-20 h-20 rounded-xl bg-slate-100 dark:bg-white/5 flex-shrink-0 flex items-center justify-center text-2xl border border-slate-200 dark:border-white/10 overflow-hidden">
                   {(item.image_url || extractImageFromHtml(item.content)) ? (
-                    <img src={item.image_url || extractImageFromHtml(item.content) || ''} alt="" className="w-full h-full object-cover" />
+                    <img src={item.image_url || extractImageFromHtml(item.content) || ''} alt={item.title} className="w-full h-full object-cover" />
                   ) : (
                     item.category === 'weather' ? '⛅' : '📰'
                   )}
