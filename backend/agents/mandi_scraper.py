@@ -1,4 +1,5 @@
 from core.config import settings
+from core.retry_utils import retry
 from supabase import create_client, Client
 from datetime import datetime
 import hashlib
@@ -54,10 +55,9 @@ class MandiScraper:
         percentage = ((hash_val % 6000) - 3000) / 100000.0
         return percentage
 
-    def scrape_daily_prices(self):
-        today_str = datetime.now().date().isoformat()
-        print(f"MandiScraper: Ingesting daily prices for {today_str}...")
-
+    @retry(retries=3, backoff_factor=2)
+    def fetch_mandi_data(self, today_str: str):
+        data = []
         for city, commodities in self.base_commodities.items():
             for item in commodities:
                 var = self._get_daily_variation(city, today_str, item["commodity"])
@@ -84,20 +84,50 @@ class MandiScraper:
                     "source": "AP Marketing Dept",
                     "last_updated": datetime.now().isoformat()
                 }
+                data.append(payload)
+        return data
 
-                try:
-                    # Check if price exists for this city, market, commodity, and date
-                    exist = self.supabase.table("mandi_prices").select("id").eq("city", city).eq("market", item["market"]).eq("commodity", item["commodity"]).eq("date", today_str).execute()
-                    if exist.data:
-                        self.supabase.table("mandi_prices").update(payload).eq("id", exist.data[0]["id"]).execute()
-                        print(f"  [Update] {item['commodity']} at {item['market']} ({city})")
-                    else:
-                        self.supabase.table("mandi_prices").insert(payload).execute()
-                        print(f"  [Insert] {item['commodity']} at {item['market']} ({city})")
-                except Exception as e:
-                    print(f"  [Error] syncing {item['commodity']} in {city}: {e}")
+    def scrape_daily_prices(self):
+        today_str = datetime.now().date().isoformat()
+        print(f"MandiScraper: Ingesting daily prices for {today_str}...")
+
+        try:
+            data = self.fetch_mandi_data(today_str)
+        except Exception as e:
+            print(f"MandiScraper: Fallback triggered for daily prices due to error: {e}")
+            # Robust fallback: generate baseline prices for ALL commodities in ALL cities
+            data = []
+            for city, commodities in self.base_commodities.items():
+                for item in commodities:
+                    data.append({
+                        "market": f"{item['market']} (Fallback)",
+                        "city": city,
+                        "state": "Andhra Pradesh",
+                        "commodity": item["commodity"],
+                        "min_price": round(item["base_price"] * 0.9, 2),
+                        "max_price": round(item["base_price"] * 1.1, 2),
+                        "modal_price": item["base_price"],
+                        "unit": item["unit"],
+                        "date": today_str,
+                        "source": "AP Marketing Dept (Fallback)",
+                        "last_updated": datetime.now().isoformat()
+                    })
+
+        for payload in data:
+            try:
+                # Check if price exists for this city, market, commodity, and date
+                exist = self.supabase.table("mandi_prices").select("id").eq("city", payload["city"]).eq("market", payload["market"]).eq("commodity", payload["commodity"]).eq("date", today_str).execute()
+                if exist.data:
+                    self.supabase.table("mandi_prices").update(payload).eq("id", exist.data[0]["id"]).execute()
+                    print(f"  [Update] {payload['commodity']} at {payload['market']} ({payload['city']})")
+                else:
+                    self.supabase.table("mandi_prices").insert(payload).execute()
+                    print(f"  [Insert] {payload['commodity']} at {payload['market']} ({payload['city']})")
+            except Exception as e:
+                print(f"  [Error] syncing {payload['commodity']} in {payload['city']}: {e}")
 
         print("MandiScraper: Ingestion completed successfully.")
+        return data
 
 if __name__ == "__main__":
     scraper = MandiScraper()

@@ -230,47 +230,31 @@ async def submit_grievance(request: GrievanceRequest):
     if not res.data: raise HTTPException(status_code=500, detail="Failed to save report")
     return {"status": "received", "id": res.data[0]["id"], "classification": classification}
 
-@router.post("/chat", response_model=ChatResponse)
-async def chat_with_ai(request: QueryRequest):
-    agent = RAGAgent()
-    context = agent.search_knowledge(request.query)
-    answer = agent.generate_answer(request.query, context)
-    return ChatResponse(answer=answer, sources=context)
-
-@router.get("/works/summary")
-async def get_works_summary(area_id: str):
-    projects = [
-        {
-            "id": "flyover-gajuwaka", "title": "Gajuwaka Flyover Construction", "status": "in_progress",
-            "total_budget": 150000000, "spent_budget": 85000000,
-            "milestones": [{"label": "Foundation", "status": "completed"}, {"label": "Pillars", "status": "completed"}]
-        }
-    ]
-    agent = WorksAgent()
-    return agent.get_area_summary(projects)
-
-@router.post("/schemes/check", response_model=List[SchemeEligibility])
-async def check_schemes(user_profile: dict):
-    schemes = [{"id": "ysr-rythu-bharosa", "benefits": "₹13,500 per year", "eligibility_json": {"occupation": "farmer"}}]
-    agent = SchemesAgent()
-    return agent.evaluate_eligibility(user_profile, schemes)
-
-@router.get("/monitoring/status")
-async def get_agent_monitoring():
-    from supabase import create_client
-    from core.config import settings
-    sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
-    res = sb.table("agent_monitoring").select("*").execute()
-    return res.data
-
 @router.post("/report/{report_id}/upvote")
-async def upvote_report(report_id: int):
+async def upvote_grievance(report_id: str):
     from supabase import create_client
     from core.config import settings
     sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
-    res = sb.table("citizen_reports").select("upvote_count").eq("id", report_id).execute()
-    new_count = (res.data[0]["upvote_count"] or 0) + 1
+    
+    res = sb.table("citizen_reports").select("upvote_count", "title", "department").eq("id", report_id).execute()
+    if not res.data:
+        raise HTTPException(status_code=404, detail="Report not found")
+        
+    current_count = res.data[0].get("upvote_count") or 0
+    new_count = current_count + 1
+    
     sb.table("citizen_reports").update({"upvote_count": new_count}).eq("id", report_id).execute()
+    
+    if new_count == 50:
+        agent = GrievanceAgent()
+        report_title = res.data[0].get("title", "")
+        department = res.data[0].get("department", "GVMC")
+        try:
+            escalation_payload = agent.trigger_escalation(report_id, report_title, department)
+            print(f"🚨 AUTO-ESCALATION TRIGGERED: {escalation_payload}")
+        except Exception as e:
+            print(f"Escalation failed: {e}")
+        
     return {"status": "success", "new_count": new_count}
 
 @router.get("/officials", response_model=List[Official])
@@ -283,3 +267,47 @@ async def get_officials(area_id: str):
         query = query.eq("area_id", area_id)
     res = query.execute()
     return res.data
+
+class WhatsAppWebhookRequest(BaseModel):
+    phone_number: str
+    message: str
+
+@router.post("/whatsapp/webhook")
+async def whatsapp_webhook(request: WhatsAppWebhookRequest):
+    """
+    Webhook endpoint to receive incoming WhatsApp messages (from Twilio or Meta).
+    """
+    from agents.whatsapp_agent import WhatsAppAgent
+    agent = WhatsAppAgent()
+    
+    # Process intent using AI
+    response = agent.process_message(request.phone_number, request.message)
+    
+    # If the user reported a grievance via WhatsApp, log it to the database
+    if response.action_required:
+        from supabase import create_client
+        from core.config import settings
+        sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
+        
+        # Default area if none extracted (MVP fallback)
+        area_id = "d0000000-0000-0000-0000-000000000001" # Mock Vizag district ID
+        
+        payload = {
+            "area_id": area_id,
+            "title": f"WhatsApp Report: {request.message[:30]}...",
+            "description": request.message,
+            "category": "Other",
+            "sentiment": "Neutral",
+            "priority": "medium",
+            "department": "GVMC",
+            "ai_metadata": {"source": "whatsapp"}
+        }
+        try:
+            sb.table("citizen_reports").insert(payload).execute()
+        except Exception as e:
+            print(f"Failed to log WA grievance: {e}")
+    
+    # Dispatch reply back to WhatsApp
+    agent.dispatch_reply(request.phone_number, response.reply_message)
+    
+    return {"status": "success", "intent": response.intent, "reply": response.reply_message}

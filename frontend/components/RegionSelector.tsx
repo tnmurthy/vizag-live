@@ -6,10 +6,10 @@ import CivicCard from './ui/CivicCard';
 import { Search, MapPin, X } from 'lucide-react';
 
 const MOCK_AREAS = [
-  { id: 'gvmc-65', name: 'Gajuwaka', type: 'ward', parent: 'Visakhapatnam' },
-  { id: 'gvmc-4', name: 'Madhurawada', type: 'ward', parent: 'Visakhapatnam' },
-  { id: 'pc-vizag', name: 'Visakhapatnam', type: 'parliamentary_constituency', parent: 'Andhra Pradesh' },
-  { id: 'gvmc-66', name: 'Auto Nagar', type: 'ward', parent: 'Visakhapatnam' },
+  { id: 'gvmc-65', name: 'Gajuwaka', type: 'ward', parent: 'Visakhapatnam', slug: 'gajuwaka' },
+  { id: 'gvmc-4', name: 'Madhurawada', type: 'ward', parent: 'Visakhapatnam', slug: 'madhurawada' },
+  { id: 'pc-vizag', name: 'Visakhapatnam', type: 'parliamentary_constituency', parent: 'Andhra Pradesh', slug: 'visakhapatnam' },
+  { id: 'gvmc-66', name: 'Auto Nagar', type: 'ward', parent: 'Visakhapatnam', slug: 'auto-nagar' },
 ];
 
 export default function RegionSelector({ onClose }: { onClose?: () => void }) {

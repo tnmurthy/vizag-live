@@ -24,12 +24,19 @@ export default function PushNotifier() {
 
     if (res === 'granted') {
       try {
+        const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+        if (!vapidKey) {
+          console.error('❌ VAPID public key is missing. Cannot subscribe to push notifications.');
+          return;
+        }
+
         const registration = await navigator.serviceWorker.ready;
-        // In a real app, generate VAPID keys and use them here
         const subscription = await registration.pushManager.subscribe({
           userVisibleOnly: true,
-          applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY 
+          applicationServerKey: vapidKey
         });
+
+        console.log('✅ Push Subscription Object:', subscription);
 
         // Send to backend
         await fetch(`${getBackendUrl()}/api/v2/civic/push/subscribe`, {
@@ -49,7 +56,29 @@ export default function PushNotifier() {
     }
   };
 
-  if (permission === 'granted' || isSubscribed) return null;
+  if (isSubscribed) {
+    return (
+      <CivicCard className="p-5 bg-green-600 text-white shadow-xl animate-in slide-in-from-right-4 duration-500 max-w-sm fixed bottom-24 right-6 z-[150]">
+        <div className="space-y-3 text-center">
+          <div className="text-2xl">✅</div>
+          <div>
+            <h3 className="text-xs font-black uppercase tracking-widest">Subscribed</h3>
+            <p className="text-[10px] text-green-100 mt-1 uppercase tracking-tight font-medium">
+              You are now subscribed to ward alerts for {selectedArea?.name || 'your area'}.
+            </p>
+          </div>
+          <button 
+            onClick={() => setIsSubscribed(false)}
+            className="w-full py-2 bg-white text-green-700 rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-green-50 transition-all shadow-md active:scale-95"
+          >
+            Dismiss
+          </button>
+        </div>
+      </CivicCard>
+    );
+  }
+
+  if (permission === 'granted') return null;
 
   return (
     <CivicCard className="p-5 bg-blue-600 text-white shadow-xl animate-in slide-in-from-right-4 duration-500 max-w-sm fixed bottom-24 right-6 z-[150]">

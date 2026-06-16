@@ -44,3 +44,33 @@ class GrievanceAgent:
             department="MA&UD - Roads Division",
             reasoning="Complaint describes a dangerous pothole affecting peak hour traffic."
         )
+
+    def trigger_escalation(self, report_id: str, title: str, department: str) -> dict:
+        """
+        Formats a high-impact escalation payload (e.g. for Twitter/X) tagging officials.
+        In a production scenario, this would interface with the X API.
+        """
+        prompt = f"""
+        Draft a professional but urgent Tweet (max 280 chars) to escalate a civic grievance 
+        that has reached 50 upvotes from verified citizens.
+        
+        Grievance: {title}
+        Responsible Department: {department}
+        Report ID: {report_id}
+        
+        Include relevant hashtags (e.g., #Vizag, #GVMC) and tag @GVMC_OFFICIAL.
+        Keep it respectful but demand accountability.
+        """
+        
+        response = self.model.generate_content(prompt)
+        tweet_text = response.text.strip()
+        
+        # In a real scenario, we would use an X API client here to post the tweet.
+        # For now, we return the structured payload that would be sent.
+        return {
+            "platform": "twitter",
+            "target_handles": ["@GVMC_OFFICIAL"],
+            "content": tweet_text,
+            "report_id": report_id,
+            "status": "queued_for_dispatch"
+        }

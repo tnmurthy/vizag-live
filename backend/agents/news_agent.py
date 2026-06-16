@@ -24,7 +24,7 @@ class NewsAgent:
         Content: {content}
         
         Return a valid JSON object strictly with these fields:
-        - summary: A concise 1-sentence summary for a mobile dashboard.
+        - summary: A concise 1-sentence summary for a mobile dashboard. CRITICAL: Prioritize ACTIONABLE information (e.g., "Citizens should avoid...", "Apply before [date]...", "Expect delays...") over generic summaries.
         - category: Exactly one of (civic, politics, crime, development, weather, other).
         - relevance_score: An integer 0-100 indicating how directly this affects local citizens' daily life (e.g. road closures = 100, general political statements = 20).
         - sentiment: One of (positive, negative, neutral).

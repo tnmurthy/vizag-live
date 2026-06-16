@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Activity, Newspaper, Calendar, Tag } from 'lucide-react';
 import CivicCard from '@/components/ui/CivicCard';
@@ -21,7 +21,6 @@ interface NewsArticle {
 }
 
 export default function NewsArticlePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
   const [article, setArticle] = useState<NewsArticle | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -29,6 +28,7 @@ export default function NewsArticlePage({ params }: { params: Promise<{ id: stri
     const fetchArticle = async () => {
       setLoading(true);
       try {
+        const { id } = await params;
         const backendUrl = getBackendUrl();
         // Fetch all news and find the matching article by ID
         const res = await fetch(`${backendUrl}/api/v2/civic/news/feed?min_score=0`);
@@ -44,7 +44,7 @@ export default function NewsArticlePage({ params }: { params: Promise<{ id: stri
       }
     };
     fetchArticle();
-  }, [id]);
+  }, [params]);
 
   const heroImage = article?.image_url || (article?.content ? extractImageFromHtml(article.content) : null);
 
