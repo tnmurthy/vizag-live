@@ -1,0 +1,10 @@
+{
+  "name": "Vizag.live 2.0",
+  "short_name": "Vizag.live",
+  "description": "Hyper-local Civic Intelligence for Vizag",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": []
+}
