@@ -1,0 +1,1 @@
+{"nodes": [{"id": "sw_service_worker", "label": "sw.js Service Worker", "file_type": "code", "source_file": "frontend/public/sw.js", "source_location": {"start_line": 1, "end_line": 29}, "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}
