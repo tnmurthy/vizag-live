@@ -24,11 +24,11 @@ export function extractImageFromHtml(html: string): string | null {
   return match ? match[1] : null;
 }
 
-export function getCityFromArea(area: any): string {
-  if (!area) return 'Visakhapatnam';
+export function getCityFromArea(area?: { name?: string; parent?: string } | null): string {
+  if (!area || !area.name) return 'Visakhapatnam';
   const validCities = ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati', 'Kurnool'];
   if (validCities.includes(area.name)) return area.name;
-  if (validCities.includes(area.parent)) return area.parent;
+  if (area.parent && validCities.includes(area.parent)) return area.parent;
   for (const city of validCities) {
     if (area.name.toLowerCase().includes(city.toLowerCase()) || 
         (area.parent && area.parent.toLowerCase().includes(city.toLowerCase()))) {

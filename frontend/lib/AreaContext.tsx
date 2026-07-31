@@ -2,16 +2,25 @@
 
 import { createContext, useContext, useState, useEffect } from 'react';
 
+export interface Area {
+  id: string | number;
+  name: string;
+  type?: string;
+  parent?: string;
+  mandal?: string;
+  wardNo?: number;
+}
+
 interface AreaContextType {
-  selectedArea: any | null;
-  setArea: (area: any) => void;
+  selectedArea: Area | null;
+  setArea: (area: Area) => void;
   isLoading: boolean;
 }
 
 const AreaContext = createContext<AreaContextType | undefined>(undefined);
 
 export function AreaProvider({ children }: { children: React.ReactNode }) {
-  const [selectedArea, setSelectedArea] = useState<any>(null);
+  const [selectedArea, setSelectedArea] = useState<Area | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -22,7 +31,7 @@ export function AreaProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(false);
   }, []);
 
-  const setArea = (area: any) => {
+  const setArea = (area: Area) => {
     setSelectedArea(area);
     localStorage.setItem('tl-selected-area', JSON.stringify(area));
   };
