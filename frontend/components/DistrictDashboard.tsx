@@ -5,8 +5,6 @@ import CivicCard from "@/components/ui/CivicCard";
 import Link from "next/link";
 import AlertBanner from "@/components/AlertBanner";
 import FundFlowSankey from "@/components/visuals/FundFlowSankey";
-import IndustrialAQIWidget from "@/components/IndustrialAQIWidget";
-import BeachSafetyWidget from "@/components/BeachSafetyWidget";
 import { getBackendUrl } from '@/lib/utils';
 
 export default function DistrictDashboard({ slug }: { slug: string }) {

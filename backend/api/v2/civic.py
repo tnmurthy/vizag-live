@@ -1,5 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List, Optional, Dict
+from pydantic import BaseModel
+
+from core.db import get_supabase_client
 from agents.rag_agent import RAGAgent
 from agents.schemes_agent import SchemesAgent, SchemeEligibility
 from agents.alerts_agent import AlertsAgent, AreaAlert
@@ -18,7 +21,8 @@ from agents.panchang_agent import PanchangAgent, PanchangSnapshot
 from agents.healthcare_agent import HealthcareAgent, HealthFacility
 from agents.mee_seva_agent import MeeSevaAgent, MeeSevaCenter
 from agents.parity_agent import FeatureParityAgent, ParkInfo, RationShop, AgriAdvisory
-from pydantic import BaseModel
+from agents.tourism_agent import TourismAgent, AttractionStatus
+from agents.coastal_agent import CoastalAgent, BeachCondition
 
 router = APIRouter()
 
@@ -86,9 +90,7 @@ async def get_matched_jobs(area_id: str, prefs: dict = {}):
 
 @router.get("/news/feed", response_model=List[dict])
 async def get_news_feed(area_id: Optional[str] = None, category: Optional[str] = None, min_score: int = 0):
-    from supabase import create_client
-    from core.config import settings
-    sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
+    sb = get_supabase_client()
     query = sb.table("news").select("*").gte("ai_relevance_score", min_score).order("published_at", desc=True).limit(20)
     if area_id and area_id != 'all':
         query = query.eq("area_id", area_id)
@@ -96,9 +98,6 @@ async def get_news_feed(area_id: Optional[str] = None, category: Optional[str] =
         query = query.eq("category", category)
     res = query.execute()
     return res.data
-
-from agents.tourism_agent import TourismAgent, AttractionStatus
-from agents.coastal_agent import CoastalAgent, BeachCondition
 
 @router.get("/tourism/status", response_model=List[AttractionStatus])
 async def get_tourism_status(area_id: str):

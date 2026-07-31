@@ -12,7 +12,7 @@ export default function QuickAccessGrid() {
     { name: "Panchang",      icon: Calendar,    href: "/panchang",     color: "text-purple-500", bg: "bg-purple-50 dark:bg-purple-500/10"},
     { name: "Schemes",       icon: FileText,    href: "/schemes",      color: "text-indigo-500", bg: "bg-indigo-50 dark:bg-indigo-500/10"},
     { name: "Report Issue",  icon: AlertTriangle,href: "/report",      color: "text-red-500",    bg: "bg-red-50 dark:bg-red-500/10"     },
-    { name: "Jobs Portal",   icon: Briefcase,   href: "/jobs",         color: "text-cyan-500",   bg: "bg-cyan-50 dark:bg-cyan-500/10"   },
+    { name: "Career Hub",    icon: Briefcase,   href: "/jobs",         color: "text-indigo-500", bg: "bg-indigo-50 dark:bg-indigo-500/10", live: true },
     { name: "Public Works",  icon: Hammer,      href: "/public-works", color: "text-slate-500",  bg: "bg-slate-50 dark:bg-slate-500/10" },
     { name: "AI Assistant",  icon: Bot,         href: "/ai-assistant", color: "text-violet-500", bg: "bg-violet-50 dark:bg-violet-500/10"},
     { name: "Emergency SOS", icon: ShieldAlert, href: "/sos",          color: "text-rose-500",   bg: "bg-rose-50 dark:bg-rose-500/10",  live: true  },

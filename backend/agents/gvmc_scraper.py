@@ -1,7 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
-from supabase import create_client, Client
-from core.config import settings
+from core.db import get_supabase_client
+from core.retry_utils import retry
 from datetime import datetime
 
 class GVMCScraper:
@@ -11,11 +11,9 @@ class GVMCScraper:
     """
     def __init__(self):
         self.url = "https://www.gvmc.gov.in/"
-        self.supabase: Client = create_client(
-            settings.SUPABASE_URL,
-            settings.SUPABASE_SERVICE_ROLE_KEY
-        )
+        self.supabase = get_supabase_client()
 
+    @retry(retries=3, backoff_factor=2)
     def scrape_reservoir_levels(self):
         """Fetches daily levels for Vizag reservoirs: Meghadri Gedda, Mudapaka, Raiwada."""
         print("💧 Scraping Vizag Reservoir Levels...")

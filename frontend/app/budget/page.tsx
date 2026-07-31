@@ -2,10 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
-
-const WARDS = Array.from({ length: 10 }, (_, i) => `Ward ${i + 1}`);
-const YEARS = ['2024-25', '2023-24', '2022-23', '2021-22'];
-
 import { useArea } from '@/lib/AreaContext';
 import { getBackendUrl } from '@/lib/utils';
 
