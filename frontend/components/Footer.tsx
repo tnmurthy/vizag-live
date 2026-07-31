@@ -36,10 +36,10 @@ export default function Footer() {
             <h4 className="font-bold text-white mb-4 uppercase tracking-widest text-xs">Civic Services</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/report" className="hover:text-white transition-colors">Report Issue</Link></li>
-              <li><Link href="/public-works" className="hover:text-white transition-colors">Public Works</Link></li>
-              <li><Link href="/schemes" className="hover:text-white transition-colors">Schemes</Link></li>
-              <li><Link href="/jobs" className="hover:text-white transition-colors">Jobs Portal</Link></li>
-              <li><Link href="/farmers" className="hover:text-white transition-colors">Farmers Portal</Link></li>
+              <li><Link href="/councillors" className="hover:text-white transition-colors">Ward Scorecards</Link></li>
+              <li><Link href="/participate" className="hover:text-white transition-colors">Petitions & Action</Link></li>
+              <li><Link href="/jobs" className="hover:text-white transition-colors">Career Intelligence Hub</Link></li>
+              <li><Link href="/schemes" className="hover:text-white transition-colors">Govt Schemes</Link></li>
             </ul>
           </div>
 

@@ -31,17 +31,18 @@ export default function MobileMenu() {
       title: "Civic Action",
       items: [
         { name: "Report Issue", href: "/report", icon: AlertTriangle },
+        { name: "Ward Scorecards", href: "/councillors", icon: Users },
+        { name: "Petitions & Action", href: "/participate", icon: FileText },
         { name: "Public Works", href: "/public-works", icon: Hammer },
-        { name: "Govt Schemes", href: "/schemes", icon: FileText },
-        { name: "Check NOC", href: "/noc", icon: FileSearch },
+        { name: "Govt Schemes", href: "/schemes", icon: FileSearch },
       ]
     },
     {
       title: "Intelligence",
       items: [
         { name: "Local News", href: "/news", icon: Newspaper },
+        { name: "Career Hub", href: "/jobs", icon: Briefcase },
         { name: "AI Assistant", href: "/ai-assistant", icon: Bot },
-        { name: "Jobs", href: "/jobs", icon: Briefcase },
       ]
     },
     {
