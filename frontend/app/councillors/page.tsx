@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
 import { Users, Search, Phone, Mail, Award, CheckCircle2, Clock, AlertTriangle, Filter } from 'lucide-react';
-import { useArea } from '@/lib/context/AreaContext';
+import { useArea } from '@/lib/AreaContext';
 
 type Representative = {
   id: string;

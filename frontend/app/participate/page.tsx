@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
 import { Vote, FileText, PlusCircle, CheckCircle, Share2, Flame } from 'lucide-react';
-import { useArea } from '@/lib/context/AreaContext';
+import { useArea } from '@/lib/AreaContext';
 
 type Petition = {
   id: string;
