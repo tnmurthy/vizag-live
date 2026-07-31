@@ -5,6 +5,7 @@ import { createContext, useContext, useState, useEffect } from 'react';
 export interface Area {
   id: string | number;
   name: string;
+  slug?: string;
   type?: string;
   parent?: string;
   mandal?: string;
