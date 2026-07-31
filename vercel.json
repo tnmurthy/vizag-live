@@ -1,22 +1,11 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "frontend/package.json",
-      "use": "@vercel/next"
-    },
-    {
-      "src": "backend/main.py",
-      "use": "@vercel/python"
-    }
-  ],
+  "framework": "nextjs",
+  "rootDirectory": "frontend",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/backend/main.py"
+      "source": "/api/v2/(.*)",
+      "destination": "/api"
     }
-  ],
-  "env": {
-    "NEXT_PUBLIC_BACKEND_URL": "https://vizag-live.vercel.app"
-  }
+  ]
 }
