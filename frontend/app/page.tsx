@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import CivicCard from "@/components/ui/CivicCard";
 import Link from "next/link";
@@ -17,19 +17,54 @@ import CitizenPollWidget from '@/components/CitizenPollWidget';
 import MeeSevaWidget from '@/components/MeeSevaWidget';
 import HealthcareWidget from '@/components/HealthcareWidget';
 import { Map, MapPin, ChevronDown, ChevronUp, User } from 'lucide-react';
-import Button from '@/components/ui/Button';
+import { getBackendUrl } from '@/lib/utils';
 
 // Dynamic import for the Leaflet map to prevent SSR errors
-const CivicMap = dynamic(() => import('@/components/CivicMap'), { 
+const CivicMap = dynamic(() => import('@/components/CivicMap'), {
   ssr: false,
   loading: () => <div className="h-64 bg-slate-100 dark:bg-white/5 animate-pulse rounded-xl" />
 });
+
+interface Official { name: string; role: string; }
+interface MapPoint { id: string; lat: number; lng: number; title: string; type: string; }
 
 export default function Home() {
   const { selectedArea } = useArea();
   const { t } = useLocale();
   const [showSelector, setShowSelector] = useState(false);
   const [showMap, setShowMap] = useState(false);
+  const [localOfficial, setLocalOfficial] = useState<Official | null>(null);
+  const [mapPoints, setMapPoints] = useState<MapPoint[]>([]);
+
+  // Fetch local MLA / official for the selected area
+  useEffect(() => {
+    if (!selectedArea?.id) return;
+    fetch(`${getBackendUrl()}/api/v2/civic/officials?area_id=${selectedArea.id}`)
+      .then(r => r.ok ? r.json() : [])
+      .then((data: Official[]) => { if (data.length > 0) setLocalOfficial(data[0]); })
+      .catch(() => {});
+  }, [selectedArea?.id]);
+
+  // Fetch live citizen reports to populate the civic map
+  useEffect(() => {
+    const areaParam = selectedArea?.id ? `?area_id=${selectedArea.id}` : '';
+    fetch(`${getBackendUrl()}/api/v2/civic/reports${areaParam}`)
+      .then(r => r.ok ? r.json() : [])
+      .then((data: Array<{ id: string; latitude?: number; longitude?: number; title: string; category: string }>) => {
+        const points: MapPoint[] = data
+          .filter(r => r.latitude && r.longitude)
+          .slice(0, 20)
+          .map(r => ({
+            id: r.id,
+            lat: r.latitude!,
+            lng: r.longitude!,
+            title: r.title,
+            type: r.category?.toLowerCase() ?? 'report',
+          }));
+        setMapPoints(points);
+      })
+      .catch(() => {});
+  }, [selectedArea?.id]);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,7 +92,7 @@ export default function Home() {
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-live" />
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            Now Viewing: <span className="text-slate-900 dark:text-white">{selectedArea ? `${selectedArea.name}, ${selectedArea.parent}` : 'Vizag (State)'}</span>
+            {t("now_viewing")}: <span className="text-slate-900 dark:text-white">{selectedArea ? `${selectedArea.name}, ${selectedArea.parent}` : 'Vizag (State)'}</span>
           </p>
         </div>
         <button 
@@ -94,24 +129,28 @@ export default function Home() {
         <div className="lg:col-span-4 space-y-6 isolate">
           
           {/* Your Area Consolidated Widget */}
-          <CivicCard title="Your Ward Updates" accentColor="civic" className="bg-slate-50/50 dark:bg-white/[0.02]">
+          <CivicCard title={t("your_ward_updates")} accentColor="civic" className="bg-slate-50/50 dark:bg-white/[0.02]">
             <div className="flex items-center gap-4 pb-4 mb-4 border-b border-slate-100 dark:border-white/5">
               <div className="w-12 h-12 shrink-0 rounded-full bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-slate-400 flex items-center justify-center">
                 <User size={24} />
               </div>
               <div>
-                <p className="text-sm font-bold text-slate-900 dark:text-white">M. Raghunandan</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-0.5">MLA • {selectedArea?.name || 'Local'}</p>
+                <p className="text-sm font-bold text-slate-900 dark:text-white">
+                  {localOfficial?.name ?? '—'}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-0.5">
+                  {localOfficial?.role ?? 'Official'} • {selectedArea?.name ?? 'Local'}
+                </p>
               </div>
             </div>
             
             <div className="mb-4">
-               <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Local Sentiment</h4>
+               <h4 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">{t("local_sentiment")}</h4>
                <CitizenPollWidget />
             </div>
             
             <Link href={`/${selectedArea?.slug || 'visakhapatnam'}`} className="block text-center w-full py-2.5 rounded-lg bg-slate-900 dark:bg-white/10 text-white text-xs font-bold uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-white/20 transition-colors">
-              Full District Dashboard
+              {t("full_district_dashboard")}
             </Link>
           </CivicCard>
 
@@ -123,17 +162,14 @@ export default function Home() {
              >
                <div className="flex items-center gap-3">
                  <Map className="text-vizag-green" size={20} />
-                 <span className="font-bold text-sm">Interactive Civic Map</span>
+                 <span className="font-bold text-sm">{t("interactive_civic_map")}</span>
                </div>
                {showMap ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
              </button>
              
              {showMap && (
                <div className="h-64 sm:h-80 w-full animate-in slide-in-from-top-4 duration-300">
-                 <CivicMap points={[
-                    { id: '1', lat: 17.6868, lng: 83.2185, title: 'GVMC Office', type: 'meeseva' },
-                    { id: '2', lat: 17.6800, lng: 83.2000, title: 'Ward 65 Pipeline Work', type: 'work' },
-                 ]} />
+                 <CivicMap points={mapPoints} />
                </div>
              )}
           </CivicCard>

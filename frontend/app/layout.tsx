@@ -13,7 +13,7 @@ import MobileMenu from "@/components/MobileMenu";
 import Footer from "@/components/Footer";
 import OnboardingModal from "@/components/OnboardingModal";
 import GoogleAnalytics, { GTMNoScript } from "@/components/GoogleAnalytics";
-import { Search } from "lucide-react";
+import HeaderSearch from "@/components/HeaderSearch";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "TL.live",
+    title: "Vizag.live",
   },
   openGraph: {
     title: "Vizag.live 2.0",
@@ -94,14 +94,7 @@ export default function RootLayout({
                
                <div className="flex items-center gap-2 sm:gap-4">
                   {/* Search Bar (Desktop only) */}
-                  <div className="hidden md:flex relative group">
-                    <input 
-                      type="text" 
-                      placeholder="Search..." 
-                      className="bg-slate-100 dark:bg-white/5 border border-transparent focus:border-vizag-green focus:ring-1 focus:ring-vizag-green rounded-full py-1.5 pl-9 pr-4 text-sm w-48 transition-all group-hover:bg-slate-200 dark:group-hover:bg-white/10"
-                    />
-                    <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  </div>
+                  <HeaderSearch />
                   
                   <ThemeToggle />
                   <LanguageSwitcher />

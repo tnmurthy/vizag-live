@@ -1,0 +1,9 @@
+# Frontend dev container — NOT used in Vercel production deploys.
+# Only needed if you want to run the full stack locally via docker compose.
+FROM node:20-alpine
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["npm", "run", "dev"]

@@ -17,7 +17,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Environment Variables
+# Environment Variables — never commit real secrets
 .env
 .env.local
 .env.development.local
@@ -26,6 +26,10 @@ __pycache__/
 backend/.env
 frontend/.env
 frontend/.env.local
+# Catch any nested .env files (but allow .env.example as a template)
+**/.env
+# Docker secrets
+docker-compose.override.yml
 
 # Vercel
 .vercel

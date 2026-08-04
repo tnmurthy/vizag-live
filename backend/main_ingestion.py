@@ -9,6 +9,7 @@ from agents.news_agent import NewsAgent
 from agents.tender_scraper import TenderScraper
 from agents.rainfall_scraper import RainfallScraper
 from agents.monitoring_tower import MonitoringTower
+from agents.schools_scraper import SchoolsScraper
 
 class MainIngestion:
     """
@@ -29,8 +30,10 @@ class MainIngestion:
         self._execute_agent("Power_Outage_Scraper", lambda: power.scrape_active_outages("Visakhapatnam"))
         
         # 2. Market & News
+        # MandiScraper now calls the live AGMARKNET data.gov.in API.
+        # Requires AGMARKNET_API_KEY in .env  (free: https://data.gov.in/user/register)
         mandi = MandiScraper()
-        self._execute_agent("Mandi_Scraper", mandi.scrape_daily_prices)
+        self._execute_agent("Mandi_AGMARKNET", mandi.scrape_daily_prices)
         
         rates = RatesScraper()
         self._execute_agent("Rates_Scraper", rates.scrape_and_update_rates)
@@ -44,6 +47,11 @@ class MainIngestion:
         
         rainfall = RainfallScraper()
         self._execute_agent("Rainfall_Safety_Agent", lambda: rainfall.scrape_current_rainfall("Visakhapatnam"))
+
+        # 4. Schools (UDISE+ — runs weekly; idempotent)
+        # Requires UDISE_RESOURCE_ID in .env — find at data.gov.in/catalog/school-report-cards
+        schools = SchoolsScraper()
+        self._execute_agent("Schools_UDISE", schools.scrape_schools)
 
         print(f"Ingestion Cycle Complete: {datetime.now()}")
 

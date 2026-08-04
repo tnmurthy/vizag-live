@@ -4,16 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Newspaper, Grid3x3, AlertCircle, MoreHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/LocaleContext";
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const { t } = useLocale();
 
   const navItems = [
-    { name: "Home", href: "/", icon: Home },
-    { name: "News", href: "/news", icon: Newspaper },
-    { name: "Services", href: "/schemes", icon: Grid3x3 },
-    { name: "Report", href: "/report", icon: AlertCircle },
-    { name: "Menu", href: "#menu", icon: MoreHorizontal, isAction: true },
+    { key: "nav_home",     href: "/",       icon: Home },
+    { key: "nav_news",     href: "/news",   icon: Newspaper },
+    { key: "nav_services", href: "/schemes",icon: Grid3x3 },
+    { key: "nav_report",   href: "/report", icon: AlertCircle },
+    { key: "nav_menu",     href: "#menu",   icon: MoreHorizontal, isAction: true },
   ];
 
   return (
@@ -25,7 +27,7 @@ export default function BottomNav() {
 
           return (
             <Link
-              key={item.name}
+              key={item.key}
               href={item.href}
               className={cn(
                 "flex flex-col items-center justify-center w-full h-full space-y-1 transition-colors",
@@ -45,7 +47,7 @@ export default function BottomNav() {
                   <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-vizag-green animate-pulse" />
                 )}
               </div>
-              <span className="text-[10px] font-bold tracking-wide">{item.name}</span>
+              <span className="text-[10px] font-bold tracking-wide">{t(item.key)}</span>
             </Link>
           );
         })}

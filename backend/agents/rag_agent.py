@@ -1,16 +1,13 @@
-import os
 from supabase import create_client, Client
 import google.generativeai as genai
 
+from core.config import settings
 from core.models import ModelRegistry
 
 class RAGAgent:
     def __init__(self):
-        self.supabase: Client = create_client(
-            os.environ.get("SUPABASE_URL"),
-            os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
-        )
-        genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
+        self.supabase: Client = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
+        genai.configure(api_key=settings.GEMINI_API_KEY)
 
     def get_embedding(self, text: str):
         # Using the correct genai.embed_content method with registry model

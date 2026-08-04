@@ -1,134 +1,196 @@
+"""
+AGMARKNET commodity price scraper — data.gov.in Open API
+Resource ID: 9ef84268-d588-465a-a308-a864a43d0070
+
+Fetches live daily mandi (wholesale market) prices for Visakhapatnam district,
+Andhra Pradesh, and upserts them to the mandi_prices table.
+
+Never returns fake data — empty list on any API failure.
+"""
+import logging
+from datetime import date, datetime, timezone
+from typing import Dict, List, Optional
+
+import requests
+from supabase import create_client, Client
+
 from core.config import settings
 from core.retry_utils import retry
-from supabase import create_client, Client
-from datetime import datetime
-import hashlib
+
+logger = logging.getLogger(__name__)
+
+_API_BASE = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+_DISTRICT = "Visakhapatnam"
+_STATE = "Andhra Pradesh"
+_PAGE_SIZE = 100
+
+# Field names in the data.gov.in AGMARKNET response (OData-style encoding)
+_F_MARKET = "Market"
+_F_COMMODITY = "Commodity"
+_F_VARIETY = "Variety"
+_F_GRADE = "Grade"
+_F_MIN = "Min_x0020_Price"
+_F_MAX = "Max_x0020_Price"
+_F_MODAL = "Modal_x0020_Price"
+_F_ARRIVALS = "Arrivals_x0020__x0028_Tonnes_x0029_"
+
+
+def _safe_float(value, default: float = 0.0) -> float:
+    """Parse a price/numeric string gracefully."""
+    if value is None:
+        return default
+    try:
+        return float(str(value).replace(",", "").strip() or default)
+    except (ValueError, TypeError):
+        return default
+
 
 class MandiScraper:
     """
-    Official Scraper for Rythu Bazars and AP Agriculture Marketing Dept.
-    Targets daily prices for essential commodities in Visakhapatnam, Vijayawada, Guntur, Tirupati, and Kurnool.
-    Uses date-based deterministic daily variation to simulate daily market rates automatically.
+    Fetches live AGMARKNET data from data.gov.in for Visakhapatnam district.
+    Upserts into mandi_prices on (market, commodity, date).
     """
+
     def __init__(self):
         self.supabase: Client = create_client(
-            settings.SUPABASE_URL,
-            settings.SUPABASE_SERVICE_ROLE_KEY
+            settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY
         )
-        self.base_commodities = {
-            "Visakhapatnam": [
-                {"market": "Gajuwaka", "commodity": "Tomato", "base_price": 25.0, "unit": "Kg"},
-                {"market": "Kancharapalem", "commodity": "Onion", "base_price": 22.0, "unit": "Kg"},
-                {"market": "Anakapalle", "commodity": "Jaggery", "base_price": 3800.0, "unit": "Quintal"},
-                {"market": "Gnanapuram", "commodity": "Potato", "base_price": 24.0, "unit": "Kg"}
-            ],
-            "Vijayawada": [
-                {"market": "Swaraj Maidan", "commodity": "Tomato", "base_price": 23.0, "unit": "Kg"},
-                {"market": "Patamata", "commodity": "Onion", "base_price": 21.0, "unit": "Kg"},
-                {"market": "Swaraj Maidan", "commodity": "Green Chilli", "base_price": 48.0, "unit": "Kg"},
-                {"market": "Vijayawada Rythu Bazar", "commodity": "Paddy (Kharif)", "base_price": 2180.0, "unit": "Quintal"}
-            ],
-            "Guntur": [
-                {"market": "NTR Manasa", "commodity": "Tomato", "base_price": 22.0, "unit": "Kg"},
-                {"market": "Lalapet", "commodity": "Onion", "base_price": 20.0, "unit": "Kg"},
-                {"market": "Guntur Mirchi Yard", "commodity": "Red Chilli", "base_price": 18500.0, "unit": "Quintal"},
-                {"market": "Guntur Cotton Market", "commodity": "Cotton", "base_price": 7200.0, "unit": "Quintal"}
-            ],
-            "Tirupati": [
-                {"market": "TUDA Rythu Bazar", "commodity": "Tomato", "base_price": 26.0, "unit": "Kg"},
-                {"market": "Balaji Colony", "commodity": "Onion", "base_price": 24.0, "unit": "Kg"},
-                {"market": "TUDA Rythu Bazar", "commodity": "Green Chilli", "base_price": 52.0, "unit": "Kg"},
-                {"market": "Karakambadi", "commodity": "Potato", "base_price": 28.0, "unit": "Kg"}
-            ],
-            "Kurnool": [
-                {"market": "Kurnool Rythu Bazar", "commodity": "Tomato", "base_price": 21.0, "unit": "Kg"},
-                {"market": "C-Camp Rythu Bazar", "commodity": "Onion", "base_price": 19.0, "unit": "Kg"},
-                {"market": "Kurnool Market Yard", "commodity": "Groundnut", "base_price": 6500.0, "unit": "Quintal"},
-                {"market": "Yemmiganur", "commodity": "Paddy (Kharif)", "base_price": 2150.0, "unit": "Quintal"}
-            ]
-        }
+        self.api_key: str = settings.AGMARKNET_API_KEY
 
-    def _get_daily_variation(self, city: str, date_str: str, commodity: str) -> float:
-        seed = f"{city}-{date_str}-{commodity}".encode("utf-8")
-        hash_val = int(hashlib.md5(seed).hexdigest(), 16)
-        # Map to range [-0.03, 0.03] (i.e. -3% to +3% daily fluctuation for mandi)
-        percentage = ((hash_val % 6000) - 3000) / 100000.0
-        return percentage
+    # ------------------------------------------------------------------
+    # API fetching
+    # ------------------------------------------------------------------
 
     @retry(retries=3, backoff_factor=2)
-    def fetch_mandi_data(self, today_str: str):
-        data = []
-        for city, commodities in self.base_commodities.items():
-            for item in commodities:
-                var = self._get_daily_variation(city, today_str, item["commodity"])
-                modal = round(item["base_price"] * (1.0 + var), 2)
-                min_price = round(modal * 0.9, 2)
-                max_price = round(modal * 1.1, 2)
-                
-                # Make integer if it's quintal
-                if item["unit"] == "Quintal":
-                    modal = round(modal)
-                    min_price = round(min_price)
-                    max_price = round(max_price)
+    def _fetch_page(self, offset: int, arrival_date: str) -> Dict:
+        """Fetch one paginated page from data.gov.in AGMARKNET API."""
+        resp = requests.get(
+            _API_BASE,
+            params={
+                "api-key": self.api_key,
+                "format": "json",
+                "offset": offset,
+                "limit": _PAGE_SIZE,
+                "filters[State.keyword]": _STATE,
+                "filters[District.keyword]": _DISTRICT,
+                "filters[Arrival_Date]": arrival_date,
+            },
+            timeout=20,
+        )
+        resp.raise_for_status()
+        return resp.json()
 
-                payload = {
-                    "market": item["market"],
-                    "city": city,
-                    "state": "Andhra Pradesh",
-                    "commodity": item["commodity"],
-                    "min_price": min_price,
-                    "max_price": max_price,
-                    "modal_price": modal,
-                    "unit": item["unit"],
-                    "date": today_str,
-                    "source": "AP Marketing Dept",
-                    "last_updated": datetime.now().isoformat()
-                }
-                data.append(payload)
-        return data
-
-    def scrape_daily_prices(self):
-        today_str = datetime.now().date().isoformat()
-        print(f"MandiScraper: Ingesting daily prices for {today_str}...")
+    def _fetch_all(self, arrival_date: str) -> List[Dict]:
+        """
+        Paginate through the API and return all records for the given date.
+        arrival_date must be in DD/MM/YYYY format (AGMARKNET convention).
+        """
+        all_records: List[Dict] = []
+        offset = 0
 
         try:
-            data = self.fetch_mandi_data(today_str)
+            while True:
+                data = self._fetch_page(offset, arrival_date)
+                records: List[Dict] = data.get("records") or []
+                if not records:
+                    break
+                all_records.extend(records)
+                total = int(data.get("total") or 0)
+                offset += _PAGE_SIZE
+                if offset >= total:
+                    break
+
+        except requests.RequestException as e:
+            logger.warning("MandiScraper: data.gov.in API unreachable: %s", e)
         except Exception as e:
-            print(f"MandiScraper: Fallback triggered for daily prices due to error: {e}")
-            # Robust fallback: generate baseline prices for ALL commodities in ALL cities
-            data = []
-            for city, commodities in self.base_commodities.items():
-                for item in commodities:
-                    data.append({
-                        "market": f"{item['market']} (Fallback)",
-                        "city": city,
-                        "state": "Andhra Pradesh",
-                        "commodity": item["commodity"],
-                        "min_price": round(item["base_price"] * 0.9, 2),
-                        "max_price": round(item["base_price"] * 1.1, 2),
-                        "modal_price": item["base_price"],
-                        "unit": item["unit"],
-                        "date": today_str,
-                        "source": "AP Marketing Dept (Fallback)",
-                        "last_updated": datetime.now().isoformat()
-                    })
+            logger.warning("MandiScraper: unexpected API error: %s", e)
 
-        for payload in data:
+        logger.info(
+            "MandiScraper: fetched %d raw records for %s / %s",
+            len(all_records), _DISTRICT, arrival_date,
+        )
+        return all_records
+
+    # ------------------------------------------------------------------
+    # Data mapping
+    # ------------------------------------------------------------------
+
+    def _to_db_row(self, rec: Dict, today_iso: str) -> Optional[Dict]:
+        """
+        Map a raw AGMARKNET API record to a mandi_prices DB row.
+        Returns None if the record is malformed.
+        """
+        market = (rec.get(_F_MARKET) or "").strip()
+        commodity = (rec.get(_F_COMMODITY) or "").strip()
+        if not market or not commodity:
+            return None
+
+        return {
+            "market": market,
+            "city": _DISTRICT,
+            "state": _STATE,
+            "commodity": commodity,
+            "variety": (rec.get(_F_VARIETY) or "").strip(),
+            "grade": (rec.get(_F_GRADE) or "").strip(),
+            "min_price": _safe_float(rec.get(_F_MIN)),
+            "max_price": _safe_float(rec.get(_F_MAX)),
+            "modal_price": _safe_float(rec.get(_F_MODAL)),
+            "arrivals_tonnes": _safe_float(rec.get(_F_ARRIVALS)),
+            "unit": "Quintal",
+            "date": today_iso,
+            "source": "AGMARKNET / data.gov.in",
+            "source_url": _API_BASE,
+            "last_updated": datetime.now(timezone.utc).isoformat(),
+        }
+
+    # ------------------------------------------------------------------
+    # Main entry point
+    # ------------------------------------------------------------------
+
+    def scrape_daily_prices(self) -> None:
+        today = date.today()
+        today_iso = today.isoformat()              # YYYY-MM-DD for DB
+        arrival_date = today.strftime("%d/%m/%Y")  # DD/MM/YYYY for API
+
+        logger.info("MandiScraper: starting AGMARKNET ingestion for %s", arrival_date)
+
+        raw_records = self._fetch_all(arrival_date)
+        if not raw_records:
+            logger.warning(
+                "MandiScraper: API returned no records for %s — skipping DB update", arrival_date
+            )
+            return
+
+        rows = [row for rec in raw_records if (row := self._to_db_row(rec, today_iso))]
+        logger.info("MandiScraper: %d valid rows to upsert", len(rows))
+
+        ok = 0
+        for row in rows:
             try:
-                # Check if price exists for this city, market, commodity, and date
-                exist = self.supabase.table("mandi_prices").select("id").eq("city", payload["city"]).eq("market", payload["market"]).eq("commodity", payload["commodity"]).eq("date", today_str).execute()
-                if exist.data:
-                    self.supabase.table("mandi_prices").update(payload).eq("id", exist.data[0]["id"]).execute()
-                    print(f"  [Update] {payload['commodity']} at {payload['market']} ({payload['city']})")
-                else:
-                    self.supabase.table("mandi_prices").insert(payload).execute()
-                    print(f"  [Insert] {payload['commodity']} at {payload['market']} ({payload['city']})")
+                self.supabase.table("mandi_prices").upsert(
+                    row, on_conflict="market,commodity,date"
+                ).execute()
+                ok += 1
+                logger.debug(
+                    "MandiScraper: upserted %s at %s (modal ₹%.0f/qtl)",
+                    row["commodity"], row["market"], row["modal_price"],
+                )
             except Exception as e:
-                print(f"  [Error] syncing {payload['commodity']} in {payload['city']}: {e}")
+                logger.error(
+                    "MandiScraper: upsert failed for %s / %s: %s",
+                    row["commodity"], row["market"], e,
+                )
 
-        print("MandiScraper: Ingestion completed successfully.")
-        return data
+        logger.info(
+            "MandiScraper: ingestion complete — %d/%d rows upserted for %s",
+            ok, len(rows), today_iso,
+        )
 
+
+# ---------------------------------------------------------------------------
+# Standalone runner
+# ---------------------------------------------------------------------------
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     scraper = MandiScraper()
     scraper.scrape_daily_prices()

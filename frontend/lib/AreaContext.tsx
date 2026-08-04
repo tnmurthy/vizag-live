@@ -25,11 +25,17 @@ export function AreaProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const saved = localStorage.getItem('tl-selected-area');
-    if (saved) {
-      setSelectedArea(JSON.parse(saved));
+    try {
+      const saved = localStorage.getItem('tl-selected-area');
+      if (saved) {
+        setSelectedArea(JSON.parse(saved));
+      }
+    } catch {
+      // Corrupted localStorage entry — silently discard and start fresh.
+      localStorage.removeItem('tl-selected-area');
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   }, []);
 
   const setArea = (area: Area) => {

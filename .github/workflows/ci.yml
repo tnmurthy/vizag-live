@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# CI — runs on every pull request targeting main
+# Checks:
+#   - Frontend: ESLint + TypeScript type-check (next build --dry-run)
+#   - Backend:  pytest with minimal deps (no external services called)
+# ---------------------------------------------------------------------------
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]   # also runs on direct pushes so CD can gate on it
+
+jobs:
+  # ── Frontend ───────────────────────────────────────────────────────────────
+  frontend-lint:
+    name: Frontend — lint & type check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript type-check
+        run: npx tsc --noEmit
+
+  # ── Backend ────────────────────────────────────────────────────────────────
+  backend-test:
+    name: Backend — pytest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    env:
+      # Provide dummy values so pydantic-settings doesn't fail to load config.
+      # Real secrets are NOT needed for unit tests.
+      SUPABASE_URL: "https://placeholder.supabase.co"
+      SUPABASE_SERVICE_ROLE_KEY: "placeholder"
+      GEMINI_API_KEY: "placeholder"
+      AGMARKNET_API_KEY: "placeholder"
+      UDISE_RESOURCE_ID: ""
+      VAPID_PRIVATE_KEY: "placeholder"
+      VAPID_EMAIL: "ci@vizag.live"
+      ALLOWED_ORIGINS: "http://localhost:3000"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-asyncio httpx
+
+      - name: Run tests
+        run: pytest tests/ -v --tb=short

@@ -1,5 +1,9 @@
+import json
 from typing import List, Dict
 from pydantic import BaseModel
+from supabase import create_client
+
+from core.config import settings
 
 class AreaAlert(BaseModel):
     id: str
@@ -11,27 +15,23 @@ class AreaAlert(BaseModel):
 
 class AlertsAgent:
     def __init__(self):
-        import os
-        from supabase import create_client
-        self.sb = create_client(os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY"))
+        self.sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
 
     def broadcast_push(self, area_id: str, title: str, message: str):
         from pywebpush import webpush, WebPushException
-        import json
-        import os
-        
+
         print(f"📡 Broadcasting Push Alert to Area: {area_id}...")
-        
+
         # 1. Fetch all subscriptions for this area
         subscriptions = self.sb.table("push_subscriptions").select("subscription_json").eq("area_id", area_id).execute()
-        
+
         if not subscriptions.data:
             print("  - No active subscriptions found for this area.")
             return
 
         # 2. Trigger Web Push
-        private_key = os.getenv("VAPID_PRIVATE_KEY")
-        email = os.getenv("VAPID_EMAIL", "admin@vizag.live")
+        private_key = settings.VAPID_PRIVATE_KEY
+        email = settings.VAPID_EMAIL
         
         for sub in subscriptions.data:
             try:

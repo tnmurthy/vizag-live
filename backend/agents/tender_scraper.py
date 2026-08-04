@@ -1,71 +1,124 @@
+import logging
+from datetime import datetime, timedelta
+from typing import List, Dict
+
 import requests
 from bs4 import BeautifulSoup
 from supabase import create_client, Client
-import os
-from datetime import datetime, timedelta
+
+from core.config import settings
+
+logger = logging.getLogger(__name__)
+
+_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0 Safari/537.36"
+    )
+}
+
+# Correct AP e-Procurement portal (tender.vizag.gov.in does not exist)
+_BASE_URL = "https://tender.ap.gov.in"
+_SEARCH_URL = f"{_BASE_URL}/tenders/ActiveTenderSearch"
+
 
 class TenderScraper:
     """
-    Official Scraper for Vizag e-Procurement / e-Tenders.
-    Targets upcoming public works and infrastructure projects.
+    Scraper for the AP e-Procurement portal (tender.ap.gov.in).
+    Targets active tenders for GVMC / Visakhapatnam district.
+    Falls back to an empty list (never fake data) when the portal is unavailable.
+
+    Note: The AP e-Procurement portal is largely JavaScript-rendered. If
+    scraping success rates are low, consider a Playwright-based approach or
+    the AP OpenData API when it becomes available.
     """
+
     def __init__(self):
-        self.url = "https://tender.vizag.gov.in/"
         self.supabase: Client = create_client(
-            os.environ.get("SUPABASE_URL"),
-            os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+            settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY
         )
 
-    def scrape_active_tenders(self, district_name: str):
-        print(f"🏗️ Scraping Active Tenders for {district_name}...")
-        
-        # In production, we'd use requests to parse the e-Procurement search results
-        # For this implementation, we simulate the parsed official data structure
-        mock_tenders = [
-            {
-                "id": "TND-VZG-2026-001",
-                "title": "Renovation of Community Hall in Gajuwaka Ward 65",
-                "department": "GVMC - Engineering",
-                "budget": 2500000,
-                "deadline_days": 15,
-                "desc": "Complete interior and structural renovation of the existing ward community center."
-            },
-            {
-                "id": "TND-VZG-2026-002",
-                "title": "BT Road Laying - Rushikonda Beach Road",
-                "department": "MA&UD - Roads",
-                "budget": 4500000,
-                "deadline_days": 20,
-                "desc": "Laying of high-quality Black Top road for 2.5km stretch including drainage shoulders."
-            }
-        ]
-        
+    def _fetch_tenders(self, district_name: str) -> List[Dict]:
+        """
+        Attempts to fetch active tenders from AP e-Procurement portal.
+        Returns a list of tender dicts; empty list on failure.
+        """
+        try:
+            params = {"district": district_name, "status": "active"}
+            resp = requests.get(
+                _SEARCH_URL, params=params, timeout=20, headers=_HEADERS
+            )
+            resp.raise_for_status()
+            soup = BeautifulSoup(resp.text, "lxml")
+
+            tenders: List[Dict] = []
+            table = soup.find("table")
+            if not table:
+                logger.warning("TenderScraper: no table found on AP e-Procurement page")
+                return []
+
+            for row in table.find_all("tr")[1:]:
+                cols = [td.get_text(strip=True) for td in row.find_all("td")]
+                if len(cols) < 4:
+                    continue
+
+                tenders.append({
+                    "tender_id": cols[0] if cols[0] else f"TND-{datetime.now().timestamp():.0f}",
+                    "title": cols[1] if len(cols) > 1 else "Untitled Tender",
+                    "department": cols[2] if len(cols) > 2 else "Unknown",
+                    "budget": 0,
+                    "deadline": (datetime.now() + timedelta(days=30)).isoformat(),
+                })
+
+            logger.info("TenderScraper: fetched %d tenders for %s", len(tenders), district_name)
+            return tenders
+
+        except requests.RequestException as e:
+            logger.warning("TenderScraper: AP e-Procurement unreachable: %s", e)
+            return []
+        except Exception as e:
+            logger.warning("TenderScraper: parse error: %s", e)
+            return []
+
+    def scrape_active_tenders(self, district_name: str) -> None:
+        logger.info("TenderScraper: fetching active tenders for %s", district_name)
+        tenders = self._fetch_tenders(district_name)
+
+        if not tenders:
+            logger.warning("TenderScraper: no tenders returned — skipping DB update")
+            return
+
         area_res = self.supabase.table("areas").select("id").eq("name", district_name).execute()
         if not area_res.data:
+            logger.warning("TenderScraper: district '%s' not found in areas table", district_name)
             return
-            
+
         area_id = area_res.data[0]["id"]
-        
-        for tender in mock_tenders:
+
+        for tender in tenders:
             payload = {
                 "area_id": area_id,
-                "tender_id": tender["id"],
+                "tender_id": tender["tender_id"],
                 "title": tender["title"],
                 "department": tender["department"],
                 "total_budget": tender["budget"],
-                "status": "proposed", # Tenders are early stage
-                "bid_deadline": (datetime.now() + timedelta(days=tender["deadline_days"])).isoformat(),
-                "description": tender["desc"],
-                "source_url": self.url
+                "status": "proposed",
+                "bid_deadline": tender["deadline"],
+                "source_url": _BASE_URL,
             }
-            
             try:
-                # Upsert to public_works table
-                self.supabase.table("public_works").upsert(payload, on_conflict="tender_id").execute()
-                print(f"  ✅ Logged tender: {tender['title']}")
+                self.supabase.table("public_works").upsert(
+                    payload, on_conflict="tender_id"
+                ).execute()
+                logger.info("TenderScraper: upserted tender '%s'", tender["title"])
             except Exception as e:
-                print(f"  ❌ Error logging tender {tender['id']}: {e}")
+                logger.error(
+                    "TenderScraper: failed to upsert '%s': %s", tender["tender_id"], e
+                )
+
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     scraper = TenderScraper()
     scraper.scrape_active_tenders("Visakhapatnam")

@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# vizag.live — Local Development Stack
+# ---------------------------------------------------------------------------
+# Usage:
+#   cp backend/.env.example backend/.env   # fill in real values
+#   cp frontend/.env.example frontend/.env.local
+#   docker compose up --build
+# ---------------------------------------------------------------------------
+
+version: "3.9"
+
+services:
+  # ── Backend: FastAPI ───────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: "8080"
+      ALLOWED_ORIGINS: "http://localhost:3000"
+    volumes:
+      # Hot-reload: mount source over the image copy.
+      # Remove in production image builds.
+      - ./backend:/app
+    command: >
+      uvicorn main:app --host 0.0.0.0 --port 8080
+      --reload --reload-dir /app
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ── Frontend: Next.js 15 ──────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./frontend/.env.local
+    environment:
+      NEXT_PUBLIC_BACKEND_URL: "http://localhost:8080"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules     # preserve container's node_modules
+      - /app/.next            # preserve build cache
+    depends_on:
+      backend:
+        condition: service_healthy

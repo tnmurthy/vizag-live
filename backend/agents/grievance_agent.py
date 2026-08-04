@@ -1,7 +1,14 @@
-import os
+import json
+import logging
+
 import google.generativeai as genai
 from pydantic import BaseModel
-from typing import Dict
+
+from core.config import settings
+from core.models import ModelRegistry
+
+logger = logging.getLogger(__name__)
+
 
 class ClassificationResult(BaseModel):
     category: str
@@ -10,40 +17,46 @@ class ClassificationResult(BaseModel):
     department: str
     reasoning: str
 
-from core.models import ModelRegistry
+
+_FALLBACK = ClassificationResult(
+    category="Other",
+    sentiment="Neutral",
+    priority="medium",
+    department="GVMC",
+    reasoning="AI classification unavailable; routed to general queue.",
+)
+
 
 class GrievanceAgent:
     def __init__(self):
-        genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
+        genai.configure(api_key=settings.GEMINI_API_KEY)
         self.model = ModelRegistry.get_generative_model("LOW_COST")
 
     def classify_report(self, title: str, description: str) -> ClassificationResult:
-        prompt = f"""
-        Analyze the following civic complaint and categorize it.
-        
-        Title: {title}
-        Description: {description}
-        
-        Return a JSON object with:
-        - category: (Roads, Water, Waste, Streetlights, Health, Education, Other)
-        - sentiment: (Critical, Frustrated, Suggestion, Neutral)
-        - priority: (low, medium, high, emergency)
-        - department: The specific municipal department it should be routed to.
-        - reasoning: 1-sentence explanation.
-        """
-        
-        # Use structured output if supported or parse JSON
-        response = self.model.generate_content(prompt)
-        # For brevity in this stub, we simulate the parsed result
-        # In production, we use response_mime_type="application/json"
-        
-        return ClassificationResult(
-            category="Roads",
-            sentiment="Frustrated",
-            priority="high",
-            department="MA&UD - Roads Division",
-            reasoning="Complaint describes a dangerous pothole affecting peak hour traffic."
+        prompt = (
+            "Analyze the following civic complaint and categorize it.\n\n"
+            f"Title: {title}\n"
+            f"Description: {description}\n\n"
+            "Return a JSON object with ONLY these keys:\n"
+            "- category: one of [Roads, Water, Waste, Streetlights, Health, Education, Other]\n"
+            "- sentiment: one of [Critical, Frustrated, Suggestion, Neutral]\n"
+            "- priority: one of [low, medium, high, emergency]\n"
+            "- department: the specific municipal department to route this to\n"
+            "- reasoning: 1-sentence explanation"
         )
+
+        try:
+            response = self.model.generate_content(
+                prompt,
+                generation_config=genai.types.GenerationConfig(
+                    response_mime_type="application/json"
+                ),
+            )
+            data = json.loads(response.text)
+            return ClassificationResult(**data)
+        except Exception as e:
+            logger.warning("classify_report failed for '%s': %s", title, e)
+            return _FALLBACK
 
     def trigger_escalation(self, report_id: str, title: str, department: str) -> dict:
         """

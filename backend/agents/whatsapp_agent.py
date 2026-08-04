@@ -1,7 +1,14 @@
-import os
+import json
+import logging
+
 import google.generativeai as genai
 from pydantic import BaseModel
+
+from core.config import settings
 from core.models import ModelRegistry
+
+logger = logging.getLogger(__name__)
+
 
 class WhatsAppResponse(BaseModel):
     intent: str
@@ -9,65 +16,71 @@ class WhatsAppResponse(BaseModel):
     action_required: bool
     extracted_location: str | None = None
 
+
+_FALLBACK = WhatsAppResponse(
+    intent="unknown",
+    reply_message=(
+        "Welcome to Vizag.live! You can report grievances, check water timings, "
+        "or ask for local updates by replying to this message."
+    ),
+    action_required=False,
+    extracted_location=None,
+)
+
+
 class WhatsAppAgent:
     def __init__(self):
-        genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
+        genai.configure(api_key=settings.GEMINI_API_KEY)
         self.model = ModelRegistry.get_generative_model("LOW_COST")
 
     def process_message(self, phone_number: str, message_text: str) -> WhatsAppResponse:
         """
-        Processes an incoming WhatsApp message, determines the intent, and generates a contextual reply.
+        Processes an incoming WhatsApp message using Gemini structured output.
+        Returns a typed WhatsAppResponse with intent, reply, and extracted metadata.
         """
         prompt = f"""
-        You are the Vizag.live WhatsApp Civic Assistant.
-        Analyze the incoming message from a citizen and classify their intent.
-        
-        Message: "{message_text}"
-        
-        Intents:
-        - grievance (e.g. reporting a pothole, broken streetlight)
-        - utility (e.g. asking for water timings or power cuts)
-        - info (e.g. asking about schemes or general info)
-        - unknown
-        
-        Return a JSON object with:
-        - intent: one of the intents above
-        - reply_message: A friendly, concise WhatsApp reply (max 2 sentences). If it's a grievance, acknowledge it. If utility, provide a generic mock response for now.
-        - action_required: boolean, true if we need to log a grievance in the database
-        - extracted_location: The ward, area, or location mentioned in the message (or null).
-        """
-        
-        response = self.model.generate_content(prompt)
-        # In a real implementation, we parse the JSON response.
-        # For this MVP, we simulate the parsed result based on simple heuristics
-        # to ensure resilience without strict JSON parsing logic.
-        
-        lower_msg = message_text.lower()
-        if "pothole" in lower_msg or "broken" in lower_msg or "street" in lower_msg:
-            return WhatsAppResponse(
-                intent="grievance",
-                reply_message="We've recorded your grievance and routed it to the concerned GVMC ward officer. We will update you once it's resolved.",
-                action_required=True,
-                extracted_location="Vizag" if "vizag" in lower_msg else None
-            )
-        elif "water" in lower_msg or "power" in lower_msg:
-            return WhatsAppResponse(
-                intent="utility",
-                reply_message="Water supply for your area is scheduled at 4:00 PM today. Power grid is currently stable.",
-                action_required=False,
-                extracted_location=None
-            )
-        else:
-            return WhatsAppResponse(
-                intent="info",
-                reply_message="Welcome to Vizag.live! You can report grievances, check water timings, or ask for local updates by replying to this message.",
-                action_required=False,
-                extracted_location=None
-            )
+You are the Vizag.live WhatsApp Civic Assistant for Visakhapatnam, India.
+Analyze the incoming citizen message and classify it.
 
-    def dispatch_reply(self, phone_number: str, reply_message: str):
+Message: "{message_text}"
+
+Intents:
+- grievance: reporting a problem (pothole, broken streetlight, garbage, flooding, etc.)
+- utility: asking about water timings, power cuts, or other supply information
+- info: asking about government schemes, local events, or general civic information
+- unknown: anything else
+
+Return a JSON object with exactly these keys:
+- intent: one of [grievance, utility, info, unknown]
+- reply_message: A friendly, concise WhatsApp reply in 1-2 sentences.
+  For grievance: acknowledge it and say it has been routed to the GVMC ward officer.
+  For utility: acknowledge and say we will check the latest records for their area.
+  For info: provide a brief helpful response.
+  For unknown: give the welcome/help message.
+- action_required: boolean — true only for grievances that need DB logging
+- extracted_location: the ward, area, or landmark mentioned in the message (string or null)
+"""
+
+        try:
+            response = self.model.generate_content(
+                prompt,
+                generation_config=genai.types.GenerationConfig(
+                    response_mime_type="application/json"
+                ),
+            )
+            data = json.loads(response.text)
+            return WhatsAppResponse(**data)
+        except Exception as e:
+            logger.warning(
+                "WhatsApp message processing failed for %s: %s", phone_number, e
+            )
+            return _FALLBACK
+
+    def dispatch_reply(self, phone_number: str, reply_message: str) -> bool:
         """
-        Mock method to simulate sending a WhatsApp message via an API (e.g., Meta/Twilio).
+        Sends a WhatsApp message via the configured provider (Meta / Twilio).
+        Replace the log statement with a real API call in production.
         """
-        print(f"📲 [WhatsApp API] Sending to {phone_number}: {reply_message}")
+        # TODO: integrate with Meta Cloud API or Twilio WhatsApp sandbox
+        logger.info("[WhatsApp] → %s: %s", phone_number, reply_message)
         return True

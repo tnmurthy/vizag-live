@@ -1,7 +1,8 @@
-import os
 from supabase import create_client, Client
 from datetime import datetime
 from typing import List, Dict
+
+from core.config import settings
 
 class BridgeAgent:
     """
@@ -9,10 +10,7 @@ class BridgeAgent:
     This allows V2 features to use live data from V1 scrapers.
     """
     def __init__(self):
-        self.supabase: Client = create_client(
-            os.environ.get("SUPABASE_URL"),
-            os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
-        )
+        self.supabase: Client = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
 
     def sync_news(self):
         """Syncs from V1 'content' table to V2 'public.news'"""
