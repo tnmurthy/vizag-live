@@ -76,3 +76,27 @@ jobs:
 
       - name: Run tests
         run: pytest tests/ -v --tb=short
+
+  # ── Container & Security Scan ────────────────────────────────────────────────
+  docker-security-scan:
+    name: Docker Build & Trivy Security Scan
+    needs: [frontend-lint, backend-test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Container Image
+        run: docker build -t vizag-live-backend:latest ./backend
+
+      - name: Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'vizag-live-backend:latest'
+          format: 'table'
+          exit-code: '0'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
+
