@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
 import { getBackendUrl } from '@/lib/utils';
+import DataUnavailable from './ui/DataUnavailable';
 
 export default function HealthcareWidget() {
   const { selectedArea } = useArea();
@@ -17,10 +18,11 @@ export default function HealthcareWidget() {
         const areaId = selectedArea?.id || 'all';
         const backendUrl = getBackendUrl();
         const res = await fetch(`${backendUrl}/api/v2/civic/pulse/healthcare?area_id=${areaId}`);
-        const data = await res.json();
-        setFacilities(data);
+        const data = res.ok ? await res.json() : [];
+        setFacilities(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error('Healthcare fetch error:', error);
+        setFacilities([]);
       } finally {
         setIsLoading(false);
       }
@@ -51,7 +53,7 @@ export default function HealthcareWidget() {
                </div>
             </div>
           )) : (
-            <p className="text-[10px] text-slate-400 italic text-center py-4 uppercase font-bold">Search within your ward...</p>
+            <DataUnavailable compact what="Nearby clinics" hint="In a medical emergency, call 108." />
           )}
         </div>
       </div>

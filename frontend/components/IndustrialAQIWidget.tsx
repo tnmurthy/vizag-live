@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import CivicCard from './ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
-import { Factory, Wind, Activity, Info } from 'lucide-react';
+import { Factory, Wind, Info } from 'lucide-react';
 import { getBackendUrl } from '@/lib/utils';
+import DataUnavailable from './ui/DataUnavailable';
 
 export default function IndustrialAQIWidget() {
   const { selectedArea } = useArea();
@@ -17,11 +18,12 @@ export default function IndustrialAQIWidget() {
       try {
         const areaId = selectedArea?.id || 'all';
         const areaName = selectedArea?.name || '';
-        const res = await fetch(`${getBackendUrl()}/api/v2/civic/pulse/environment?area_id=${areaId}&area_name=${areaName}`);
-        const data = await res.json();
-        setEnv(data);
+        const res = await fetch(`${getBackendUrl()}/api/v2/civic/pulse/environment?area_id=${areaId}&area_name=${encodeURIComponent(areaName)}`);
+        const data = res.ok ? await res.json() : null;
+        setEnv(data && typeof data.aqi === 'number' ? data : null);
       } catch (error) {
         console.error('AQI fetch error:', error);
+        setEnv(null);
       } finally {
         setIsLoading(false);
       }
@@ -31,7 +33,15 @@ export default function IndustrialAQIWidget() {
 
   if (isLoading) return <div className="h-40 animate-pulse bg-slate-100 rounded-xl" />;
 
-  const isIndustrial = stats?.aqi > 100;
+  if (!stats) {
+    return (
+      <CivicCard title="Industrial Air Watch" subtitle="Gajuwaka-Steel Plant Corridor" accentColor="success">
+        <DataUnavailable compact what="Air quality" />
+      </CivicCard>
+    );
+  }
+
+  const isIndustrial = stats.aqi > 100;
 
   return (
     <CivicCard title="Industrial Air Watch" subtitle="Gajuwaka-Steel Plant Corridor" accentColor={isIndustrial ? "alert" : "success"}>
@@ -68,22 +78,17 @@ export default function IndustrialAQIWidget() {
            </div>
         )}
 
-        <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-50 dark:border-white/5">
-           <div className="flex items-center gap-2">
-              <Wind size={14} className="text-slate-400" />
-              <div>
-                 <p className="text-[8px] font-bold text-slate-400 uppercase">Wind Dir</p>
-                 <p className="text-[10px] font-black text-slate-700 dark:text-white uppercase">East to West</p>
-              </div>
-           </div>
-           <div className="flex items-center gap-2">
-              <Activity size={14} className="text-slate-400" />
-              <div>
-                 <p className="text-[8px] font-bold text-slate-400 uppercase">Sensors</p>
-                 <p className="text-[10px] font-black text-slate-700 dark:text-white uppercase">12 Active</p>
-              </div>
-           </div>
-        </div>
+        {/* Wind direction and sensor count were hard-coded ("East to West",
+            "12 Active"); only fields the source provides are shown. */}
+        {typeof stats.wind_speed_kmh === 'number' && (
+          <div className="flex items-center gap-2 pt-2 border-t border-slate-50 dark:border-white/5">
+             <Wind size={14} className="text-slate-400" />
+             <div>
+                <p className="text-[8px] font-bold text-slate-400 uppercase">Wind Speed</p>
+                <p className="text-[10px] font-black text-slate-700 dark:text-white uppercase">{stats.wind_speed_kmh} km/h</p>
+             </div>
+          </div>
+        )}
       </div>
     </CivicCard>
   );

@@ -4,15 +4,15 @@ import { useState, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
 import { useArea } from '@/lib/AreaContext';
 import { getBackendUrl } from '@/lib/utils';
+import DataUnavailable from '@/components/ui/DataUnavailable';
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
 
 export default function HospitalsPage() {
   const { selectedArea } = useArea();
   const [hospitals, setHospitals] = useState<any[]>([]);
-  const [bloodStock, setBloodStock] = useState<Record<string, number>>({
-    'A+': 15, 'A-': 4, 'B+': 22, 'B-': 6, 'O+': 35, 'O-': 8, 'AB+': 12, 'AB-': 3
-  });
+  // Starts empty: the old defaults showed invented stock (e.g. 35 units O+).
+  const [bloodStock, setBloodStock] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -24,10 +24,11 @@ export default function HospitalsPage() {
         const res = await fetch(`${backendUrl}/api/v2/civic/pulse/healthcare?area_id=${selectedArea.id}`);
         if (!res.ok) throw new Error('Failed to fetch healthcare facilities');
         const data = await res.json();
-        setHospitals(data);
-        
+        setHospitals(Array.isArray(data) ? data : []);
+        setBloodStock({});
+
         // Aggregate blood stock
-        if (data && data.length > 0) {
+        if (Array.isArray(data) && data.length > 0) {
           const aggregatedStock: Record<string, number> = {};
           data.forEach((h: any) => {
             if (h.blood_stock) {
@@ -40,6 +41,8 @@ export default function HospitalsPage() {
         }
       } catch (e) {
         console.error('Failed to load hospital data', e);
+        setHospitals([]);
+        setBloodStock({});
       } finally {
         setLoading(false);
       }
@@ -47,10 +50,6 @@ export default function HospitalsPage() {
 
     fetchHospitals();
   }, [selectedArea]);
-
-  const handleDonorRegistry = () => {
-    alert('Donor Registration successfully initiated!');
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
@@ -62,12 +61,16 @@ export default function HospitalsPage() {
             Local Health Centers & Emergency Contacts · {selectedArea?.name || 'your area'}
           </p>
         </div>
-        <button
-          onClick={handleDonorRegistry}
+        {/* Real registration happens on the national portal; this site used to
+            show "Donor Registration successfully initiated!" and do nothing. */}
+        <a
+          href="https://eraktkosh.mohfw.gov.in/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="px-4 py-2 bg-red-600 text-white rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-red-700 transition-all"
         >
-          🩸 Register as Donor
-        </button>
+          🩸 Register as Donor (e-RaktKosh)
+        </a>
       </header>
 
       {/* Hospital Bed Counts Section */}
@@ -77,9 +80,11 @@ export default function HospitalsPage() {
             Loading healthcare facilities…
           </CivicCard>
         ) : hospitals.length === 0 ? (
-          <CivicCard className="col-span-2 p-12 text-center text-slate-400 italic text-sm">
-            No healthcare facilities found in this area.
-          </CivicCard>
+          <DataUnavailable
+            className="col-span-2"
+            what="Hospitals and bed availability"
+            hint="In a medical emergency, call 108."
+          />
         ) : (
           hospitals.map((h, idx) => (
             <CivicCard key={h.id || idx} className="p-6 space-y-3" accentColor="civic">
@@ -112,7 +117,13 @@ export default function HospitalsPage() {
         )}
       </div>
 
-      {/* Blood Bank Stock Table */}
+      {/* Blood Bank Stock Table: only with real data */}
+      {!loading && Object.keys(bloodStock).length === 0 ? (
+        <DataUnavailable
+          what="Blood bank stock"
+          hint="Call the blood bank to confirm availability before travelling."
+        />
+      ) : (
       <CivicCard className="p-6 space-y-4" accentColor="alert">
         <h2 className="text-sm font-black uppercase tracking-widest text-slate-500">Aggregated Blood Bank Stock</h2>
         <div className="overflow-x-auto">
@@ -139,6 +150,7 @@ export default function HospitalsPage() {
           <p className="text-[10px] text-slate-400 uppercase tracking-widest text-right">Live Feed</p>
         </div>
       </CivicCard>
+      )}
     </div>
   );
 }

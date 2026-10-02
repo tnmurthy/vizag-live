@@ -6,6 +6,7 @@ import Badge from './ui/Badge';
 import { useArea } from '@/lib/AreaContext';
 import { Waves, Wind, AlertTriangle, Anchor } from 'lucide-react';
 import { getBackendUrl } from '@/lib/utils';
+import DataUnavailable from './ui/DataUnavailable';
 
 export default function BeachSafetyWidget() {
   const { selectedArea } = useArea();
@@ -18,10 +19,11 @@ export default function BeachSafetyWidget() {
       try {
         const areaId = selectedArea?.id || 'all';
         const res = await fetch(`${getBackendUrl()}/api/v2/civic/coastal/safety?area_id=${areaId}`);
-        const data = await res.json();
-        setBeaches(data);
+        const data = res.ok ? await res.json() : [];
+        setBeaches(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error('Beach safety fetch error:', error);
+        setBeaches([]);
       } finally {
         setIsLoading(false);
       }
@@ -43,6 +45,9 @@ export default function BeachSafetyWidget() {
   return (
     <CivicCard title="Coastal Pulse" subtitle="Beach Safety & Tides" accentColor="civic">
       <div className="space-y-4">
+        {beaches.length === 0 && (
+          <DataUnavailable compact what="Beach safety" hint="Follow the flags and lifeguards on site." />
+        )}
         {beaches.map((beach) => (
           <div key={beach.id} className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 space-y-3">
             <div className="flex justify-between items-start">
@@ -75,10 +80,8 @@ export default function BeachSafetyWidget() {
             </div>
           </div>
         ))}
-        
-        <p className="text-[8px] text-slate-400 font-bold uppercase text-center italic">
-          Live data sourced from INCOIS & Coastal Police.
-        </p>
+        {/* The old footer credited "INCOIS & Coastal Police" for values that
+            were generated from a hash. Attribution returns with a real source. */}
       </div>
     </CivicCard>
   );

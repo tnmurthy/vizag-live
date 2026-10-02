@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Cloud, Sun, Droplets, MapPin, Wind } from "lucide-react";
+import { Cloud, Sun, MapPin, Wind } from "lucide-react";
 import { useArea } from "@/lib/AreaContext";
+import { getBackendUrl } from "@/lib/utils";
 import Badge from "./ui/Badge";
 import Skeleton from "./ui/Skeleton";
 
+type EnvReading = { aqi: number; aqi_status: string; temp_c: number };
+
 export default function HeroPulseBar() {
   const { selectedArea } = useArea();
-  const [data, setData] = useState<any>(null);
+  // Real reading or nothing. This bar used to show a hard-coded 34°C,
+  // AQI 142 and "Partly Cloudy" to every visitor (docs/DATA_STANDARDS.md).
+  const [env, setEnv] = useState<EnvReading | null>(null);
   const [loading, setLoading] = useState(true);
 
   const hour = new Date().getHours();
@@ -21,16 +26,19 @@ export default function HeroPulseBar() {
                 "from-slate-950 via-indigo-950 to-slate-900";
 
   useEffect(() => {
-    // In real app, fetch from /api/v2/civic/pulse/environment
-    setTimeout(() => {
-      setData({
-        temp: 34,
-        aqi: 142,
-        aqiStatus: "Moderate",
-        condition: "Partly Cloudy",
-      });
-      setLoading(false);
-    }, 800);
+    let cancelled = false;
+    const areaId = selectedArea?.id || "all";
+    const areaName = encodeURIComponent(selectedArea?.name || "");
+    setLoading(true);
+    fetch(`${getBackendUrl()}/api/v2/civic/pulse/environment?area_id=${areaId}&area_name=${areaName}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        setEnv(data && typeof data.aqi === "number" ? data : null);
+      })
+      .catch(() => { if (!cancelled) setEnv(null); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
   }, [selectedArea]);
 
   if (loading) {
@@ -47,32 +55,35 @@ export default function HeroPulseBar() {
           <h2 className="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2">
             {greeting}, {selectedArea?.name || "Vizag"}
           </h2>
-          <p className="text-xs font-medium text-slate-300 uppercase tracking-widest flex items-center gap-2 mt-1">
-            <MapPin size={12} /> Live Environment Pulse
-          </p>
+          {env && (
+            <p className="text-xs font-medium text-slate-300 uppercase tracking-widest flex items-center gap-2 mt-1">
+              <MapPin size={12} /> Live Environment Pulse
+            </p>
+          )}
         </div>
       </div>
 
-      <div className="flex items-center gap-6 bg-white/5 p-3 rounded-xl backdrop-blur-md border border-white/10 w-full sm:w-auto overflow-x-auto custom-scrollbar">
-        <div className="flex items-center gap-2 min-w-max">
-          <Sun size={18} className="text-amber-400" />
-          <span className="font-bold text-xl tracking-tight">{data.temp}°C</span>
-          <span className="text-xs text-slate-400 uppercase tracking-widest ml-1">{data.condition}</span>
-        </div>
-        
-        <div className="w-px h-8 bg-white/20 hidden sm:block"></div>
-        
-        <div className="flex items-center gap-2 min-w-max">
-          <Wind size={18} className="text-blue-300" />
-          <div className="flex flex-col">
-            <span className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">AQI</span>
-            <span className="font-bold text-base leading-none">{data.aqi}</span>
+      {env && (
+        <div className="flex items-center gap-6 bg-white/5 p-3 rounded-xl backdrop-blur-md border border-white/10 w-full sm:w-auto overflow-x-auto custom-scrollbar">
+          <div className="flex items-center gap-2 min-w-max">
+            <Sun size={18} className="text-amber-400" />
+            <span className="font-bold text-xl tracking-tight">{env.temp_c}°C</span>
           </div>
-          <Badge color={data.aqi > 100 ? "amber" : "green"} className="ml-2 border-none">
-            {data.aqiStatus}
-          </Badge>
+
+          <div className="w-px h-8 bg-white/20 hidden sm:block"></div>
+
+          <div className="flex items-center gap-2 min-w-max">
+            <Wind size={18} className="text-blue-300" />
+            <div className="flex flex-col">
+              <span className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">AQI</span>
+              <span className="font-bold text-base leading-none">{env.aqi}</span>
+            </div>
+            <Badge color={env.aqi > 100 ? "amber" : "green"} className="ml-2 border-none">
+              {env.aqi_status}
+            </Badge>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

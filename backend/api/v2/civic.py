@@ -194,11 +194,11 @@ async def get_beach_safety(area_id: str):
 # ---------------------------------------------------------------------------
 # Environment / Traffic
 # ---------------------------------------------------------------------------
-@router.get("/pulse/environment", response_model=EnvironmentalMetric)
+@router.get("/pulse/environment", response_model=Optional[EnvironmentalMetric])
 async def get_environment_stats(area_id: str, area_name: str = ""):
     return _environment_agent.get_latest_stats(area_id, area_name)
 
-@router.get("/pulse/traffic", response_model=TrafficSnapshot)
+@router.get("/pulse/traffic", response_model=Optional[TrafficSnapshot])
 async def get_traffic_status(area_id: str):
     return _mobility_agent.get_traffic_status(area_id)
 

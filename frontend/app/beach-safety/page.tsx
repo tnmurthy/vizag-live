@@ -5,6 +5,7 @@ import CivicCard from '@/components/ui/CivicCard';
 import { Waves, AlertTriangle, Users, Wind } from 'lucide-react';
 import { useArea } from '@/lib/AreaContext';
 import { getBackendUrl } from '@/lib/utils';
+import DataUnavailable from '@/components/ui/DataUnavailable';
 
 const FLAG_COLORS: Record<string, { bg: string; label: string }> = {
   green:  { bg: 'bg-emerald-500', label: 'Safe — Green Flag' },
@@ -12,15 +13,9 @@ const FLAG_COLORS: Record<string, { bg: string; label: string }> = {
   red:    { bg: 'bg-red-500',     label: 'Danger — Red Flag' },
 };
 
-const DEFAULT_BEACHES = [
-  { id: "B-01", name: "RK Beach", flag_color: "Red", wave_height_m: 2.5, current_tide: "High Tide", next_high_tide: "18:30", warning_message: "Strong rip currents detected. No swimming allowed." },
-  { id: "B-02", name: "Rushikonda Beach", flag_color: "Yellow", wave_height_m: 1.2, current_tide: "Ebbing", next_high_tide: "18:45", warning_message: "Swim only in designated areas with lifeguards present." },
-  { id: "B-03", name: "Yarada Beach", flag_color: "Green", wave_height_m: 0.8, current_tide: "Low Tide", next_high_tide: "19:00" },
-];
-
 export default function BeachSafetyPage() {
   const { selectedArea } = useArea();
-  const [beaches, setBeaches] = useState<any[]>(DEFAULT_BEACHES);
+  const [beaches, setBeaches] = useState<any[]>([]);
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -33,12 +28,13 @@ export default function BeachSafetyPage() {
         const response = await fetch(`${backendUrl}/api/v2/civic/coastal/safety?area_id=${selectedArea.id}`);
         if (!response.ok) throw new Error('Failed to fetch coastal safety data');
         const data = await response.json();
-        if (data && data.length > 0) {
-          setBeaches(data);
-          setSelectedIdx(0);
-        }
+        // Keep whatever the source says, including "nothing". No placeholder
+        // beaches: a made-up flag is worse than no flag.
+        setBeaches(Array.isArray(data) ? data : []);
+        setSelectedIdx(0);
       } catch (error) {
         console.error('Error fetching coastal safety:', error);
+        setBeaches([]);
       } finally {
         setLoading(false);
       }
@@ -47,7 +43,29 @@ export default function BeachSafetyPage() {
     fetchSafetyData();
   }, [selectedArea]);
 
-  const activeBeach = beaches[selectedIdx] || DEFAULT_BEACHES[0];
+  const activeBeach = beaches[selectedIdx];
+
+  if (!activeBeach) {
+    return (
+      <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
+        <header className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 shrink-0">
+            <Waves size={24} />
+          </div>
+          <div>
+            <h1 className="text-2xl font-black tracking-tight uppercase text-slate-900 dark:text-white">Beach Safety</h1>
+          </div>
+        </header>
+        {!loading && (
+          <DataUnavailable
+            what="Beach safety conditions"
+            hint="Swim only at lifeguarded beaches and follow the flags posted on site."
+          />
+        )}
+      </div>
+    );
+  }
+
   const flagKey = (activeBeach.flag_color || 'yellow').toLowerCase();
   const flagInfo = FLAG_COLORS[flagKey] || FLAG_COLORS.yellow;
 
