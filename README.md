@@ -57,7 +57,7 @@ _Verified against the repo, GitHub Actions, Vercel and DNS on 2026-10-02._
                                                                           values per request (no Supabase)
 ```
 
-**As it actually runs today:** the ingestion workflow is not committed, so it has never run on GitHub. There are no repository or environment secrets. The last successful production build is from 1 Aug. `vizag.live` is not attached to the Vercel project.
+**As it actually runs today (updated 2 Oct, later):** production builds again and `www.vizag.live` is live. But the Supabase project is **paused**, so pages that read the database get nothing, and the backend API has never been deployed, so pages that call it get nothing either. The ingestion workflow is still not committed and there are no repository or environment secrets. Pages without data now say so instead of showing invented values.
 
 ### Ingestion agents (`main_ingestion.py`)
 
@@ -77,9 +77,9 @@ _Verified against the repo, GitHub Actions, Vercel and DNS on 2026-10-02._
 
 | Endpoint | Agent | Data |
 |---|---|---|
-| `/coastal/safety` | `coastal_agent.py` | ⚠ **simulated** beach flags and wave heights |
-| `/pulse/healthcare` | `healthcare_agent.py` | ⚠ **simulated** facilities and blood stock |
-| `/pulse/environment`, `/pulse/traffic` | `environment_agent.py` | ⚠ **simulated** AQI (traffic not audited) |
+| `/coastal/safety` | `coastal_agent.py` | ✅ returns nothing until a source is connected (was simulated) |
+| `/pulse/healthcare` | `healthcare_agent.py` | ✅ returns nothing until a source is connected (was simulated, incl. phone numbers) |
+| `/pulse/environment`, `/pulse/traffic` | `environment_agent.py` | ✅ return null until a source is connected (AQI and traffic were both simulated) |
 | tourism, transport, parity, panchang, jobs, power, water, … | various | not yet audited |
 
 ### Frontend
@@ -91,41 +91,46 @@ Next.js 15, App Router, **44 routes** in `frontend/app/`. Data comes from `lib/s
 | Piece | State |
 |---|---|
 | Vercel project | `vizag-live` (`prj_b8vqsz…`), Root Directory `frontend`, framework preset not set |
-| Production | last **READY** build `3c8af7c` (1 Aug); the two later builds **ERROR** |
-| Domains | `vizag.live` → Hostinger parked page · `www.vizag.live` → Vercel `404 NOT_FOUND` (not attached) · `*.vercel.app` → Vercel login |
+| Production | **READY** again since 2 Oct (`0f6cdfc`, then `9ac750f`); builds had failed from 4 Aug |
+| Domains | `www.vizag.live` → **200** (live since 2 Oct) · `vishakhapatnamlive.*` → 308 to www · `vizag.live` apex → still the Hostinger parked page · `*.vercel.app` → Vercel login
 | CI (`ci.yml`) | failing: frontend lockfile out of sync; backend tests error on import |
 | CD (`deploy.yml`) | gated on CI; needs `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `GCP_SA_KEY`, `GCP_PROJECT_ID`, `GCP_REGION` (**none set**) |
+| Database (Supabase `xgzxbenwlcmqtloajroi`) | **INACTIVE (paused)**: every database read fails |
 | Ingestion (`pulse_ingestion.yml`) | **untracked**; needs `SUPABASE_*`, `GEMINI_API_KEY`, `AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID` (**none set**) |
 
 ## Remediation Backlog
 
 _Verified 2026-10-02. **P0** = blocks launch, or shows users invented safety or health information; **P1** = pipeline and quality; **P2** = cost and clarity; **P3** = hygiene._
 
+**Update, 2 Oct (later):** VZ-02, VZ-03 and VZ-04 fixed and live; VZ-01 mostly fixed (`www` live, apex still parked). New: VZ-14 (database paused), VZ-15 (possible simulated rows in the rate tables), VZ-16 ("official" wording). The rules behind these fixes are in [docs/DATA_STANDARDS.md](docs/DATA_STANDARDS.md), shared with telangana-live.
+
 ### Where the issues live
 
 ```
 frontend/
-├── tsconfig.json                ⚠ VZ-02 "target": "es5" breaks the production build
-├── app/market-rates/page.tsx    ⚠ VZ-02 [...new Set()] at line 154 fails under es5
-├── app/beach-safety, hospitals  ⚠ VZ-03 render simulated safety and health data
-├── app/aqi, pollution, traffic  ⚠ VZ-04 render simulated AQI
+├── tsconfig.json                ✅ VZ-02 target ES2017; builds pass
+├── app/page.tsx, CivicMap.tsx   ✅ VZ-02 second build error (two MapPoint types) fixed
+├── app/beach-safety, hospitals  ✅ VZ-03 no hard-coded beaches or blood stock; donor button → e-RaktKosh
+├── app/aqi, traffic, widgets    ✅ VZ-04 no default AQI, pollutants, potholes or closures
+├── components/HeroPulseBar.tsx  ✅ VZ-04 homepage no longer shows a fixed 34°C / AQI 142
 ├── package.json / package-lock  ⚠ VZ-06 lockfile out of sync → npm ci fails in CI
 └── .eslintrc.json               ⚠ VZ-06 legacy config under ESLint 9 (circular-structure error)
 
 backend/
 ├── main_ingestion.py            ⚠ VZ-05 never scheduled (workflow uncommitted)
 ├── agents/
-│   ├── coastal_agent.py         ⚠ VZ-03 beach flags and waves from an MD5 hash
-│   ├── healthcare_agent.py      ⚠ VZ-03 hospitals and blood stock from an MD5 hash
-│   ├── environment_agent.py     ⚠ VZ-04 AQI from an MD5 hash
-│   ├── rates_scraper.py         ⚠ VZ-04 gold and fuel prices simulated, written to Supabase
+│   ├── coastal_agent.py         ✅ VZ-03 returns nothing (was MD5-derived)
+│   ├── healthcare_agent.py      ✅ VZ-03 returns nothing (was MD5-derived, incl. phone numbers)
+│   ├── environment_agent.py     ✅ VZ-04 AQI and traffic return null (were MD5-derived)
+│   ├── rates_scraper.py         ✅ VZ-04 writes nothing · ⚠ VZ-15 old simulated rows may remain
 │   ├── mandi_, power_, tender_, rainfall_, schools_scraper.py
 │   │                            ✅ return empty on failure, never fake data
 │   └── tourism, transport, parity, panchang, jobs, …   ⚠ VZ-13 not audited
 └── tests/test_health.py         ⚠ VZ-07 suite errors at import (Supabase client built on import)
 
 infrastructure/
-├── DNS (Hostinger)              ⚠ VZ-01 apex parked; www not attached to the Vercel project
+├── DNS (Hostinger)              ◐ VZ-01 www live; apex vizag.live still parked
+├── Supabase project            ⚠ VZ-14 paused (INACTIVE)
 ├── GitHub secrets               ⚠ VZ-05 / VZ-08 none set (repo or environment)
 ├── .github/workflows/
 │   ├── pulse_ingestion.yml      ⚠ VZ-05 untracked
@@ -138,10 +143,11 @@ infrastructure/
 
 | ID | Issue | Impact on users and the business | Priority | Needed from PO |
 |---|---|---|---|---|
-| VZ-01 | Site not reachable: apex parked at Hostinger, `www` not attached | No users, no indexing, no ad revenue | **P0** | Approve the DNS change; choose `vizag.live` or `www` as canonical |
-| VZ-02 | Production builds failing since 4 Aug | AGMARKNET prices and Schools dashboard never shipped | **P0** | — |
-| VZ-03 | Beach safety, hospitals and blood stock are invented | Someone could swim on a false "Green" flag or travel for blood that is not there | **P0** | For each feature: name a real source, or hide it until there is one |
-| VZ-04 | Prices and AQI are invented | Wrong prices and air-quality readings presented as live | **P0** | Same decision |
+| VZ-01 | Apex `vizag.live` still parked at Hostinger | `www.vizag.live` is live (2 Oct); the bare domain still shows a parked page | ◐ Partly fixed | Point the apex at Vercel, or redirect it to `www`, in Hostinger DNS |
+| VZ-02 | Production builds were failing since 4 Aug | Fixed 2 Oct; AGMARKNET and Schools pages now live | ✅ Fixed | — |
+| VZ-03 | Beach safety, hospitals, phone numbers and blood stock were invented | Fixed 2 Oct: pages show "not available" until a real source exists | ✅ Fixed | Name real sources to bring the features back |
+| VZ-04 | Prices, AQI, traffic, potholes and closures were invented | Fixed 2 Oct: same treatment; homepage weather bar uses real data only | ✅ Fixed | Same decision |
+| VZ-14 | **Supabase project is paused** | Every database-backed page is empty: mandi prices, news, schools, rates | **P0** | Restore the project in the Supabase dashboard (free-tier projects pause when idle) |
 | VZ-05 | Data ingestion never runs | Even real sources stay empty | **P0** | Approve adding the ingestion secrets |
 | VZ-06 | Frontend CI fails before testing anything | Every change ships untested | P1 | — |
 | VZ-07 | Backend tests cannot start | Same | P1 | — |
@@ -151,15 +157,18 @@ infrastructure/
 | VZ-11 | Datadog synthetic tests failing since June | Alert noise | P2 | Keep Datadog or remove it |
 | VZ-12 | Vercel framework preset unset | Fragile builds | P3 | — |
 | VZ-13 | Remaining agents not audited for simulated data (README advertises a Metro arrival board; Vizag has no metro) | Unknown | P3 | — |
+| VZ-15 | Simulated gold/fuel rows may still be in the database | Market-rates page would show old invented prices once the DB is back | P1 | Approve deleting rows written by the old simulator |
+| VZ-16 | Site calls itself "official" and "Powered by AI + 45 Sources", but also says "Not an official government website" | Misleading; a trust and ad-policy risk | P2 | Choose the wording |
 
 ### For the Business Analyst
 
 | ID | Layer | Files | Acceptance criteria | Effort |
 |---|---|---|---|---|
-| VZ-01 | Infra | Hostinger DNS, Vercel domains | `https://vizag.live` and `https://www.vizag.live` return 200 from Vercel; one redirects to the other | S |
-| VZ-02 | Frontend | `tsconfig.json`, `app/market-rates/page.tsx` | `target` ≥ `es2017`; Vercel production build READY | S |
-| VZ-03 | Backend + Frontend | `coastal_agent.py`, `healthcare_agent.py`; `app/beach-safety`, `app/hospitals` | No value derived from a hash; each value has a source and a timestamp, or the page shows "not available" | M–L |
-| VZ-04 | Backend + Frontend | `rates_scraper.py`, `environment_agent.py`; `app/aqi`, `app/pollution`, `app/traffic` | Same as VZ-03; `rates_scraper` writes nothing it did not fetch | M |
+| VZ-01 | Infra | Hostinger DNS | ◐ `www` returns 200 (done). Remaining: apex `vizag.live` returns 200 or 308 to `www` | S |
+| VZ-02 | Frontend | `tsconfig.json`, `app/page.tsx`, `components/CivicMap.tsx` | ✅ Done: ES2017 target; one shared `MapPoint` type; `tsc` 0 errors; production READY | S |
+| VZ-03 | Backend + Frontend | `coastal_agent.py`, `healthcare_agent.py`; `app/beach-safety`, `app/hospitals`, Beach/Healthcare widgets | ✅ Done: agents return nothing; pages use `DataUnavailable`; 7 backend tests | M |
+| VZ-04 | Backend + Frontend | `rates_scraper.py`, `environment_agent.py`; `app/aqi`, `app/traffic`, `HeroPulseBar`, AQI/LivePulse widgets | ✅ Done: same; `rates_scraper` writes nothing | M |
+| VZ-14 | Infra | Supabase project settings | Project ACTIVE; `/market-rates` shows mandi rows | S |
 | VZ-05 | Infra | `.github/workflows/pulse_ingestion.yml`, secrets | Workflow committed; a scheduled run succeeds; Supabase rows updated within 30 min | S |
 | VZ-06 | Frontend | `package-lock.json`, `.eslintrc.json` | `npm ci`, `npm run lint` and `tsc --noEmit` pass in CI | S |
 | VZ-07 | Backend | `backend/tests/`, Supabase client creation | All 13 tests collected and run with placeholder env (client created lazily or mocked) | S–M |
@@ -169,5 +178,7 @@ infrastructure/
 | VZ-11 | Infra | Datadog synthetics | Passing or removed | S |
 | VZ-12 | Infra | Vercel project settings | Framework preset `nextjs` | S |
 | VZ-13 | Backend | remaining agents | Each documented as real or simulated; simulated ones handled as in VZ-03 | M |
+| VZ-15 | Data | `gold_rates`, `fuel_prices` tables | No rows remain that the old `RatesScraper` simulation wrote (check after VZ-14) | S |
+| VZ-16 | Frontend | `app/layout.tsx` metadata, footer component | Copy makes no "official" or source-count claim the site cannot back | S |
 
 Effort: **S** under half a day · **M** one to two days · **L** more than two days.
