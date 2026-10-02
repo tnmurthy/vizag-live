@@ -15,12 +15,14 @@ const DefaultIcon = L.icon({
 });
 L.Marker.prototype.options.icon = DefaultIcon;
 
-interface MapPoint {
+// Exported so callers share one definition. `type` is free text: it is only
+// rendered as the pin's label, and reports carry arbitrary categories.
+export interface MapPoint {
   id: string;
   lat: number;
   lng: number;
   title: string;
-  type: 'work' | 'meeseva' | 'health';
+  type: string;
 }
 
 function ChangeView({ center }: { center: [number, number] }) {

@@ -18,6 +18,8 @@ import MeeSevaWidget from '@/components/MeeSevaWidget';
 import HealthcareWidget from '@/components/HealthcareWidget';
 import { Map, MapPin, ChevronDown, ChevronUp, User } from 'lucide-react';
 import { getBackendUrl } from '@/lib/utils';
+// Type-only import: erased at compile time, so Leaflet stays out of the server bundle.
+import type { MapPoint } from '@/components/CivicMap';
 
 // Dynamic import for the Leaflet map to prevent SSR errors
 const CivicMap = dynamic(() => import('@/components/CivicMap'), {
@@ -26,7 +28,6 @@ const CivicMap = dynamic(() => import('@/components/CivicMap'), {
 });
 
 interface Official { name: string; role: string; }
-interface MapPoint { id: string; lat: number; lng: number; title: string; type: string; }
 
 export default function Home() {
   const { selectedArea } = useArea();
