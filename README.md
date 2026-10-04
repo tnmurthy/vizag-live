@@ -163,6 +163,7 @@ infrastructure/
 | VZ-15 | Simulated gold/fuel rows may still be in the database | Market-rates page would show old invented prices once the DB is back | P1 | Approve deleting rows written by the old simulator |
 | VZ-16 | Site calls itself "official" and "Powered by AI + 45 Sources", but also says "Not an official government website" | Misleading; a trust and ad-policy risk | P2 | Choose the wording |
 | VZ-17 | Water schedules are assumed, not sourced | `scrape_supply_timings` writes 06:00 / 60 min for any area as if scheduled | P1 | Name the real GVMC schedule source, or stop writing |
+| VZ-18 | Tech & AI Pulse added (4 Oct) | `/tech-pulse`: digital safety, government & AI, jobs & skills for Vizag and AP, from sourced, dated news; shared generator with telangana.live | ✅ Live | Set the `TYPESAFE_API_KEY` secret so the scheduled run uses judgment, not the keyword fallback; add a header link in `app/layout.tsx` |
 
 ### For the Business Analyst
 
