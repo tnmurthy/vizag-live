@@ -150,7 +150,7 @@ infrastructure/
 | VZ-02 | Production builds were failing since 4 Aug | Fixed 2 Oct; AGMARKNET and Schools pages now live | ✅ Fixed | — |
 | VZ-03 | Beach safety, hospitals, phone numbers and blood stock were invented | Fixed 2 Oct: pages show "not available" until a real source exists | ✅ Fixed | Name real sources to bring the features back |
 | VZ-04 | Prices, AQI, traffic, potholes and closures were invented | Fixed 2 Oct: same treatment; homepage weather bar uses real data only | ✅ Fixed | Same decision |
-| VZ-14 | **Supabase project is paused** | Every database-backed page is empty: mandi prices, news, schools, rates | **P0** | Restore the project in the Supabase dashboard (free-tier projects pause when idle) |
+| VZ-14 | Database was paused | 4 Oct: moved to the `vizag` schema of the shared "Talia" Supabase project (free plan's two slots were full). Tables are empty until the scrapers run; pages stay empty until the backend is hosted (VZ-08) | ⚠ In progress | Click Save under Supabase → Data API → Exposed schemas; give the backend Talia's service key |
 | VZ-05 | Data ingestion never runs | Even real sources stay empty | **P0** | Approve adding the ingestion secrets |
 | VZ-06 | Frontend CI failed before testing anything | Fixed 4 Oct: lockfile, ESLint config and 11 lint errors | ✅ Fixed | — |
 | VZ-07 | Backend tests could not start | Fixed 4 Oct: 33/33 pass; also removed a fake flood alert the tests were enforcing | ✅ Fixed | — |
@@ -173,7 +173,7 @@ infrastructure/
 | VZ-02 | Frontend | `tsconfig.json`, `app/page.tsx`, `components/CivicMap.tsx` | ✅ Done: ES2017 target; one shared `MapPoint` type; `tsc` 0 errors; production READY | S |
 | VZ-03 | Backend + Frontend | `coastal_agent.py`, `healthcare_agent.py`; `app/beach-safety`, `app/hospitals`, Beach/Healthcare widgets | ✅ Done: agents return nothing; pages use `DataUnavailable`; 7 backend tests | M |
 | VZ-04 | Backend + Frontend | `rates_scraper.py`, `environment_agent.py`; `app/aqi`, `app/traffic`, `HeroPulseBar`, AQI/LivePulse widgets | ✅ Done: same; `rates_scraper` writes nothing | M |
-| VZ-14 | Infra | Supabase project settings | Project ACTIVE; `/market-rates` shows mandi rows | S |
+| VZ-14 | Infra + Backend | `supabase/migrations/20261004_vizag_schema.sql`, `core/db.py` | ✅ Schema created, RLS on, no public grants; all clients bound to `SUPABASE_SCHEMA`. Pending: exposed schema, backend hosting with the service key | M |
 | VZ-05 | Infra | `.github/workflows/pulse_ingestion.yml`, secrets | Workflow committed; a scheduled run succeeds; Supabase rows updated within 30 min | S |
 | VZ-06 | Frontend | `package.json`, `package-lock.json`, 7 TSX files | ✅ Done: `npm ci`, `npm run lint`, `tsc --noEmit` pass in CI | S |
 | VZ-07 | Backend | `agents/alerts_agent.py`, `main.py`, `tests/` | ✅ Done: 33 tests collected and passing with CI placeholder env; DB outage → 503 | S–M |
