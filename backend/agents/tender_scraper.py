@@ -1,5 +1,4 @@
 import logging
-from datetime import datetime, timedelta
 from typing import List, Dict
 
 import requests
@@ -64,12 +63,18 @@ class TenderScraper:
                 if len(cols) < 4:
                     continue
 
+                # A tender without its own id cannot be referenced or
+                # de-duplicated, so it is skipped rather than given a made-up id.
+                if not cols[0]:
+                    continue
+                # Budget and deadline are not parsed from this listing yet, so
+                # none is stored (was 0 and "30 days from now").
                 tenders.append({
-                    "tender_id": cols[0] if cols[0] else f"TND-{datetime.now().timestamp():.0f}",
-                    "title": cols[1] if len(cols) > 1 else "Untitled Tender",
-                    "department": cols[2] if len(cols) > 2 else "Unknown",
-                    "budget": 0,
-                    "deadline": (datetime.now() + timedelta(days=30)).isoformat(),
+                    "tender_id": cols[0],
+                    "title": cols[1] or None,
+                    "department": cols[2] or None,
+                    "budget": None,
+                    "deadline": None,
                 })
 
             logger.info("TenderScraper: fetched %d tenders for %s", len(tenders), district_name)

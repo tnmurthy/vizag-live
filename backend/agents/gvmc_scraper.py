@@ -82,20 +82,31 @@ class GVMCScraper:
             return
 
         for res in records:
+            # Capacity is stated only when known; "Full Capacity: 0.0 ft" for an
+            # unlisted reservoir would be a made-up figure.
+            capacity = (
+                f" (Full Capacity: {res['capacity_ft']:.1f} ft)" if res["capacity_ft"] else ""
+            )
             content = (
                 f"The current water level of {res['name']} reservoir is "
-                f"{res['level_ft']:.1f} ft (Full Capacity: {res['capacity_ft']:.1f} ft). "
+                f"{res['level_ft']:.1f} ft{capacity}. "
                 f"Last updated: {datetime.now(timezone.utc).strftime('%d %b %Y %H:%M UTC')}."
             )
             try:
-                self.supabase.table("knowledge_base").upsert({
+                # One row per reservoir: replace the previous reading. (The old
+                # upsert used on_conflict="metadata->>name", which is not a
+                # column, so every write was rejected.)
+                kb = self.supabase.table("knowledge_base")
+                kb.delete().eq("metadata->>type", "reservoir_level").eq(
+                    "metadata->>name", res["name"]).execute()
+                kb.insert({
                     "content": content,
                     "metadata": {
                         "type": "reservoir_level",
                         "name": res["name"],
                         "city": "Visakhapatnam",
                     },
-                }, on_conflict="metadata->>name").execute()
+                }).execute()
                 logger.info("GVMCScraper: synced reservoir %s (%.1f ft)", res["name"], res["level_ft"])
             except Exception as e:
                 logger.error("GVMCScraper: failed to sync %s: %s", res["name"], e)
@@ -104,37 +115,19 @@ class GVMCScraper:
     # Supply timings
     # ------------------------------------------------------------------
 
-    def scrape_supply_timings(self, area_name: str) -> None:
-        logger.info("GVMCScraper: fetching supply timings for %s", area_name)
+    def scrape_supply_timings(self, area_name: str) -> int:
+        """Water supply timings: writes nothing until a real source exists.
 
-        try:
-            area_res = self.supabase.table("areas").select("id").eq("name", area_name).execute()
-
-            if not area_res.data:
-                logger.warning(
-                    "GVMCScraper: area '%s' not found — falling back to first available area",
-                    area_name,
-                )
-                area_res = self.supabase.table("areas").select("id").limit(1).execute()
-                if not area_res.data:
-                    return
-
-            area_id = area_res.data[0]["id"]
-
-            # Alternate-day 06:00 supply is the standard schedule for most Vizag wards.
-            # TODO: parse ward-specific schedules from GVMC portal when available.
-            self.supabase.table("water_schedules").upsert({
-                "area_id": area_id,
-                "day_of_week": datetime.now().weekday(),
-                "start_time": "06:00:00",
-                "duration_minutes": 60,
-                "status": "scheduled",
-            }).execute()
-
-            logger.info("GVMCScraper: supply schedule updated for %s", area_name)
-        except Exception as e:
-            logger.error("GVMCScraper: supply timing update failed for %s: %s", area_name, e)
-
+        This used to upsert "06:00, 60 minutes, scheduled" for any area (and for
+        the first area in the table when the name was unknown), presented as
+        GVMC's schedule. GVMC publishes no machine-readable ward schedule, so
+        nothing is stored (backlog VZ-17, docs/DATA_STANDARDS.md rule 1).
+        Returns the number of rows written.
+        """
+        logger.info(
+            "GVMCScraper: no published supply schedule for %s; nothing stored", area_name
+        )
+        return 0
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)

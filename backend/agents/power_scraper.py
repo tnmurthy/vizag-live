@@ -1,5 +1,5 @@
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import List, Dict
 
 import requests
@@ -24,6 +24,20 @@ _HEADERS = {
 _BASE_URL = "https://www.apeasternpower.com"
 _SCHEDULED_URL = f"{_BASE_URL}/ScheduledInterruptions"
 _OUTAGE_URL = f"{_BASE_URL}/OutageDetails"
+
+
+_WHEN_FORMATS = ("%d-%m-%Y %H:%M", "%d/%m/%Y %H:%M", "%d-%m-%Y %I:%M %p",
+                 "%d/%m/%Y %I:%M %p", "%Y-%m-%d %H:%M")
+
+
+def _parse_when(text: str):
+    """A date-time stated on the page, or None. Never a guess."""
+    for fmt in _WHEN_FORMATS:
+        try:
+            return datetime.strptime(text.strip(), fmt)
+        except ValueError:
+            continue
+    return None
 
 
 class PowerScraper:
@@ -62,13 +76,14 @@ class PowerScraper:
                     cols = [td.get_text(strip=True) for td in row.find_all("td")]
                     if not cols:
                         continue
-                    # Best-effort column mapping; adjust if site structure changes
+                    if len(cols) < 2 or not cols[1]:
+                        continue
+                    # Only what the page states. No restoration time or customer
+                    # count is published, so none is stored.
                     outages.append({
                         "type": "unplanned",
                         "status": "active",
-                        "reason": cols[1] if len(cols) > 1 else "Outage reported",
-                        "affected_customers": 0,
-                        "eta_restoration_minutes": 60,
+                        "reason": cols[1],
                     })
 
             logger.info("APEPDCL: fetched %d active outages", len(outages))
@@ -100,17 +115,18 @@ class PowerScraper:
                     cols = [td.get_text(strip=True) for td in row.find_all("td")]
                     if not cols:
                         continue
-                    # Try to parse date/time columns; fall back to tomorrow 08:00–12:00
-                    start = (datetime.now() + timedelta(days=1)).replace(
-                        hour=8, minute=0, second=0, microsecond=0
-                    )
-                    end = start + timedelta(hours=4)
+                    # A planned outage is only useful with its real time; rows
+                    # without a parseable date/time are skipped, not given a
+                    # made-up "tomorrow 08:00-12:00".
+                    times = [t for t in (_parse_when(c) for c in cols) if t]
+                    if not times or len(cols) < 2:
+                        continue
                     planned.append({
                         "type": "planned",
                         "status": "active",
-                        "reason": cols[1] if len(cols) > 1 else "Scheduled maintenance",
-                        "start_time": start.isoformat(),
-                        "expected_restoration": end.isoformat(),
+                        "reason": cols[1],
+                        "start_time": times[0].isoformat(),
+                        "expected_restoration": times[1].isoformat() if len(times) > 1 else None,
                     })
 
             logger.info("APEPDCL: fetched %d planned maintenance entries", len(planned))
@@ -144,16 +160,22 @@ class PowerScraper:
 
         for outage in outages:
             try:
+                # The same outage is listed on every run; record it once.
+                existing = (
+                    self.supabase.table("power_outages").select("id")
+                    .eq("area_id", area_id).eq("reason", outage["reason"]).eq("status", "active")
+                    .execute()
+                )
+                if existing.data:
+                    continue
+                # start_time defaults to now(): when it was first seen here.
                 self.supabase.table("power_outages").insert({
                     "area_id": area_id,
                     "type": outage["type"],
                     "status": outage["status"],
                     "reason": outage["reason"],
-                    "affected_customers": outage["affected_customers"],
-                    "start_time": datetime.now().isoformat(),
-                    "expected_restoration": (
-                        datetime.now() + timedelta(minutes=outage["eta_restoration_minutes"])
-                    ).isoformat(),
+                    "affected_customers": None,
+                    "expected_restoration": None,
                 }).execute()
             except Exception as e:
                 logger.error("PowerScraper: failed to insert outage: %s", e)

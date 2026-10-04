@@ -22,18 +22,16 @@ RESERVOIR_HTML = """
 
 class TestGVMCResilience(unittest.TestCase):
     @patch("agents.gvmc_scraper.get_supabase_client")
-    def test_area_not_found_falls_back_to_first_area(self, mock_get_client):
+    def test_supply_timings_never_write_an_assumed_schedule(self, mock_get_client):
+        # Used to write "06:00, 60 min" for any area, falling back to the first
+        # area in the table when the name was unknown (VZ-17).
         client = MagicMock()
         mock_get_client.return_value = client
-        areas = client.table.return_value.select.return_value
-        areas.eq.return_value.execute.return_value = MagicMock(data=[])
-        areas.limit.return_value.execute.return_value = MagicMock(data=[{"id": "fallback-id"}])
 
-        GVMCScraper().scrape_supply_timings("Non-existent Area")
+        self.assertEqual(GVMCScraper().scrape_supply_timings("Non-existent Area"), 0)
 
-        areas.limit.assert_called_with(1)
-        upserted = client.table.return_value.upsert.call_args[0][0]
-        self.assertEqual(upserted["area_id"], "fallback-id")
+        client.table.return_value.upsert.assert_not_called()
+        client.table.return_value.insert.assert_not_called()
 
     @patch("agents.gvmc_scraper.get_supabase_client")
     def test_no_areas_at_all_writes_nothing(self, mock_get_client):
@@ -51,13 +49,13 @@ class TestGVMCResilience(unittest.TestCase):
     def test_database_error_does_not_crash(self, mock_get_client):
         client = MagicMock()
         mock_get_client.return_value = client
-        client.table.return_value.upsert.return_value.execute.side_effect = Exception("DB Connection Refused")
+        client.table.return_value.insert.return_value.execute.side_effect = Exception("DB Connection Refused")
 
         scraper = GVMCScraper()
         with patch.object(scraper, "_fetch_reservoir_page", return_value=RESERVOIR_HTML):
             scraper.scrape_reservoir_levels()  # must not raise
 
-        client.table.return_value.upsert.assert_called_once()
+        client.table.return_value.insert.assert_called_once()
 
     @patch("agents.gvmc_scraper.get_supabase_client")
     def test_unreachable_page_writes_nothing(self, mock_get_client):
@@ -68,7 +66,7 @@ class TestGVMCResilience(unittest.TestCase):
         with patch.object(scraper, "_fetch_reservoir_page", return_value=None):
             scraper.scrape_reservoir_levels()
 
-        client.table.return_value.upsert.assert_not_called()
+        client.table.return_value.insert.assert_not_called()
 
 
 if __name__ == "__main__":
