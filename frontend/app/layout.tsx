@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import OnboardingModal from "@/components/OnboardingModal";
 import GoogleAnalytics, { GTMNoScript } from "@/components/GoogleAnalytics";
 import HeaderSearch from "@/components/HeaderSearch";
+import { Analytics } from "@vercel/analytics/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -107,7 +108,7 @@ export default function RootLayout({
 
             <Footer />
             <BottomNav />
-            
+            <Analytics />
           </AreaProvider>
         </LocaleProvider>
       </body>

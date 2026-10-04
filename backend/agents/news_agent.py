@@ -100,18 +100,16 @@ class NewsAgent:
 
         payload = {
             "title": classified.title,
-            "summary": classified.summary,
+            "content": classified.summary,
             "category": classified.category,
-            "sentiment": classified.sentiment,
-            "relevance_score": classified.relevance_score,
-            "is_civic": classified.is_civic,
+            "ai_relevance_score": classified.relevance_score,
             "source_url": entry.get("link", source_url),
             "published_at": published_at,
             "city": "Visakhapatnam",
         }
 
         try:
-            self.supabase.table("news_articles").upsert(
+            self.supabase.table("news").upsert(
                 payload, on_conflict="source_url"
             ).execute()
         except Exception as e:
@@ -125,9 +123,8 @@ class NewsAgent:
         """Return the latest classified articles from the DB for the given area."""
         try:
             result = (
-                self.supabase.table("news_articles")
+                self.supabase.table("news")
                 .select("*")
-                .eq("city", "Visakhapatnam")
                 .order("published_at", desc=True)
                 .limit(20)
                 .execute()
