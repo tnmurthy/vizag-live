@@ -1,46 +1,75 @@
+"""
+GVMCScraper resilience.
+
+The previous tests patched agents.gvmc_scraper.create_client, which the
+scraper no longer imports (it uses core.db.get_supabase_client), and the
+database-error test never reached the database: it fetched the live GVMC
+site and returned early when nothing parsed. These tests mock both the
+client and the page fetch so each one exercises the path it names.
+"""
 import unittest
 from unittest.mock import MagicMock, patch
+
 from agents.gvmc_scraper import GVMCScraper
 
+RESERVOIR_HTML = """
+<table>
+  <tr><th>Reservoir</th><th>Level (ft)</th></tr>
+  <tr><td>Meghadri Gedda</td><td>165.2</td></tr>
+</table>
+"""
+
+
 class TestGVMCResilience(unittest.TestCase):
-    @patch('agents.gvmc_scraper.create_client')
-    def test_area_not_found_fallback(self, mock_supabase):
-        # Setup mock Supabase
-        mock_client = MagicMock()
-        mock_supabase.return_value = mock_client
-        
-        # Mock area select to return empty list (area not found)
-        mock_client.table().select().eq().execute.side_effect = [
-            MagicMock(data=[]), # First call: specific area not found
-            MagicMock(data=[{"id": "fallback-id"}]) # Second call: fallback area found
-        ]
-        
-        scraper = GVMCScraper()
-        
-        # This should NOT crash even if area is missing, thanks to the fallback logic
-        scraper.scrape_supply_timings("Non-existent Area")
-        
-        # Verify that it tried to find a fallback area (limit(1))
-        # Note: In a real test we'd verify the exact call sequence
-        self.assertTrue(mock_client.table().select().limit.called)
+    @patch("agents.gvmc_scraper.get_supabase_client")
+    def test_area_not_found_falls_back_to_first_area(self, mock_get_client):
+        client = MagicMock()
+        mock_get_client.return_value = client
+        areas = client.table.return_value.select.return_value
+        areas.eq.return_value.execute.return_value = MagicMock(data=[])
+        areas.limit.return_value.execute.return_value = MagicMock(data=[{"id": "fallback-id"}])
 
-    @patch('agents.gvmc_scraper.create_client')
-    def test_database_error_handling(self, mock_supabase):
-        # Mock Supabase to raise an exception on insert
-        mock_client = MagicMock()
-        mock_supabase.return_value = mock_client
-        mock_client.table().insert().execute.side_effect = Exception("DB Connection Refused")
-        
+        GVMCScraper().scrape_supply_timings("Non-existent Area")
+
+        areas.limit.assert_called_with(1)
+        upserted = client.table.return_value.upsert.call_args[0][0]
+        self.assertEqual(upserted["area_id"], "fallback-id")
+
+    @patch("agents.gvmc_scraper.get_supabase_client")
+    def test_no_areas_at_all_writes_nothing(self, mock_get_client):
+        client = MagicMock()
+        mock_get_client.return_value = client
+        areas = client.table.return_value.select.return_value
+        areas.eq.return_value.execute.return_value = MagicMock(data=[])
+        areas.limit.return_value.execute.return_value = MagicMock(data=[])
+
+        GVMCScraper().scrape_supply_timings("Anywhere")
+
+        client.table.return_value.upsert.assert_not_called()
+
+    @patch("agents.gvmc_scraper.get_supabase_client")
+    def test_database_error_does_not_crash(self, mock_get_client):
+        client = MagicMock()
+        mock_get_client.return_value = client
+        client.table.return_value.upsert.return_value.execute.side_effect = Exception("DB Connection Refused")
+
         scraper = GVMCScraper()
-        
-        # This should NOT crash because of our new try-except blocks
-        try:
+        with patch.object(scraper, "_fetch_reservoir_page", return_value=RESERVOIR_HTML):
+            scraper.scrape_reservoir_levels()  # must not raise
+
+        client.table.return_value.upsert.assert_called_once()
+
+    @patch("agents.gvmc_scraper.get_supabase_client")
+    def test_unreachable_page_writes_nothing(self, mock_get_client):
+        client = MagicMock()
+        mock_get_client.return_value = client
+
+        scraper = GVMCScraper()
+        with patch.object(scraper, "_fetch_reservoir_page", return_value=None):
             scraper.scrape_reservoir_levels()
-            execution_continued = True
-        except Exception:
-            execution_continued = False
-            
-        self.assertTrue(execution_continued, "Scraper crashed on database error despite try-except blocks")
 
-if __name__ == '__main__':
+        client.table.return_value.upsert.assert_not_called()
+
+
+if __name__ == "__main__":
     unittest.main()

@@ -422,7 +422,7 @@ export default function MarketRatesPage() {
             <Package2 size={48} className="mx-auto mb-4 opacity-30" />
             {search ? (
               <>
-                <p className="text-sm font-bold">No results for "{search}"</p>
+                <p className="text-sm font-bold">No results for &ldquo;{search}&rdquo;</p>
                 <button
                   onClick={() => setSearch('')}
                   className="mt-2 text-xs text-green-600 dark:text-green-400 hover:underline"

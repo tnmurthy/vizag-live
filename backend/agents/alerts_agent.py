@@ -15,7 +15,16 @@ class AreaAlert(BaseModel):
 
 class AlertsAgent:
     def __init__(self):
-        self.sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
+        # The client is created on first use, not here: api/v2/civic.py builds
+        # this agent at import time, so connecting in __init__ meant the whole
+        # API failed to import whenever the key was missing or a placeholder.
+        self._sb = None
+
+    @property
+    def sb(self):
+        if self._sb is None:
+            self._sb = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
+        return self._sb
 
     def broadcast_push(self, area_id: str, title: str, message: str):
         from pywebpush import webpush, WebPushException
@@ -48,23 +57,16 @@ class AlertsAgent:
         print(f"🚀 Broadcast attempt complete for {len(subscriptions.data)} citizens.")
 
     def get_active_alerts(self, area_id: str) -> List[AreaAlert]:
-        # Simulated logic for the stub
-        # In real app, query Supabase WHERE area_id = area_id OR area_id IS NULL
-        return [
-            AreaAlert(
-                id="A-101",
-                type="emergency",
-                severity="critical",
-                title="Heavy Rain Warning",
-                message="Flash flood risk in Gajuwaka Ward 65. Avoid low-lying areas.",
-                is_active=True
-            ),
-            AreaAlert(
-                id="A-102",
-                type="utility",
-                severity="info",
-                title="Water Supply Delay",
-                message="Supply delayed by 30 mins due to main line sync.",
-                is_active=True
-            )
-        ]
+        """
+        Active alerts for an area.
+
+        Returns nothing until a real source is wired in. This used to return a
+        hard-coded critical "Heavy Rain Warning: Flash flood risk in Gajuwaka
+        Ward 65" and a water-delay notice as live alerts, for every area, every
+        day (docs/DATA_STANDARDS.md, rules 1 and 4).
+
+        Follow-up: read from public.alerts once its live schema is confirmed;
+        the migrations define it with title/severity/location/description
+        columns, which do not match AreaAlert's fields.
+        """
+        return []

@@ -19,7 +19,7 @@ export default function TidalPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <CivicCard className="p-6 md:col-span-2 space-y-4">
-          <h2 className="text-sm font-black uppercase tracking-wider">Today's Tide Chart</h2>
+          <h2 className="text-sm font-black uppercase tracking-wider">Today&rsquo;s Tide Chart</h2>
           <div className="p-6 bg-slate-50 dark:bg-slate-950/20 rounded-xl space-y-4 text-xs font-bold text-slate-600 dark:text-slate-400">
             <div className="flex justify-between items-center py-2 border-b">
               <span className="font-black">Low Tide</span>

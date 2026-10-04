@@ -73,7 +73,7 @@ export default function PortPage() {
 
       {/* Vessel Schedule Table */}
       <section className="space-y-4">
-        <h2 className="text-xs font-black uppercase tracking-widest text-slate-500">Today's Vessel Schedule</h2>
+        <h2 className="text-xs font-black uppercase tracking-widest text-slate-500">Today&rsquo;s Vessel Schedule</h2>
         <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 dark:bg-slate-800/60 text-[10px] uppercase tracking-widest font-black text-slate-500">

@@ -44,7 +44,7 @@ export default function MandiPricesWidget() {
                </div>
             </div>
           )) : (
-            <p className="text-[10px] text-slate-400 italic text-center py-4 uppercase font-bold">Waiting for today's market opening...</p>
+            <p className="text-[10px] text-slate-400 italic text-center py-4 uppercase font-bold">Waiting for today&rsquo;s market opening...</p>
           )}
         </div>
         

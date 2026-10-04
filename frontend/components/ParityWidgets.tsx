@@ -34,7 +34,7 @@ export default function ParityWidgets() {
       {/* Daily Shloka (Spiritual Parity) */}
       <CivicCard title="Daily Wisdom" subtitle="Spiritual Pulse" className="bg-slate-900 text-white border-none shadow-xl">
          <div className="text-center space-y-3 py-2">
-            <p className="text-lg font-serif italic text-emerald-400">"{shloka?.sanskrit}"</p>
+            <p className="text-lg font-serif italic text-emerald-400">&ldquo;{shloka?.sanskrit}&rdquo;</p>
             <p className="text-xs font-bold text-slate-300 uppercase tracking-widest">{shloka?.telugu}</p>
             <p className="text-[10px] text-slate-500 italic mt-2">— {shloka?.meaning}</p>
          </div>

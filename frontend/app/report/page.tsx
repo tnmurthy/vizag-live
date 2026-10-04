@@ -176,7 +176,7 @@ export default function ReportPage() {
                 <div className="space-y-4 bg-white/50 dark:bg-white/5 p-5 rounded-xl border border-slate-100 dark:border-white/10">
                   <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">AI Reasoning</h3>
                   <div className="italic text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    "{result.classification.reasoning}"
+                    &ldquo;{result.classification.reasoning}&rdquo;
                   </div>
                 </div>
               </div>

@@ -50,7 +50,7 @@ export default function RegionSelector({ onClose }: { onClose?: () => void }) {
       <div className="max-h-[60vh] overflow-y-auto p-4 space-y-2 custom-scrollbar bg-slate-50/50 dark:bg-white/[0.02]">
         {filtered.length === 0 ? (
           <div className="text-center py-8 text-slate-500 text-sm italic">
-            No areas found matching "{search}"
+            No areas found matching &ldquo;{search}&rdquo;
           </div>
         ) : (
           filtered.map(area => (
