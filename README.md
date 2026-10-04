@@ -150,12 +150,12 @@ infrastructure/
 | VZ-02 | Production builds were failing since 4 Aug | Fixed 2 Oct; AGMARKNET and Schools pages now live | ✅ Fixed | — |
 | VZ-03 | Beach safety, hospitals, phone numbers and blood stock were invented | Fixed 2 Oct: pages show "not available" until a real source exists | ✅ Fixed | Name real sources to bring the features back |
 | VZ-04 | Prices, AQI, traffic, potholes and closures were invented | Fixed 2 Oct: same treatment; homepage weather bar uses real data only | ✅ Fixed | Same decision |
-| VZ-14 | Database was paused | 4 Oct: moved to the `vizag` schema of the shared "Talia" Supabase project (free plan's two slots were full). Tables are empty until the scrapers run; pages stay empty until the backend is hosted (VZ-08) | ⚠ In progress | Click Save under Supabase → Data API → Exposed schemas; give the backend Talia's service key |
-| VZ-05 | Data ingestion never runs | Even real sources stay empty | **P0** | Approve adding the ingestion secrets |
+| VZ-14 | Database was paused | 4 Oct: moved to the `vizag` schema of the shared "Talia" Supabase project (free plan's two slots were full). Tables are empty until the scrapers run; pages stay empty until the backend is hosted (VZ-08) | ◐ Partly fixed | Schema live in Talia and the service key is set in GitHub; pages fill only once the backend is hosted (VZ-08) and ingestion runs (VZ-05) |
+| VZ-05 | Data ingestion never runs | Even real sources stay empty | P0 | Secrets are set. Before enabling `pulse_ingestion.yml`: fix VZ-17 (invented water schedules), audit VZ-13, and run every 2 h to fit the free Actions minutes |
 | VZ-06 | Frontend CI failed before testing anything | Fixed 4 Oct: lockfile, ESLint config and 11 lint errors | ✅ Fixed | — |
 | VZ-07 | Backend tests could not start | Fixed 4 Oct: 33/33 pass; also removed a fake flood alert the tests were enforcing | ✅ Fixed | — |
 | VZ-08 | CD pipeline cannot deploy | `deploy.yml` is rejected before running (invalid reusable-workflow call) and has no credentials; backend never deployed | P1 | Confirm Cloud Run as backend host; provide credentials |
-| VZ-09 | Significant work exists only locally | Lost if the machine fails | P1 | Confirm the work is meant to ship |
+| VZ-09 | Significant work exists only locally | Lost if the machine fails | ◐ Partly fixed | Analytics, news agent and GEMINI.md shipped 4 Oct (b7b6851). Still local: `pulse_ingestion.yml`, root `Dockerfile`, 3 screenshots, an obsolete migration |
 | VZ-10 | README claims "100% Completion" | Misleads stakeholders | P2 | — |
 | VZ-11 | Datadog synthetic tests failing since June | Alert noise | P2 | Keep Datadog or remove it |
 | VZ-12 | Vercel framework preset unset | Fragile builds | P3 | — |
