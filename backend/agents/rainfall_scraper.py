@@ -86,19 +86,20 @@ class RainfallScraper:
             logger.warning("RainfallScraper: parse error: %s", e)
             return []
 
-    def scrape_current_rainfall(self, district_name: str) -> None:
+    def scrape_current_rainfall(self, district_name: str) -> int:
         logger.info("RainfallScraper: fetching data for %s", district_name)
         records = self._fetch_rainfall_data(district_name)
 
         if not records:
             logger.warning("RainfallScraper: no records returned — skipping DB update")
-            return
+            return 0
 
         for data in records:
             if data["rainfall_mm"] >= _FLOOD_ALERT_THRESHOLD_MM:
                 self._trigger_flood_alert(district_name, data["ward"], data["rainfall_mm"])
 
         logger.info("RainfallScraper: complete for %s", district_name)
+        return len(records)
 
     def _trigger_flood_alert(self, district: str, ward: str, amount: float) -> None:
         area_res = self.supabase.table("areas").select("id").eq("name", ward).execute()

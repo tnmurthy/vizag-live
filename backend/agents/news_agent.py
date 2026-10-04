@@ -134,7 +134,7 @@ class NewsAgent:
             logger.warning("aggregate_feed failed for area_id=%s: %s", area_id, e)
             return []
 
-    def discover_news(self) -> None:
+    def discover_news(self) -> int:
         """
         Scheduled ingestion job.
         Fetches from all RSS_FEEDS, classifies each article with Gemini,
@@ -170,3 +170,5 @@ class NewsAgent:
                 logger.error("Feed failed — %s: %s", feed_url, e)
 
         logger.info("News Discovery complete — %d articles ingested.", total_ingested)
+        return total_ingested
+

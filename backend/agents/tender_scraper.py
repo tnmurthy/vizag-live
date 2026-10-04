@@ -87,21 +87,22 @@ class TenderScraper:
             logger.warning("TenderScraper: parse error: %s", e)
             return []
 
-    def scrape_active_tenders(self, district_name: str) -> None:
+    def scrape_active_tenders(self, district_name: str) -> int:
         logger.info("TenderScraper: fetching active tenders for %s", district_name)
         tenders = self._fetch_tenders(district_name)
 
         if not tenders:
             logger.warning("TenderScraper: no tenders returned — skipping DB update")
-            return
+            return 0
 
         area_res = self.supabase.table("areas").select("id").eq("name", district_name).execute()
         if not area_res.data:
             logger.warning("TenderScraper: district '%s' not found in areas table", district_name)
-            return
+            return 0
 
         area_id = area_res.data[0]["id"]
 
+        stored = 0
         for tender in tenders:
             payload = {
                 "area_id": area_id,
@@ -117,12 +118,13 @@ class TenderScraper:
                 self.supabase.table("public_works").upsert(
                     payload, on_conflict="tender_id"
                 ).execute()
+                stored += 1
                 logger.info("TenderScraper: upserted tender '%s'", tender["title"])
             except Exception as e:
                 logger.error(
                     "TenderScraper: failed to upsert '%s': %s", tender["tender_id"], e
                 )
-
+        return stored
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)

@@ -147,7 +147,7 @@ async def get_monitoring_status(sb: Client = Depends(get_supabase_client)):
     """Last recorded outcome of each ingestion agent (monitoring_tower.py)."""
     res = (
         sb.table("agent_monitoring")
-        .select("agent_name,status,last_run,avg_latency_ms,last_error")
+        .select("agent_name,status,last_run,avg_latency_ms,last_items,last_error")
         .order("agent_name")
         .execute()
     )

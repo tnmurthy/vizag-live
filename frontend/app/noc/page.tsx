@@ -10,9 +10,10 @@ import { getBackendUrl } from '@/lib/utils';
 // "System Integrity 99.8%" and a fixed accuracy score of 98 for every agent.
 interface AgentStatus {
   agent_name: string;
-  status: 'healthy' | 'failing' | string;
+  status: 'healthy' | 'no_data' | 'failing' | string;
   last_run: string | null;
   avg_latency_ms: number | null;
+  last_items: number | null;
   last_error: string | null;
 }
 
@@ -81,19 +82,29 @@ export default function NOCDashboard() {
                   <div className="flex justify-between items-center">
                     <span
                       className={`px-2 py-1 rounded text-[9px] font-black uppercase tracking-widest ${
-                        agent.status === 'healthy' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'
+                        agent.status === 'healthy'
+                          ? 'bg-emerald-50 text-emerald-600'
+                          : agent.status === 'no_data'
+                            ? 'bg-amber-50 text-amber-700'
+                            : 'bg-red-50 text-red-600'
                       }`}
                     >
-                      {agent.status}
+                      {agent.status === 'no_data' ? 'no data' : agent.status}
                     </span>
                     <span className="text-[10px] font-mono text-slate-400">
                       Last run: {agent.last_run ? new Date(agent.last_run).toLocaleString() : '—'}
                     </span>
                   </div>
 
-                  <div>
-                    <p className="text-[8px] font-black text-slate-400 uppercase">Run time</p>
-                    <p className="text-xs font-black text-slate-900">{formatDuration(agent.avg_latency_ms)}</p>
+                  <div className="flex gap-8">
+                    <div>
+                      <p className="text-[8px] font-black text-slate-400 uppercase">Run time</p>
+                      <p className="text-xs font-black text-slate-900">{formatDuration(agent.avg_latency_ms)}</p>
+                    </div>
+                    <div>
+                      <p className="text-[8px] font-black text-slate-400 uppercase">Rows stored</p>
+                      <p className="text-xs font-black text-slate-900">{agent.last_items ?? '—'}</p>
+                    </div>
                   </div>
 
                   {agent.last_error && (

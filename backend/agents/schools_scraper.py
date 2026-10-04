@@ -291,13 +291,13 @@ class SchoolsScraper:
     # Main entry point
     # ------------------------------------------------------------------
 
-    def scrape_schools(self) -> None:
+    def scrape_schools(self) -> int:
         logger.info("SchoolsScraper: starting UDISE+ ingestion for %s", _DISTRICT)
 
         raw_records = self._fetch_all()
         if not raw_records:
             logger.warning("SchoolsScraper: no records returned — skipping DB update")
-            return
+            return 0
 
         rows = [r for rec in raw_records if (r := self._to_db_row(rec))]
         logger.info("SchoolsScraper: %d valid school rows to upsert", len(rows))
@@ -335,7 +335,7 @@ class SchoolsScraper:
             "SchoolsScraper: complete — %d/%d rows upserted for %s",
             ok, len(rows), _DISTRICT,
         )
-
+        return ok
 
 # ---------------------------------------------------------------------------
 # Standalone runner

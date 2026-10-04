@@ -58,9 +58,18 @@ class MainIngestion:
     def _execute_agent(self, name, func):
         try:
             start_time = time.time()
-            func()
+            result = func()
             duration = time.time() - start_time
-            self.tower.log_agent_run(name, "success", duration)
+            # Agents return how much they stored (an int or a list of rows).
+            if isinstance(result, bool) or result is None:
+                items = None
+            elif isinstance(result, int):
+                items = result
+            elif isinstance(result, (list, tuple)):
+                items = len(result)
+            else:
+                items = None
+            self.tower.log_agent_run(name, "success", duration, items=items)
         except Exception as e:
             print(f"❌ Agent {name} failed: {e}")
             self.tower.log_agent_run(name, "failure", 0, str(e))

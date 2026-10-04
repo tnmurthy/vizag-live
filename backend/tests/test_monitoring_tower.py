@@ -61,3 +61,56 @@ def test_one_failing_agent_does_not_stop_the_others():
     logged = [c.args[:2] for c in tower_cls.return_value.log_agent_run.call_args_list]
     assert logged == [("Broken", "failure"), ("Fine", "success")]
     assert calls == ["ran"]
+
+
+# ── "Ran without crashing" is not "healthy" ───────────────────────────────────
+# Scrapers swallow source errors and store nothing, so the first real run
+# showed every agent "healthy" while their sources returned 404.
+
+def test_run_that_stored_nothing_is_no_data_not_healthy():
+    tower, sb = _tower()
+    tower.log_agent_run("Power", "success", 1.2, items=0)
+    row = _upserted(sb)
+    assert row["status"] == "no_data"
+    assert row["last_items"] == 0
+
+
+def test_run_that_stored_rows_is_healthy_with_its_count():
+    tower, sb = _tower()
+    tower.log_agent_run("News", "success", 1.2, items=14)
+    row = _upserted(sb)
+    assert row["status"] == "healthy"
+    assert row["last_items"] == 14
+
+
+def test_runner_passes_each_agents_count_to_the_monitor():
+    import main_ingestion
+    with patch.object(main_ingestion, "MonitoringTower") as tower_cls:
+        ingestion = main_ingestion.MainIngestion()
+        ingestion._execute_agent("Empty", lambda: 0)
+        ingestion._execute_agent("List", lambda: [1, 2, 3])
+    counts = [c.kwargs.get("items") for c in tower_cls.return_value.log_agent_run.call_args_list]
+    assert counts == [0, 3]
+
+
+def test_every_ingestion_agent_reports_a_count():
+    """Each entry point main_ingestion runs must return how much it stored."""
+    import inspect
+    from agents import (gvmc_scraper, mandi_scraper, news_agent, power_scraper,
+                        rainfall_scraper, rates_scraper, schools_scraper, tender_scraper)
+    entry_points = [
+        gvmc_scraper.GVMCScraper.scrape_reservoir_levels,
+        gvmc_scraper.GVMCScraper.scrape_supply_timings,
+        power_scraper.PowerScraper.scrape_active_outages,
+        mandi_scraper.MandiScraper.scrape_daily_prices,
+        rates_scraper.RatesScraper.scrape_and_update_rates,
+        news_agent.NewsAgent.discover_news,
+        tender_scraper.TenderScraper.scrape_active_tenders,
+        rainfall_scraper.RainfallScraper.scrape_current_rainfall,
+        schools_scraper.SchoolsScraper.scrape_schools,
+    ]
+    for fn in entry_points:
+        source = inspect.getsource(fn)
+        assert "-> None" not in source.splitlines()[0], fn.__qualname__
+        bare_returns = [l for l in source.splitlines() if l.strip() == "return"]
+        assert bare_returns == [], fn.__qualname__

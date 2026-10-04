@@ -25,13 +25,26 @@ class MonitoringTower:
         self.sb: Client = create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_ROLE_KEY)
 
     def log_agent_run(
-        self, agent_name: str, outcome: str, duration_seconds: float, error: Optional[str] = None
+        self, agent_name: str, outcome: str, duration_seconds: float,
+        error: Optional[str] = None, items: Optional[int] = None,
     ) -> None:
-        """Record one run. Never raises: monitoring must not stop ingestion."""
+        """Record one run. Never raises: monitoring must not stop ingestion.
+
+        healthy: stored data; no_data: ran but its source gave nothing;
+        failing: raised. Scrapers swallow source errors, so "did not crash"
+        alone would call a 404ing source healthy.
+        """
         succeeded = outcome == "success"
+        if not succeeded:
+            status = "failing"
+        elif items == 0:
+            status = "no_data"
+        else:
+            status = "healthy"
         row = {
             "agent_name": agent_name,
-            "status": "healthy" if succeeded else "failing",
+            "status": status,
+            "last_items": items,
             "avg_latency_ms": int(round(duration_seconds * 1000)) if succeeded else None,
             "last_error": None if succeeded else (error or "unknown error")[:500],
             "last_run": datetime.now(timezone.utc).isoformat(),

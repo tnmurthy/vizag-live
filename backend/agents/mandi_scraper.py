@@ -148,7 +148,7 @@ class MandiScraper:
     # Main entry point
     # ------------------------------------------------------------------
 
-    def scrape_daily_prices(self) -> None:
+    def scrape_daily_prices(self) -> int:
         today = date.today()
         today_iso = today.isoformat()              # YYYY-MM-DD for DB
         arrival_date = today.strftime("%d/%m/%Y")  # DD/MM/YYYY for API
@@ -160,7 +160,7 @@ class MandiScraper:
             logger.warning(
                 "MandiScraper: API returned no records for %s — skipping DB update", arrival_date
             )
-            return
+            return 0
 
         rows = [row for rec in raw_records if (row := self._to_db_row(rec, today_iso))]
         logger.info("MandiScraper: %d valid rows to upsert", len(rows))
@@ -186,7 +186,7 @@ class MandiScraper:
             "MandiScraper: ingestion complete — %d/%d rows upserted for %s",
             ok, len(rows), today_iso,
         )
-
+        return ok
 
 # ---------------------------------------------------------------------------
 # Standalone runner

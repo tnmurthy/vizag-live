@@ -51,7 +51,7 @@ class GVMCScraper:
             logger.warning("GVMCScraper: reservoir page unreachable: %s", e)
             return None
 
-    def scrape_reservoir_levels(self) -> None:
+    def scrape_reservoir_levels(self) -> int:
         logger.info("GVMCScraper: fetching Vizag reservoir levels")
 
         html = self._fetch_reservoir_page()
@@ -79,8 +79,9 @@ class GVMCScraper:
             logger.warning(
                 "GVMCScraper: reservoir page returned no parseable data — skipping KB update"
             )
-            return
+            return 0
 
+        synced = 0
         for res in records:
             # Capacity is stated only when known; "Full Capacity: 0.0 ft" for an
             # unlisted reservoir would be a made-up figure.
@@ -107,6 +108,7 @@ class GVMCScraper:
                         "city": "Visakhapatnam",
                     },
                 }).execute()
+                synced += 1
                 logger.info("GVMCScraper: synced reservoir %s (%.1f ft)", res["name"], res["level_ft"])
             except Exception as e:
                 logger.error("GVMCScraper: failed to sync %s: %s", res["name"], e)
@@ -114,6 +116,7 @@ class GVMCScraper:
     # ------------------------------------------------------------------
     # Supply timings
     # ------------------------------------------------------------------
+        return synced
 
     def scrape_supply_timings(self, area_name: str) -> int:
         """Water supply timings: writes nothing until a real source exists.
