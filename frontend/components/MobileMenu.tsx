@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { X, Droplets, Zap, Car, BarChart3, AlertTriangle, Hammer, FileText, FileSearch, Newspaper, Bot, Briefcase, Map, ShieldAlert, Users, Wheat, Calendar } from "lucide-react";
+import { X, Droplets, Zap, Car, BarChart3, AlertTriangle, Hammer, FileText, FileSearch, Newspaper, Bot, Briefcase, Cpu, Map, ShieldAlert, Users, Wheat, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useArea } from "@/lib/AreaContext";
 
@@ -42,6 +42,7 @@ export default function MobileMenu() {
       items: [
         { name: "Local News", href: "/news", icon: Newspaper },
         { name: "Career Hub", href: "/jobs", icon: Briefcase },
+        { name: "Tech & AI Pulse", href: "/tech-pulse", icon: Cpu },
         { name: "AI Assistant", href: "/ai-assistant", icon: Bot },
       ]
     },

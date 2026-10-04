@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/news',
     '/jobs',
+    '/tech-pulse',
     '/sos',
     '/market-rates',
     '/farmers',

@@ -39,6 +39,7 @@ export default function Footer() {
               <li><Link href="/councillors" className="hover:text-white transition-colors">Ward Scorecards</Link></li>
               <li><Link href="/participate" className="hover:text-white transition-colors">Petitions & Action</Link></li>
               <li><Link href="/jobs" className="hover:text-white transition-colors">Career Intelligence Hub</Link></li>
+              <li><Link href="/tech-pulse" className="hover:text-white transition-colors">Tech &amp; AI Pulse</Link></li>
               <li><Link href="/schemes" className="hover:text-white transition-colors">Govt Schemes</Link></li>
             </ul>
           </div>

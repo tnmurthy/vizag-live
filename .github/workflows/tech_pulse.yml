@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# Tech & AI Pulse — refreshes frontend/public/data/tech_pulse.json
+#
+# backend/scripts/tech_pulse.py is shared byte for byte with telangana.live.
+# It writes only when the stories changed, so a quiet run commits nothing.
+# The push to main is what deploys: Vercel builds production from main.
+# ---------------------------------------------------------------------------
+
+name: Tech & AI Pulse
+
+on:
+  schedule:
+    - cron: '30 0,6,12 * * *' # 6:00 AM, 12:00 PM, 6:00 PM IST
+  workflow_dispatch:
+
+concurrency:
+  group: tech-pulse
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install feedparser==6.0.11 python-dotenv==1.0.1 typesafe-sdk==0.7.1
+
+      # Without TYPESAFE_API_KEY the generator falls back to keyword matching;
+      # each item records which method admitted it.
+      - name: Refresh feed
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: python backend/scripts/tech_pulse.py --region vizag
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data/tech_pulse.json
+          if git diff --staged --quiet; then
+            echo "No change to the feed."
+            exit 0
+          fi
+          git commit -m "chore: update tech pulse feed [automated]"
+          git pull --rebase origin main
+          git push origin main

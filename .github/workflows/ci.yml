@@ -12,6 +12,10 @@ on:
     branches: [main]
   push:
     branches: [main]   # also runs on direct pushes so CD can gate on it
+    # Scheduled data commits (tech_pulse.yml) change only published JSON;
+    # they deploy through Vercel and need no lint/test/scan run.
+    paths-ignore:
+      - 'frontend/public/data/**'
 
 jobs:
   # ── Frontend ───────────────────────────────────────────────────────────────
