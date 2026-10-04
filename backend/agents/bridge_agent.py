@@ -1,4 +1,5 @@
-from supabase import create_client, Client
+from supabase import Client
+from core.db import create_client
 from datetime import datetime
 from typing import List, Dict
 

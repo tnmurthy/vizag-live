@@ -1,7 +1,7 @@
 import sys
 import os
 from core.config import settings
-from supabase import create_client
+from core.db import create_client
 
 def smoke_test():
     print("🚀 Starting Backend Smoke Test...")

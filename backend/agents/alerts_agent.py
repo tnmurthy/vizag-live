@@ -1,7 +1,7 @@
 import json
 from typing import List, Dict
 from pydantic import BaseModel
-from supabase import create_client
+from core.db import create_client
 
 from core.config import settings
 

@@ -4,7 +4,8 @@ from typing import List, Dict
 
 import requests
 from bs4 import BeautifulSoup
-from supabase import create_client, Client
+from supabase import Client
+from core.db import create_client
 
 from core.config import settings
 from core.retry_utils import retry

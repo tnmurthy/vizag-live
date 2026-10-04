@@ -3,6 +3,9 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     SUPABASE_URL: str = ""
     SUPABASE_SERVICE_ROLE_KEY: str = ""
+    # Tables live in this schema of the shared Supabase project; `public`
+    # there belongs to other apps.
+    SUPABASE_SCHEMA: str = "vizag"
     GEMINI_API_KEY: str = ""
     # data.gov.in API key — works for ALL data.gov.in resources (AGMARKNET, UDISE+, etc.)
     # Register free at https://data.gov.in/user/register to get your key.

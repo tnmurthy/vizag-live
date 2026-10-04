@@ -12,7 +12,8 @@ from datetime import date, datetime, timezone
 from typing import Dict, List, Optional
 
 import requests
-from supabase import create_client, Client
+from supabase import Client
+from core.db import create_client
 
 from core.config import settings
 from core.retry_utils import retry

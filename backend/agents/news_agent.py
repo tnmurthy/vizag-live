@@ -6,7 +6,8 @@ from typing import List, Dict
 import feedparser
 import google.generativeai as genai
 from pydantic import BaseModel
-from supabase import create_client, Client
+from supabase import Client
+from core.db import create_client
 
 from core.config import settings
 from core.models import ModelRegistry

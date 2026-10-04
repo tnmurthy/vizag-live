@@ -1,6 +1,13 @@
 import os
+import sys
+
+# Run as `python backend/scripts/<name>.py`: make core.* importable.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import os
 from dotenv import load_dotenv
-from supabase import create_client, Client
+from supabase import Client
+from core.db import create_client
 import google.generativeai as genai
 
 # Load env from parent dir if needed or relative
