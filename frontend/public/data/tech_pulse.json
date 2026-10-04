@@ -1,7 +1,7 @@
 {
   "region": "vizag",
   "regionName": "Visakhapatnam",
-  "generatedAt": "2026-10-04T11:36:47Z",
+  "generatedAt": "2026-10-04T16:56:13Z",
   "maxAgeDays": 14,
   "categories": {
     "safety": [
@@ -19,7 +19,7 @@
         "id": "tp-cd0a5518e85d",
         "category": "safety",
         "title": "Andhra Pradesh: ‘Digital Arrest’ Threat Leaves 81-Year-Old Terrified; Transfers ₹10.25 Crore, Police Freeze ₹7.25 Crore",
-        "source": "ETV Bharat",
+        "source": "etvbharat.com",
         "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOakp6bndoa0pOZG1ibFc3MHl1SktHNXFJUThIRkJkYUFRSnZ5WkxwWGY3dm56V0NWX3l4ZGRCOGlZRElWUDkzMTVROVpUYVdhVVJpc3lCNk53eGNQRGt2MXdPdXA3U3FOTUY4NEJrRTgwb2YtaWllbEhfZVA5amplaUZ5em5zRmdjT2JELVU0V1ZDTVNWS1paTGVFZ200N2ZyTDc3VTFNdVM3RHU1dlBPbDZWX0NNc2swaEhWOEUxVk5yTl9IcXQwbV9YNGNyaUtNUllTaHF6M0xBOTlFQnBNOEFPOFpkQVJQUUZRODdSYnhxam_SAfgBQVVfeXFMT3gzU1BWUXRtcnhLTndtOUw5ZEd4cXI5S1A4UDU4RlVMTFV0Vm5USmhmU1JEbmpUMmdndmtSdFhCUjRucHZDbElVWXpJOExPQXg3dkpXcjJGSEhuQXlxb3praU5sZHBCb3dTMVo3aHpZVmN5VWtXU2dVWEM3RXVzRm9fOXlqSDJLNndMenBGNi1rS01WNE5WT2x5VWxJMHdKTnlNXzk0bmJxak5haS10N0FLY19KSlJwbDY3bzVwN2NVVGdGWDNRaWdxUnpaZS1zSzRwOGFOZGxPOW1jc2VCSnFNTGJIMjNlb1ZKbGtCbHlJQWdfc0RGU0s?oc=5",
         "publishedAt": "2026-09-30T12:29:40Z",
         "time": "30 Sep, 5:59 PM IST",
@@ -28,20 +28,20 @@
     ],
     "govt": [
       {
-        "id": "tp-3a68ab9f7823",
+        "id": "tp-c0209b38cc2e",
         "category": "govt",
-        "title": "Green Visakha protest against AI data centres",
+        "title": "Vizag data centres lack transparency on water, power and jobs, say speakers at HRF meet",
         "source": "The Hindu",
-        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNeHg4WkhsUjdidTFBRnk3eUxsVXctcmdSVWR1ODBZVTdZTFRJTWhBdVhVSzViNUk1UnNQbHcwSThiNmFQdkRSNmZHeDRnSTlua0J0X2cxeGg0TzRicXFxQVYwU3U0YWpTTWh0X2hjUHVQSmJqUWpBMGlhYlAtQ3hScGYxalRVVXJyN25XOENxZXRCMWZBWFBJWVpWZGNJcUljQTIwa3dPOS1nTF8xS2dNOWVDb2hveXRvU3Mw0gHCAUFVX3lxTFBsbTAwTnRCbnh1Yk94NXdfZS1QNFhvY1Y4dGFTUjN0YTJsaVNGS1pSeVY5V1ZmZUFkelVnYVZRRDB5bnNwbFpMX19VYlBUUGJMMjNVaXdVendkcmd3VEhhWGR2NmRESUtqSWlFVExEVGJ1WjJCZWpiemdJS3ZObzNmYzdqa2NISk9RY3RxMV9rTjFOV1dFdXkyUTh3SGcycjJYVTN1UVM4QW9BbTVvRHhOVnlXejQzOHlDQkNyWjBmRDZ3?oc=5",
-        "publishedAt": "2026-10-02T18:14:46Z",
-        "time": "2 Oct, 11:44 PM IST",
+        "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQMzN0RGxJZENMNHVSSnNnVjZob19SOUs3TlcyX1NWSzZOYUtTOWlQc1NadFUxWUFPVzZtMTE1NldNMV80eVpZRVZpa0FveWliRTlLZENiOTdodkhpSkJqZy1DU2s4SDA0eVJiOWlRWERLQlU1S3Zqei16TUdDSmE1dnFhc1o2VTRlMEExRjlST2k2ZncwMzFYNWdhaXMwSERNLXE4YTdCM0ZlZl9XSlUtNmdPUGJQbEhDT1lzbjZCdHZWYnZDLUhlajVMSnc2QVUwM2wzaHR4STdyU05PWEYtdl8xMzd4eGJvd0Z0cDBGcEtUYWoydzBV0gH3AUFVX3lxTFAzM3REbElkQ0w0dVJKc2dWNmhvX1I5SzdOVzJfU1ZLNk5hS1M5aVBzU1p0VTFZQU9XNm0xMTU2V00xXzR5WllFVmlrQW95aWJFOUtkQ2I5N2h2SGlKQmpnLUNTazhIMDR5UmI5aVFYREtCVTVLdmp6LXpNR0NKYTV2cWFzWjZVNGUwQTFGOVJPaTZmdzAzMVg1Z2FpczBIRE0tcThhN0IzRmVmX1dKVS02Z09QYlBsSENPWXNuNkJ0dlZidkMtSGVqNUxKdzZBVTAzbDNodHhJN3JTTk9YRi12XzEzN3h4Ym93RnRwMEZwS1RhajJ3MFU?oc=5",
+        "publishedAt": "2026-10-04T12:36:38Z",
+        "time": "4 Oct, 6:06 PM IST",
         "method": "typesafe"
       },
       {
         "id": "tp-357808cfab3a",
         "category": "govt",
         "title": "Andhra Pradesh investment approvals include Reliance Industries AI data centre in Visakhapatnam",
-        "source": "Goodreturns",
+        "source": "goodreturns.in",
         "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPc2dGV2N3X3FpWXllcVR2c0NTZUFRYk41akZFdE1keGZRejRUaXRJbXdsNV9wZ0NMSmFlb2NGRWJ5cTVVMlkzTnVTZEFfUTljLXI3YnBObHZWOEN5aUJ4Q0l3Z0taNmtBa183YXZrUHZveEIzUGFGMXJkSGdQMlZpM2tZaW95Y1U4azl2aUFJVUVfc2lUZ1NJOW9PMUxaXy15d2FXZlJTQURXTkVIOFI3ZTZ1dkVaUkVIOWVJUU9LNkVTZw?oc=5",
         "publishedAt": "2026-09-29T17:07:43Z",
         "time": "29 Sep, 10:37 PM IST",
@@ -88,17 +88,6 @@
         "method": "typesafe"
       }
     ],
-    "jobs": [
-      {
-        "id": "tp-672aa6a095e6",
-        "category": "jobs",
-        "title": "Andhra Pradesh To Align Education And Skills With Industry Needs To Create 20 Lakh Jobs",
-        "source": "bweducation.com",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNQnNvbFpPblRjS1FBejlwQnFmZlRTSGhGSExLY21IZDhlOWVMakxOOWRkTTNVdlhFdWphWkZTWlhBczFwVmFucDZqTWVSU19YQXZ6T0c5MVB4QWhSYXBHRngxY0hGNmxGcmtUQ1VhSGlWTnVsM3RTdDg0b1dOMWxvMTVIN3U1QjNuV1pxWG9ZeFozY3VGMlJOdEVoemx6d2JPUE10REcxU21LcERvSkZjY0lkOE13TXcwck9neWVoVVRqNzBqTml6Y2d3?oc=5",
-        "publishedAt": "2026-10-01T07:21:33Z",
-        "time": "1 Oct, 12:51 PM IST",
-        "method": "typesafe"
-      }
-    ]
+    "jobs": []
   }
 }
