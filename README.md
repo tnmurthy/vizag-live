@@ -93,8 +93,8 @@ Next.js 15, App Router, **44 routes** in `frontend/app/`. Data comes from `lib/s
 | Vercel project | `vizag-live` (`prj_b8vqsz…`), Root Directory `frontend`, framework preset not set |
 | Production | **READY** again since 2 Oct (`0f6cdfc`, then `9ac750f`); builds had failed from 4 Aug |
 | Domains | `www.vizag.live` → **200** (live since 2 Oct) · `vishakhapatnamlive.*` → 308 to www · `vizag.live` apex → still the Hostinger parked page · `*.vercel.app` → Vercel login
-| CI (`ci.yml`) | failing: frontend lockfile out of sync; backend tests error on import |
-| CD (`deploy.yml`) | gated on CI; needs `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `GCP_SA_KEY`, `GCP_PROJECT_ID`, `GCP_REGION` (**none set**) |
+| CI (`ci.yml`) | **passing** since 4 Oct (first green run): frontend lint + types, 33 backend tests, Docker build + Trivy |
+| CD (`deploy.yml`) | rejected by GitHub before any job runs: it calls `ci.yml` as a reusable workflow, but `ci.yml` does not declare `workflow_call`. Also needs `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `GCP_SA_KEY`, `GCP_PROJECT_ID`, `GCP_REGION` (**none set**) |
 | Database (Supabase `xgzxbenwlcmqtloajroi`) | **INACTIVE (paused)**: every database read fails |
 | Ingestion (`pulse_ingestion.yml`) | **untracked**; needs `SUPABASE_*`, `GEMINI_API_KEY`, `AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID` (**none set**) |
 
@@ -113,8 +113,8 @@ frontend/
 ├── app/beach-safety, hospitals  ✅ VZ-03 no hard-coded beaches or blood stock; donor button → e-RaktKosh
 ├── app/aqi, traffic, widgets    ✅ VZ-04 no default AQI, pollutants, potholes or closures
 ├── components/HeroPulseBar.tsx  ✅ VZ-04 homepage no longer shows a fixed 34°C / AQI 142
-├── package.json / package-lock  ⚠ VZ-06 lockfile out of sync → npm ci fails in CI
-└── .eslintrc.json               ⚠ VZ-06 legacy config under ESLint 9 (circular-structure error)
+├── package.json / package-lock  ✅ VZ-06 lockfile in sync; eslint-config-next matches Next 15
+└── .eslintrc.json               ✅ VZ-06 lint runs (0 errors, 11 advisory warnings)
 
 backend/
 ├── main_ingestion.py            ⚠ VZ-05 never scheduled (workflow uncommitted)
@@ -126,7 +126,10 @@ backend/
 │   ├── mandi_, power_, tender_, rainfall_, schools_scraper.py
 │   │                            ✅ return empty on failure, never fake data
 │   └── tourism, transport, parity, panchang, jobs, …   ⚠ VZ-13 not audited
-└── tests/test_health.py         ⚠ VZ-07 suite errors at import (Supabase client built on import)
+├── agents/gvmc_scraper.py       ⚠ VZ-17 writes an assumed 06:00 water schedule for every area
+├── agents/alerts_agent.py       ✅ no longer returns a fake flood alert; lazy Supabase client
+├── main.py                      ✅ database outage → 503, not an unhandled exception
+└── tests/                       ✅ VZ-07 33/33 pass in CI
 
 infrastructure/
 ├── DNS (Hostinger)              ◐ VZ-01 www live; apex vizag.live still parked
@@ -134,8 +137,8 @@ infrastructure/
 ├── GitHub secrets               ⚠ VZ-05 / VZ-08 none set (repo or environment)
 ├── .github/workflows/
 │   ├── pulse_ingestion.yml      ⚠ VZ-05 untracked
-│   ├── ci.yml                   ⚠ VZ-06 / VZ-07 failing
-│   └── deploy.yml               ⚠ VZ-08 cannot authenticate
+│   ├── ci.yml                   ✅ green since 4 Oct
+│   └── deploy.yml               ⚠ VZ-08 invalid reusable-workflow call; no credentials
 └── uncommitted local work       ⚠ VZ-09 workflow, Dockerfile, migration, 4 modified files
 ```
 
@@ -149,9 +152,9 @@ infrastructure/
 | VZ-04 | Prices, AQI, traffic, potholes and closures were invented | Fixed 2 Oct: same treatment; homepage weather bar uses real data only | ✅ Fixed | Same decision |
 | VZ-14 | **Supabase project is paused** | Every database-backed page is empty: mandi prices, news, schools, rates | **P0** | Restore the project in the Supabase dashboard (free-tier projects pause when idle) |
 | VZ-05 | Data ingestion never runs | Even real sources stay empty | **P0** | Approve adding the ingestion secrets |
-| VZ-06 | Frontend CI fails before testing anything | Every change ships untested | P1 | — |
-| VZ-07 | Backend tests cannot start | Same | P1 | — |
-| VZ-08 | CD pipeline cannot deploy (no credentials) | Backend never deployed via CI | P1 | Confirm Cloud Run as backend host; provide credentials |
+| VZ-06 | Frontend CI failed before testing anything | Fixed 4 Oct: lockfile, ESLint config and 11 lint errors | ✅ Fixed | — |
+| VZ-07 | Backend tests could not start | Fixed 4 Oct: 33/33 pass; also removed a fake flood alert the tests were enforcing | ✅ Fixed | — |
+| VZ-08 | CD pipeline cannot deploy | `deploy.yml` is rejected before running (invalid reusable-workflow call) and has no credentials; backend never deployed | P1 | Confirm Cloud Run as backend host; provide credentials |
 | VZ-09 | Significant work exists only locally | Lost if the machine fails | P1 | Confirm the work is meant to ship |
 | VZ-10 | README claims "100% Completion" | Misleads stakeholders | P2 | — |
 | VZ-11 | Datadog synthetic tests failing since June | Alert noise | P2 | Keep Datadog or remove it |
@@ -159,6 +162,7 @@ infrastructure/
 | VZ-13 | Remaining agents not audited for simulated data (README advertises a Metro arrival board; Vizag has no metro) | Unknown | P3 | — |
 | VZ-15 | Simulated gold/fuel rows may still be in the database | Market-rates page would show old invented prices once the DB is back | P1 | Approve deleting rows written by the old simulator |
 | VZ-16 | Site calls itself "official" and "Powered by AI + 45 Sources", but also says "Not an official government website" | Misleading; a trust and ad-policy risk | P2 | Choose the wording |
+| VZ-17 | Water schedules are assumed, not sourced | `scrape_supply_timings` writes 06:00 / 60 min for any area as if scheduled | P1 | Name the real GVMC schedule source, or stop writing |
 
 ### For the Business Analyst
 
@@ -170,9 +174,9 @@ infrastructure/
 | VZ-04 | Backend + Frontend | `rates_scraper.py`, `environment_agent.py`; `app/aqi`, `app/traffic`, `HeroPulseBar`, AQI/LivePulse widgets | ✅ Done: same; `rates_scraper` writes nothing | M |
 | VZ-14 | Infra | Supabase project settings | Project ACTIVE; `/market-rates` shows mandi rows | S |
 | VZ-05 | Infra | `.github/workflows/pulse_ingestion.yml`, secrets | Workflow committed; a scheduled run succeeds; Supabase rows updated within 30 min | S |
-| VZ-06 | Frontend | `package-lock.json`, `.eslintrc.json` | `npm ci`, `npm run lint` and `tsc --noEmit` pass in CI | S |
-| VZ-07 | Backend | `backend/tests/`, Supabase client creation | All 13 tests collected and run with placeholder env (client created lazily or mocked) | S–M |
-| VZ-08 | Infra | `deploy.yml`, secrets | Deploy job green; backend `/health` reachable at `NEXT_PUBLIC_BACKEND_URL` | M |
+| VZ-06 | Frontend | `package.json`, `package-lock.json`, 7 TSX files | ✅ Done: `npm ci`, `npm run lint`, `tsc --noEmit` pass in CI | S |
+| VZ-07 | Backend | `agents/alerts_agent.py`, `main.py`, `tests/` | ✅ Done: 33 tests collected and passing with CI placeholder env; DB outage → 503 | S–M |
+| VZ-08 | Infra | `deploy.yml`, `ci.yml`, secrets | `ci.yml` declares `workflow_call` (or deploy stops reusing it); secrets set; deploy job green; backend `/health` reachable | M |
 | VZ-09 | All | see "uncommitted local work" | Each item committed or discarded deliberately | S |
 | VZ-10 | Docs | `README.md` | Feature list marks live, simulated and not-yet-live | S |
 | VZ-11 | Infra | Datadog synthetics | Passing or removed | S |
@@ -180,5 +184,6 @@ infrastructure/
 | VZ-13 | Backend | remaining agents | Each documented as real or simulated; simulated ones handled as in VZ-03 | M |
 | VZ-15 | Data | `gold_rates`, `fuel_prices` tables | No rows remain that the old `RatesScraper` simulation wrote (check after VZ-14) | S |
 | VZ-16 | Frontend | `app/layout.tsx` metadata, footer component | Copy makes no "official" or source-count claim the site cannot back | S |
+| VZ-17 | Backend | `agents/gvmc_scraper.py` | No schedule written unless parsed from a real source | S |
 
 Effort: **S** under half a day · **M** one to two days · **L** more than two days.
