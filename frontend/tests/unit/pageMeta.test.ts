@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { PAGE_KEYS, pageMeta } from '../../lib/pageMeta';
+import { OG_IMAGE, PAGE_KEYS, pageMeta } from '../../lib/pageMeta';
 
 const APP = join(__dirname, '..', '..', 'app');
 
@@ -34,5 +34,11 @@ describe('per-page metadata', () => {
   it('never calls the site official', () => {
     const root = readFileSync(join(APP, 'layout.tsx'), 'utf8');
     expect(root).not.toMatch(/description: "Official/);
+  });
+
+  it('keeps the share image on every page, and the image exists', () => {
+    for (const key of PAGE_KEYS) expect(pageMeta(key).openGraph?.images, key).toEqual([OG_IMAGE]);
+    expect(existsSync(join(__dirname, '..', '..', 'public', 'og-image.png'))).toBe(true);
+    expect(readFileSync(join(APP, 'layout.tsx'), 'utf8')).not.toMatch(/og-image\.jpg/);
   });
 });

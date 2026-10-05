@@ -47,6 +47,8 @@ const PAGES = {
   'water-quality': ['Water Quality: Visakhapatnam', 'Drinking water quality information for Visakhapatnam.'],
 } as const satisfies Record<string, readonly [string, string]>;
 
+export const OG_IMAGE = { url: 'https://www.vizag.live/og-image.png', width: 1200, height: 630, alt: 'Vizag.live: Visakhapatnam at a glance' };
+
 export type PageKey = keyof typeof PAGES;
 
 export function pageMeta(key: PageKey): Metadata {
@@ -56,7 +58,8 @@ export function pageMeta(key: PageKey): Metadata {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${title} | Vizag.live`, description, url },
+    // Child openGraph replaces the root's, so the share image is repeated here.
+    openGraph: { title: `${title} | Vizag.live`, description, url, siteName: 'Vizag.live', type: 'website', images: [OG_IMAGE] },
   };
 }
 

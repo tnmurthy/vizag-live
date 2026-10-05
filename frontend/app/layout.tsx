@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: "Vizag.live",
     images: [
       {
-        url: "https://www.vizag.live/og-image.jpg",
+        url: "https://www.vizag.live/og-image.png",
         width: 1200,
         height: 630,
         alt: "Vizag.live Civic Portal",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vizag.live 2.0",
     description: "The next-generation civic portal for Vizag citizens.",
-    images: ["https://www.vizag.live/og-image.jpg"],
+    images: ["https://www.vizag.live/og-image.png"],
   },
 };
 
