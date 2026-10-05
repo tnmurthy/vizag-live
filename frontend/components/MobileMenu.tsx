@@ -50,6 +50,7 @@ export default function MobileMenu() {
       title: "My Area",
       items: [
         { name: "District Dashboard", href: `/${selectedArea?.slug || 'visakhapatnam'}`, icon: Map },
+        { name: "Official Alerts", href: "/notices", icon: AlertTriangle },
         { name: "Emergency SOS", href: "/sos", icon: ShieldAlert },
         { name: "Farmers Portal", href: "/farmers", icon: Wheat },
       ]

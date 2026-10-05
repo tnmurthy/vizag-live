@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# Official alerts — refreshes frontend/public/data/alerts.json from NDMA SACHET
+#
+# backend/core/sachet.py is shared byte for byte with telangana.live.
+# The file changes only when the set of active alerts changes (a new alert,
+# or one reaching its expiry), so most runs commit nothing. The push to main
+# is what deploys: Vercel builds production from main. Lightning nowcasts
+# last about an hour, hence the half-hourly schedule.
+# ---------------------------------------------------------------------------
+
+name: Official Alerts (SACHET)
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sachet-alerts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests==2.32.3
+
+      - name: Refresh alerts
+        run: python backend/scripts/sachet_alerts.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data/alerts.json
+          if git diff --staged --quiet; then
+            echo "No change to the alerts."
+            exit 0
+          fi
+          git commit -m "chore: update official alerts [automated]"
+          git pull --rebase origin main
+          git push origin main
