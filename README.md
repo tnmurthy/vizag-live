@@ -145,7 +145,7 @@ infrastructure/
 ├── .github/workflows/
 │   ├── pulse_ingestion.yml      ⚠ VZ-05 untracked
 │   ├── ci.yml                   ✅ green since 4 Oct
-│   └── deploy.yml               ⚠ VZ-08 invalid reusable-workflow call; no credentials
+│   └── deploy.yml               ✅ VZ-08 backend → Cloud Run, keyless (WIF)
 └── uncommitted local work       ⚠ VZ-09 workflow, Dockerfile, migration, 4 modified files
 ```
 
@@ -161,7 +161,7 @@ infrastructure/
 | VZ-05 | Ingestion never ran | Even real sources stay empty | ◐ Partly fixed | 4 Oct: it crashed after the first agent (missing log method); fixed and committed as manual-only. Schedule it once a working Gemini or data.gov.in key exists (VZ-20) |
 | VZ-06 | Frontend CI failed before testing anything | Fixed 4 Oct: lockfile, ESLint config and 11 lint errors | ✅ Fixed | — |
 | VZ-07 | Backend tests could not start | Fixed 4 Oct: 33/33 pass; also removed a fake flood alert the tests were enforcing | ✅ Fixed | — |
-| VZ-08 | CD pipeline cannot deploy | `deploy.yml` is rejected before running (invalid reusable-workflow call) and has no credentials; backend never deployed | P1 | Confirm Cloud Run as backend host; provide credentials |
+| VZ-08 | CD pipeline cannot deploy | Fixed 5 Oct: backend live on Cloud Run (`vizag-backend`, asia-south1) at https://vizag-backend-882653591881.asia-south1.run.app; deploys on backend changes via keyless Workload Identity; Supabase service key in Secret Manager. The site calls it via `NEXT_PUBLIC_BACKEND_URL` and the `/api/v2` rewrite | ✅ Fixed | Optional: an `api.vizag.live` custom domain (Cloud Run domain mapping is not offered in asia-south1; would need a load balancer or another region) |
 | VZ-09 | Significant work exists only locally | Lost if the machine fails | ◐ Partly fixed | Analytics, news agent and GEMINI.md shipped 4 Oct (b7b6851). Still local: `pulse_ingestion.yml`, root `Dockerfile`, 3 screenshots, an obsolete migration |
 | VZ-10 | README claims "100% Completion" | Misleads stakeholders | ✅ Fixed | 4 Oct: feature list now states what is live, built-but-waiting, or has no source |
 | VZ-11 | Datadog synthetic tests failing since June | Alert noise | P2 | Keep Datadog or remove it |
@@ -190,7 +190,7 @@ infrastructure/
 | VZ-05 | Infra | `.github/workflows/pulse_ingestion.yml`, secrets | ◐ Workflow fixed and committed (manual); schedule pending keys | S |
 | VZ-06 | Frontend | `package.json`, `package-lock.json`, 7 TSX files | ✅ Done: `npm ci`, `npm run lint`, `tsc --noEmit` pass in CI | S |
 | VZ-07 | Backend | `agents/alerts_agent.py`, `main.py`, `tests/` | ✅ Done: 33 tests collected and passing with CI placeholder env; DB outage → 503 | S–M |
-| VZ-08 | Infra | `deploy.yml`, `ci.yml`, secrets | `ci.yml` declares `workflow_call` (or deploy stops reusing it); secrets set; deploy job green; backend `/health` reachable | M |
+| VZ-08 | Infra | `deploy.yml`, `ci.yml`, GCP project `project-08688f41-434f-4af0-a37` | ✅ Done: deploy job green; `/health` 200; `/api/v2/civic/reports` reads Supabase; CORS allows www.vizag.live | M |
 | VZ-09 | All | see "uncommitted local work" | Each item committed or discarded deliberately | S |
 | VZ-10 | Docs | `README.md` | ✅ Done | S |
 | VZ-11 | Infra | Datadog synthetics | Passing or removed | S |
