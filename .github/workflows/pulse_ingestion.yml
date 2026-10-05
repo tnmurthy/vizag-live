@@ -3,17 +3,17 @@ name: Pulse Ingestion Engine (V2)
 # Runs backend/main_ingestion.py: every scraper/agent writes to the `vizag`
 # schema of the shared Supabase project (Talia) with the service key.
 #
-# Manual only for now (2026-10-04). With today's keys and sources a scheduled
-# run would store almost nothing and spend Actions minutes:
-#   - news            needs a working GEMINI_API_KEY secret (the local one is rejected)
+# Scheduled twice a day (2026-10-05): rainfall now stores real readings from
+# the AP DES weather network, which updates its 24-hour totals at 08:30 IST.
+# Other agents still store nothing until their key or source exists:
+#   - news            needs a working GEMINI_API_KEY secret (VZ-20)
 #   - mandi, schools  need AGMARKNET_API_KEY / UDISE_RESOURCE_ID (data.gov.in)
-#   - power, tenders, rainfall, GVMC reservoirs: source pages are gone (VZ-19)
-# When a key is added, uncomment the schedule. Every 2 hours fits the private
-# repo's free 2,000 minutes/month; every 30 minutes would need ~4,300.
+#   - power, tenders, GVMC reservoirs: source pages are gone (VZ-19)
+# Two runs a day use about 120 of the private repo's 2,000 free minutes.
 
 on:
-  # schedule:
-  #   - cron: "15 */2 * * *"
+  schedule:
+    - cron: "30 3,15 * * *" # 09:00 and 21:00 IST
   workflow_dispatch:
 
 concurrency:
