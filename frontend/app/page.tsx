@@ -71,11 +71,11 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Vizag.live",
-    "url": "https://vizag.live",
+    "url": "https://www.vizag.live",
     "description": "Hyperlocal intelligence dashboard for Vizag citizens.",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://vizag.live/search?q={search_term_string}",
+      "target": "https://www.vizag.live/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

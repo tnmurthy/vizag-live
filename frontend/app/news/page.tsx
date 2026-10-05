@@ -43,7 +43,7 @@ export default function NewsPage() {
     "@type": "CollectionPage",
     "name": "Civic Pulse - Vizag News",
     "description": "AI-classified high-impact civic news for Vizag citizens.",
-    "url": "https://vizag.live/news"
+    "url": "https://www.vizag.live/news"
   };
 
   return (

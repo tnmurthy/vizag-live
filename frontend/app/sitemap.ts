@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://vizag.live';
+  const baseUrl = 'https://www.vizag.live';
   
   const staticRoutes = [
     '',

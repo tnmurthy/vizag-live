@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${areaName} Local Command Center`,
       description: `Live civic dashboard for ${areaName} citizens.`,
-      url: `https://vizag.live/${slug}`,
+      url: `https://www.vizag.live/${slug}`,
     }
   };
 }

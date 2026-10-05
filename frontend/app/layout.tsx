@@ -30,11 +30,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vizag.live 2.0",
     description: "Your comprehensive civic dashboard for Vizag.",
-    url: "https://vizag.live",
+    url: "https://www.vizag.live",
     siteName: "Vizag.live",
     images: [
       {
-        url: "https://vizag.live/og-image.jpg",
+        url: "https://www.vizag.live/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Vizag.live Civic Portal",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vizag.live 2.0",
     description: "The next-generation civic portal for Vizag citizens.",
-    images: ["https://vizag.live/og-image.jpg"],
+    images: ["https://www.vizag.live/og-image.jpg"],
   },
 };
 

@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/'],
     },
-    sitemap: 'https://vizag.live/sitemap.xml',
+    sitemap: 'https://www.vizag.live/sitemap.xml',
   };
 }

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Tech & AI Pulse — Visakhapatnam | Vizag.live",
   description:
     "Sourced local news on AI scams and digital safety, government technology programmes, and tech jobs and skilling in Visakhapatnam and Andhra Pradesh.",
-  alternates: { canonical: "https://vizag.live/tech-pulse" },
+  alternates: { canonical: "https://www.vizag.live/tech-pulse" },
 };
 
 // Items come from backend/scripts/tech_pulse.py (shared with telangana.live);
