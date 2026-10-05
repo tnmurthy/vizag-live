@@ -15,6 +15,7 @@ import OnboardingModal from "@/components/OnboardingModal";
 import GoogleAnalytics, { GTMNoScript } from "@/components/GoogleAnalytics";
 import HeaderSearch from "@/components/HeaderSearch";
 import { Analytics } from "@vercel/analytics/react";
+import PlausibleAnalytics from "@/components/PlausibleAnalytics";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -109,6 +110,7 @@ export default function RootLayout({
             <Footer />
             <BottomNav />
             <Analytics />
+            <PlausibleAnalytics />
           </AreaProvider>
         </LocaleProvider>
       </body>
