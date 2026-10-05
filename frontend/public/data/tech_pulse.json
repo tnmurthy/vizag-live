@@ -1,7 +1,7 @@
 {
   "region": "vizag",
   "regionName": "Visakhapatnam",
-  "generatedAt": "2026-10-05T06:03:45Z",
+  "generatedAt": "2026-10-05T15:08:14Z",
   "maxAgeDays": 14,
   "categories": {
     "safety": [
@@ -28,10 +28,20 @@
     ],
     "govt": [
       {
+        "id": "tp-dfbc67fc26a8",
+        "category": "govt",
+        "title": "Instagram takes down content critical of Vizag data centre projects, cites IT Act notices",
+        "source": "altnews.in",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQLXJLdUdWdlJ4UHJ1Z1pBZDY2MWxLenZsdmRsMUduU1d6ekpZZURlZV8wMW92QU5hdUZTNHRzcHh0MG43cWpXVGwtLWNpc2JENkViSi13bkt0eWJzNzBpM3JCMjhudzBFNkF2NWIzNGozWmkwTTU1SThPS0xwLU9GdFdQV3hORWhoWW9nS29ZbWFGRFNiRllycGlaZkNlQXlpUk50TUNtNUl6ZjRfY2prbVZB?oc=5",
+        "publishedAt": "2026-10-05T09:43:47Z",
+        "time": "5 Oct, 3:13 PM IST",
+        "method": "typesafe"
+      },
+      {
         "id": "tp-c0209b38cc2e",
         "category": "govt",
         "title": "Vizag data centres lack transparency on water, power and jobs, say speakers at HRF meet",
-        "source": "The Hindu",
+        "source": "thehindu.com",
         "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQMzN0RGxJZENMNHVSSnNnVjZob19SOUs3TlcyX1NWSzZOYUtTOWlQc1NadFUxWUFPVzZtMTE1NldNMV80eVpZRVZpa0FveWliRTlLZENiOTdodkhpSkJqZy1DU2s4SDA0eVJiOWlRWERLQlU1S3Zqei16TUdDSmE1dnFhc1o2VTRlMEExRjlST2k2ZncwMzFYNWdhaXMwSERNLXE4YTdCM0ZlZl9XSlUtNmdPUGJQbEhDT1lzbjZCdHZWYnZDLUhlajVMSnc2QVUwM2wzaHR4STdyU05PWEYtdl8xMzd4eGJvd0Z0cDBGcEtUYWoydzBV0gH3AUFVX3lxTFAzM3REbElkQ0w0dVJKc2dWNmhvX1I5SzdOVzJfU1ZLNk5hS1M5aVBzU1p0VTFZQU9XNm0xMTU2V00xXzR5WllFVmlrQW95aWJFOUtkQ2I5N2h2SGlKQmpnLUNTazhIMDR5UmI5aVFYREtCVTVLdmp6LXpNR0NKYTV2cWFzWjZVNGUwQTFGOVJPaTZmdzAzMVg1Z2FpczBIRE0tcThhN0IzRmVmX1dKVS02Z09QYlBsSENPWXNuNkJ0dlZidkMtSGVqNUxKdzZBVTAzbDNodHhJN3JTTk9YRi12XzEzN3h4Ym93RnRwMEZwS1RhajJ3MFU?oc=5",
         "publishedAt": "2026-10-04T12:36:38Z",
         "time": "4 Oct, 6:06 PM IST",
@@ -61,7 +71,7 @@
         "id": "tp-0ccc2a39bc7c",
         "category": "govt",
         "title": "Infinity Vizag-2026 maps out strategy to transform Visakhapatnam into tech hub",
-        "source": "The Hindu",
+        "source": "thehindu.com",
         "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVmNuOWxMWC1lYXlGZTlUQVRZanNDM1dremE4dDg3eV8tUmpWWW1yRkJIRkdMTXQwQWhGSk01RjA5ekhNLTE0SHJ6Uzg0Nktuak5HVjRIUU1UQnV6b2xyeXNURi1ONzJmZGZFQVoxYkNiME01REstdFl0NU94VFVxQU5ZVm1uV2hfVVItcnlTVURZemlodDlIQ29VTHdHT3c4U1JfWVo1UWFjWjZfekdvdUJIQmVUTDE1aTF0SjBrMTVmVzJhNHVGRWp0ZWNPUWdtdjBSVGdRTVY3SUMxaGMxNmtwUdIB6gFBVV95cUxNTmYtS1ctQ1dESVAya3ZWVzc3aGtrYWkzVlZHa3lTVkZTQnZwRHJBN0hhNjRNV0RpdkFiZHMwb2tQYWFBa0VacnRnVUEtbXpsdmlDOEFmSjRhSmQ0UlZBNTRGOVE1bG1GazktWWFnWlByYTYteXktOHBfVy1MN0VsbHg0N1RrQnZCa1NKRDh1ZmI5TDJXWWMxOWFvVm8tZ3RKbDNIZHpzYXpjXzVycEFZUlZ3OF85cnNYWmtQZC1YUFBaRDZIcHg4UnRkbTN5Qm5Sc2ZoRWV1QVBTVjE0NFhXa2M1bmtsVl9oTWc?oc=5",
         "publishedAt": "2026-09-26T18:35:00Z",
         "time": "27 Sep, 12:05 AM IST",
@@ -76,19 +86,19 @@
         "publishedAt": "2026-09-24T09:20:56Z",
         "time": "24 Sep, 2:50 PM IST",
         "method": "typesafe"
-      },
-      {
-        "id": "tp-f86b5c836bb4",
-        "category": "govt",
-        "title": "RNIT AI Solutions secures engagement with APSSDC",
-        "source": "Business Standard",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNS0VIMHdTb21BWjc1a3JTbUNVSlZLaUZvRnAwdW83Q2dNLUxjSWc1eTFFVE4tZWlNRVhYODNsa1VhV1hsZ0VZS0pOVFVGeThyRlcydnhCWERLSzZ1QkV3anQ3dTZsMjk5M0pUTk5oRGdDZHAxTzc1WHFadVk5bC1ra3lIWU9XTkM2TE11QldQUHBKRmZyR1Y1Wk42X1cwcVZqZVVqak8zN0JYOGgxTE11Mks0NWp6UVAyRWhSWVRFMEVPbmFGQ3ZPMS1B0gHPAUFVX3lxTE5nSjREYm1UR1kyN0xYVHU5bVdJQlh2OUd5YVBMTzYxU0cyR0VtM2pHdVNZMVpyODhid0dtd3FUUGY2b1RQUVRENVloMUFpMGxTMmdscFBjVFhnamgycExNNE12X2pNanhWdlQxZVRyYzNMeFc3RWhLb2V2U3ZFOGQ4ZXNJc3lGcC1OLWhHTjNOTTRFZWVGaUdVcmRFRWVpcGhlUDRJUlE0enc2SEVEajZqVXA4dlZYYXdUN0FLeWlOT1MwYVY4dTdZQUMzOGlrZw?oc=5",
-        "publishedAt": "2026-09-22T13:20:24Z",
-        "time": "22 Sep, 6:50 PM IST",
-        "method": "typesafe"
       }
     ],
     "jobs": [
+      {
+        "id": "tp-6f2ac459c78a",
+        "category": "jobs",
+        "title": "APPSC Analyst Grade 2 Recruitment 2026 Notification Out For 18 Posts, Apply Online",
+        "source": "Adda247",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObG41Xzg2YmJNa3BKenhreTZscW1nbnRPOVpDV3ljbldad3NaNW5QWEtURl9TdWRRWDlUWXNzbUZSRHdoaXY0WVZ4dlhpTDRtMXFlVVFodkVvbFpuU0xURkYzc2JlMGhKU1ZhMENhS2lpSlZOY1ZQYzRFLWtfTWNTMF93ZWFVekh1emlUag?oc=5",
+        "publishedAt": "2026-10-05T10:48:03Z",
+        "time": "5 Oct, 4:18 PM IST",
+        "method": "typesafe"
+      },
       {
         "id": "tp-672aa6a095e6",
         "category": "jobs",
