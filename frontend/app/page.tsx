@@ -16,6 +16,7 @@ import HomepageNewsFeed from '@/components/HomepageNewsFeed';
 import CitizenPollWidget from '@/components/CitizenPollWidget';
 import MeeSevaWidget from '@/components/MeeSevaWidget';
 import HealthcareWidget from '@/components/HealthcareWidget';
+import SponsorSlot from '@/components/SponsorSlot';
 import { Map, MapPin, ChevronDown, ChevronUp, User } from 'lucide-react';
 import { getBackendUrl } from '@/lib/utils';
 // Type-only import: erased at compile time, so Leaflet stays out of the server bundle.
@@ -177,6 +178,7 @@ export default function Home() {
 
           <MeeSevaWidget />
           <HealthcareWidget />
+          <SponsorSlot slot="home_sidebar" />
           
         </div>
       </div>

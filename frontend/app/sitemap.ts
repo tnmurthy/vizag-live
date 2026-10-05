@@ -47,6 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/volunteers',
     '/water-bill',
     '/water-quality',
+    '/advertise',
+    '/privacy',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

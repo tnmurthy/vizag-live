@@ -16,6 +16,8 @@ import GoogleAnalytics, { GTMNoScript } from "@/components/GoogleAnalytics";
 import HeaderSearch from "@/components/HeaderSearch";
 import { Analytics } from "@vercel/analytics/react";
 import PlausibleAnalytics from "@/components/PlausibleAnalytics";
+import AdSenseScript from "@/components/AdSenseScript";
+import { ADSENSE_CLIENT } from "@/lib/ads";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
   title: "Vizag.live 2.0 | Civic Intelligence Portal",
   description: "Official hyper-local intelligence dashboard for Vizag citizens. Live updates on water, power, transport, and verified civic news.",
   manifest: "/manifest.json",
+  other: { "google-adsense-account": ADSENSE_CLIENT },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -111,6 +114,7 @@ export default function RootLayout({
             <BottomNav />
             <Analytics />
             <PlausibleAnalytics />
+            <AdSenseScript />
           </AreaProvider>
         </LocaleProvider>
       </body>

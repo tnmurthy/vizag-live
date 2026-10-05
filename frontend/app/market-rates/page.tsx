@@ -8,6 +8,7 @@ import {
   BarChart3, Search, RefreshCw, ExternalLink, Package2,
 } from 'lucide-react';
 import { getBackendUrl } from '@/lib/utils';
+import SponsorSlot from '@/components/SponsorSlot';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -449,6 +450,8 @@ export default function MarketRatesPage() {
           </div>
         )}
       </CivicCard>
+
+      <SponsorSlot slot="market_rates" />
     </div>
   );
 }

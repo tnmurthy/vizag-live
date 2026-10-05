@@ -139,7 +139,7 @@ backend/
 └── tests/                       ✅ VZ-07 33/33 pass in CI
 
 infrastructure/
-├── DNS (Hostinger)              ◐ VZ-01 www live; apex vizag.live still parked
+├── DNS (Hostinger)              ✅ VZ-01 apex vizag.live 308 → www (5 Oct)
 ├── Supabase project            ⚠ VZ-14 paused (INACTIVE)
 ├── GitHub secrets               ⚠ VZ-05 / VZ-08 none set (repo or environment)
 ├── .github/workflows/
@@ -153,7 +153,7 @@ infrastructure/
 
 | ID | Issue | Impact on users and the business | Priority | Needed from PO |
 |---|---|---|---|---|
-| VZ-01 | Apex `vizag.live` still parked at Hostinger | `www.vizag.live` is live (2 Oct); the bare domain still shows a parked page | ◐ Partly fixed | Point the apex at Vercel, or redirect it to `www`, in Hostinger DNS |
+| VZ-01 | Apex `vizag.live` still parked at Hostinger | Fixed 5 Oct: apex A record → 76.76.21.21; Vercel 308-redirects `vizag.live` to `www.vizag.live` with its own certificate | ✅ Fixed | None |
 | VZ-02 | Production builds were failing since 4 Aug | Fixed 2 Oct; AGMARKNET and Schools pages now live | ✅ Fixed | — |
 | VZ-03 | Beach safety, hospitals, phone numbers and blood stock were invented | Fixed 2 Oct: pages show "not available" until a real source exists | ✅ Fixed | Name real sources to bring the features back |
 | VZ-04 | Prices, AQI, traffic, potholes and closures were invented | Fixed 2 Oct: same treatment; homepage weather bar uses real data only | ✅ Fixed | Same decision |
@@ -176,12 +176,13 @@ infrastructure/
 | VZ-21 | Search engines were sent to a dead host | Fixed 5 Oct: robots.txt, sitemap, canonical and share metadata used bare vizag.live, which does not serve the site (VZ-01); now www.vizag.live | ✅ Fixed | Verify www.vizag.live in Google Search Console and submit the sitemap |
 | VZ-22 | Official disaster alerts not used; /notices showed an invented flood warning | Fixed 5 Oct: /notices (now "Official Alerts" in the menu) shows IMD, CWC and AP SDMA alerts for Visakhapatnam from NDMA SACHET, refreshed every 30 minutes, with issuer, area and an "until" time. Its fallback "Heavy Rain Warning: Gajuwaka Ward 65" and a fake "Post Notice" button are gone | ✅ Fixed | None. No Visakhapatnam alert was active on 5 Oct, so the page shows the empty state until IMD or the SDMA issues one |
 | VZ-23 | Plausible analytics wired but off | Cookieless analytics added 5 Oct; inactive until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set in Vercel | P3 | Create a Plausible account and add www.vizag.live |
+| VZ-24 | No way to earn from the site | Added 5 Oct, matching telangana.live: AdSense Auto ads (publisher shared with telangana; off on /sos, /notices, /hospitals, /pharmacy, /beach-safety, /tidal), `ads.txt`, a real `/privacy` page, `/advertise` with enquiries stored in `vizag.ad_enquiries` (public key may insert only), and "Your business here" house cards on the home page and /market-rates that become labelled Sponsored cards once a sponsor pays | ◐ Live; ads await approval | Add vizag.live in AdSense → Sites and request review; enable Web Analytics in the Vercel project |
 
 ### For the Business Analyst
 
 | ID | Layer | Files | Acceptance criteria | Effort |
 |---|---|---|---|---|
-| VZ-01 | Infra | Hostinger DNS | ◐ `www` returns 200 (done). Remaining: apex `vizag.live` returns 200 or 308 to `www` | S |
+| VZ-01 | Infra | Hostinger DNS, Vercel domains | ✅ Done: `www` returns 200; apex `vizag.live` returns 308 to `www` | S |
 | VZ-02 | Frontend | `tsconfig.json`, `app/page.tsx`, `components/CivicMap.tsx` | ✅ Done: ES2017 target; one shared `MapPoint` type; `tsc` 0 errors; production READY | S |
 | VZ-03 | Backend + Frontend | `coastal_agent.py`, `healthcare_agent.py`; `app/beach-safety`, `app/hospitals`, Beach/Healthcare widgets | ✅ Done: agents return nothing; pages use `DataUnavailable`; 7 backend tests | M |
 | VZ-04 | Backend + Frontend | `rates_scraper.py`, `environment_agent.py`; `app/aqi`, `app/traffic`, `HeroPulseBar`, AQI/LivePulse widgets | ✅ Done: same; `rates_scraper` writes nothing | M |
@@ -201,5 +202,6 @@ infrastructure/
 | VZ-21 | Frontend | `app/robots.ts`, `app/sitemap.ts`, `app/layout.tsx`, 4 pages | ✅ Done: tsc, lint, build pass | S |
 | VZ-22 | Backend | `core/sachet.py` (shared with telangana), `scripts/sachet_alerts.py`, `sachet_alerts.yml`, `lib/officialAlerts.ts`, `app/notices` | ✅ Done: static `public/data/alerts.json` (the backend is not hosted, VZ-08); tests `test_sachet.py`, `test_sachet_alerts.py`. Writing to vizag.alerts can follow once VZ-08 lands | M |
 | VZ-23 | Infra | Vercel env | Pageviews visible in Plausible | S |
+| VZ-24 | Frontend, DB | `lib/ads.ts`, `components/AdSenseScript.tsx`, `public/ads.txt`, `app/advertise`, `app/privacy`, `lib/adEnquiry.ts`, `components/SponsorSlot.tsx`, `lib/data/partners.ts`, migration `20261005_ad_enquiries.sql` | ✅ Code done: unit tests (`npm test`), tsc, lint, build pass; the public key can insert into `vizag.ad_enquiries` but not read it. Remaining: AdSense site approval | M |
 
 Effort: **S** under half a day · **M** one to two days · **L** more than two days.

@@ -41,6 +41,7 @@ export default function Footer() {
               <li><Link href="/jobs" className="hover:text-white transition-colors">Career Intelligence Hub</Link></li>
               <li><Link href="/tech-pulse" className="hover:text-white transition-colors">Tech &amp; AI Pulse</Link></li>
               <li><Link href="/schemes" className="hover:text-white transition-colors">Govt Schemes</Link></li>
+              <li><Link href="/advertise" className="hover:text-white transition-colors">Advertise with us</Link></li>
             </ul>
           </div>
 
@@ -62,9 +63,8 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Vizag.live. Not an official government website.</p>
           <div className="flex gap-4">
-            <Link href="/" className="hover:text-slate-300">Privacy Policy</Link>
-            <Link href="/" className="hover:text-slate-300">Terms of Service</Link>
-            <Link href="/" className="hover:text-slate-300">About</Link>
+            <Link href="/privacy" className="hover:text-slate-300">Privacy Policy</Link>
+            <Link href="/advertise" className="hover:text-slate-300">Advertise</Link>
           </div>
         </div>
       </div>
