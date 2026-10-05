@@ -22,8 +22,12 @@ import { ADSENSE_CLIENT } from "@/lib/ads";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Vizag.live 2.0 | Civic Intelligence Portal",
-  description: "Official hyper-local intelligence dashboard for Vizag citizens. Live updates on water, power, transport, and verified civic news.",
+  metadataBase: new URL("https://www.vizag.live"),
+  title: {
+    default: "Vizag.live | Visakhapatnam rates, alerts, news and civic services",
+    template: "%s | Vizag.live",
+  },
+  description: "Hyper-local dashboard for Visakhapatnam: gold, fuel and mandi prices, official weather and disaster alerts, local news, transport and civic services. Not an official government website.",
   manifest: "/manifest.json",
   other: { "google-adsense-account": ADSENSE_CLIENT },
   appleWebApp: {

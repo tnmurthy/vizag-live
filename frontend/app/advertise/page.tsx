@@ -7,7 +7,7 @@ import AdvertiseForm from './AdvertiseForm';
 // on request from the site's analytics.
 
 export const metadata: Metadata = {
-  title: 'Advertise on Vizag.live',
+  title: { absolute: 'Advertise on Vizag.live' },
   description: 'Reach Visakhapatnam residents who check Vizag.live for rates, weather, transport and local news. Sponsor a banner, sidebar card or area page.',
   alternates: { canonical: 'https://www.vizag.live/advertise' },
 };

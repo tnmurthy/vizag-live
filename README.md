@@ -177,6 +177,7 @@ infrastructure/
 | VZ-22 | Official disaster alerts not used; /notices showed an invented flood warning | Fixed 5 Oct: /notices (now "Official Alerts" in the menu) shows IMD, CWC and AP SDMA alerts for Visakhapatnam from NDMA SACHET, refreshed every 30 minutes, with issuer, area and an "until" time. Its fallback "Heavy Rain Warning: Gajuwaka Ward 65" and a fake "Post Notice" button are gone | ✅ Fixed | None. No Visakhapatnam alert was active on 5 Oct, so the page shows the empty state until IMD or the SDMA issues one |
 | VZ-23 | Plausible analytics wired but off | Cookieless analytics added 5 Oct; inactive until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set in Vercel | P3 | Create a Plausible account and add www.vizag.live |
 | VZ-24 | No way to earn from the site | Added 5 Oct, matching telangana.live: AdSense Auto ads (publisher shared with telangana; off on /sos, /notices, /hospitals, /pharmacy, /beach-safety, /tidal), `ads.txt`, a real `/privacy` page, `/advertise` with enquiries stored in `vizag.ad_enquiries` (public key may insert only), and "Your business here" house cards on the home page and /market-rates that become labelled Sponsored cards once a sponsor pays | ◐ Live; ads await approval | Add vizag.live in AdSense → Sites and request review; enable Web Analytics in the Vercel project |
+| VZ-25 | Every page had the same title in search results | Fixed 5 Oct: all 41 client pages shared "Vizag.live 2.0 \| Civic Intelligence Portal" and a description calling the site "official". Each now has its own title, description and canonical URL (e.g. "Gold, Fuel & Mandi Prices in Vizag \| Vizag.live") | ✅ Fixed | — |
 
 ### For the Business Analyst
 
@@ -203,5 +204,6 @@ infrastructure/
 | VZ-22 | Backend | `core/sachet.py` (shared with telangana), `scripts/sachet_alerts.py`, `sachet_alerts.yml`, `lib/officialAlerts.ts`, `app/notices` | ✅ Done: static `public/data/alerts.json` (the backend is not hosted, VZ-08); tests `test_sachet.py`, `test_sachet_alerts.py`. Writing to vizag.alerts can follow once VZ-08 lands | M |
 | VZ-23 | Infra | Vercel env | Pageviews visible in Plausible | S |
 | VZ-24 | Frontend, DB | `lib/ads.ts`, `components/AdSenseScript.tsx`, `public/ads.txt`, `app/advertise`, `app/privacy`, `lib/adEnquiry.ts`, `components/SponsorSlot.tsx`, `lib/data/partners.ts`, migration `20261005_ad_enquiries.sql` | ✅ Code done: unit tests (`npm test`), tsc, lint, build pass; the public key can insert into `vizag.ad_enquiries` but not read it. Remaining: AdSense site approval | M |
+| VZ-25 | Frontend | `lib/pageMeta.ts`, 41 route `layout.tsx` files, `app/layout.tsx` | ✅ Done: `tests/unit/pageMeta.test.ts` (every route has metadata; canonical per page; no "official" claim) | S |
 
 Effort: **S** under half a day · **M** one to two days · **L** more than two days.

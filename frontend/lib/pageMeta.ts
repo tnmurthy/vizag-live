@@ -1,0 +1,63 @@
+import type { Metadata } from 'next';
+
+// Title and description per route, so each page is listed in search under
+// its own name instead of the site-wide default. Descriptions say what the
+// page offers, without promising live data a page may not have.
+const PAGES = {
+  'ai-assistant': ['AI Assistant', 'Ask questions about Visakhapatnam civic services, schemes and local information.'],
+  aqi: ['Air Quality (AQI) in Visakhapatnam', 'Air quality readings for Visakhapatnam and what the AQI levels mean for your health.'],
+  'beach-safety': ['Beach Safety in Vizag', 'Safety guidance for RK Beach, Rushikonda and other Visakhapatnam beaches.'],
+  budget: ['GVMC Ward Budget', 'How Greater Visakhapatnam Municipal Corporation budgets are allocated across wards.'],
+  'bus-tracker': ['Vizag Bus Routes', 'APSRTC city bus routes and services in Visakhapatnam.'],
+  businesses: ['Local Businesses in Vizag', 'Directory of local businesses and services in Visakhapatnam.'],
+  certificates: ['Certificates in Visakhapatnam', 'How to apply for birth, death, caste, income and other certificates in Visakhapatnam.'],
+  councillors: ['GVMC Ward Councillors', 'Find your Greater Visakhapatnam ward councillor and their contact details.'],
+  court: ['Court Cases', 'Civic court cases and legal updates relevant to Visakhapatnam.'],
+  'fare-calculator': ['Auto & Cab Fare Calculator', 'Estimate auto-rickshaw and cab fares in Visakhapatnam.'],
+  farmers: ['Farmers Portal: Visakhapatnam', 'Mandi prices, schemes and farming resources for farmers in Visakhapatnam district.'],
+  hospitals: ['Hospitals in Visakhapatnam', 'Government and private hospitals in Visakhapatnam, with blood bank links.'],
+  jobs: ['Jobs in Visakhapatnam', 'Government and private job openings and career resources for Visakhapatnam.'],
+  'labour-rates': ['Minimum Wage Rates: Andhra Pradesh', 'Minimum daily wage rates for workers in Andhra Pradesh.'],
+  'market-rates': ['Gold, Fuel & Mandi Prices in Vizag', "Today's gold, silver, petrol, diesel and AGMARKNET mandi prices for Visakhapatnam, with source and date."],
+  news: ['Visakhapatnam News', 'Local civic news from Visakhapatnam, gathered from verified sources.'],
+  noc: ['Data Source Status', 'Health of the data feeds behind Vizag.live: what updated and when.'],
+  notices: ['Official Alerts for Visakhapatnam', 'IMD, CWC and AP SDMA disaster and weather alerts for Visakhapatnam from NDMA SACHET.'],
+  panchang: ["Today's Panchang: Visakhapatnam", 'Daily Telugu panchang for Visakhapatnam: tithi, nakshatra, sunrise and sunset.'],
+  participate: ['Petitions & Civic Action', 'Petitions and ways to take part in civic decisions in Visakhapatnam.'],
+  pharmacy: ['Pharmacy Finder', 'Find pharmacies in Visakhapatnam.'],
+  pollution: ['Pollution Watch: Visakhapatnam', 'Industrial and environmental pollution information for Visakhapatnam.'],
+  port: ['Visakhapatnam Port', 'Visakhapatnam Port information and maritime updates.'],
+  power: ['Power Supply in Visakhapatnam', 'APEPDCL power supply updates, tariffs and outage information for Visakhapatnam.'],
+  'property-tax': ['GVMC Property Tax', 'How to check and pay GVMC property tax in Visakhapatnam.'],
+  'public-works': ['Public Works', 'Public works and infrastructure projects in Visakhapatnam.'],
+  report: ['Report a Civic Issue', 'Report potholes, garbage, water and streetlight problems in Visakhapatnam.'],
+  representatives: ['Your Representatives', 'MLAs, MPs and corporators for Visakhapatnam constituencies.'],
+  rti: ['RTI Assistant', 'How to file a Right to Information request in Andhra Pradesh.'],
+  schemes: ['Government Schemes Finder', 'Central and Andhra Pradesh government schemes you may be eligible for.'],
+  schools: ['Schools in Visakhapatnam', 'Schools in Visakhapatnam district.'],
+  sos: ['Emergency Numbers: Visakhapatnam', 'Police, ambulance, fire, women and disaster helplines for Visakhapatnam.'],
+  tenders: ['GVMC & Government Tenders', 'Open government tenders in Visakhapatnam.'],
+  tidal: ['Tide Times: Visakhapatnam', 'High and low tide information for the Visakhapatnam coast.'],
+  tourism: ['Visakhapatnam Tourism', 'Places to visit in and around Vizag: beaches, Araku, Kailasagiri, Borra Caves and more.'],
+  traffic: ['Traffic & Roads: Vizag', 'Traffic and road information for Visakhapatnam.'],
+  transport: ['Vizag Transport', 'Buses, trains and transport options in Visakhapatnam.'],
+  volunteers: ['Volunteer in Vizag', 'Volunteer opportunities in Visakhapatnam.'],
+  water: ['Water Supply Schedule: Vizag', 'GVMC water supply timings and updates for Visakhapatnam.'],
+  'water-bill': ['GVMC Water Bill', 'How to check and pay your GVMC water bill.'],
+  'water-quality': ['Water Quality: Visakhapatnam', 'Drinking water quality information for Visakhapatnam.'],
+} as const satisfies Record<string, readonly [string, string]>;
+
+export type PageKey = keyof typeof PAGES;
+
+export function pageMeta(key: PageKey): Metadata {
+  const [title, description] = PAGES[key];
+  const url = `https://www.vizag.live/${key}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: `${title} | Vizag.live`, description, url },
+  };
+}
+
+export const PAGE_KEYS = Object.keys(PAGES) as PageKey[];

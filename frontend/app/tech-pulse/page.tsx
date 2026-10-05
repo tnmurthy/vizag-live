@@ -3,7 +3,7 @@ import { Cpu } from "lucide-react";
 import TechPulseFeedView from "@/components/TechPulseFeed";
 
 export const metadata: Metadata = {
-  title: "Tech & AI Pulse — Visakhapatnam | Vizag.live",
+  title: "Tech & AI Pulse — Visakhapatnam",
   description:
     "Sourced local news on AI scams and digital safety, government technology programmes, and tech jobs and skilling in Visakhapatnam and Andhra Pradesh.",
   alternates: { canonical: "https://www.vizag.live/tech-pulse" },

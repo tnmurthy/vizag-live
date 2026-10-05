@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Vizag.live',
+  title: 'Privacy Policy',
   description: 'What Vizag.live collects, why, and the third parties (Google Analytics, Google AdSense, Vercel) involved.',
   alternates: { canonical: 'https://www.vizag.live/privacy' },
 };
