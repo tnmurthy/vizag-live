@@ -174,6 +174,8 @@ infrastructure/
 | VZ-19 | Scraper sources are gone | APEPDCL outage pages and GVMC reservoirs return 404; `tender.ap.gov.in`, `rains.apsdma.ap.gov.in`, `planning.ap.gov.in` no longer resolve. Those pages stay empty | ◐ Partly fixed | 5 Oct: rainfall live from desweather.ap.gov.in (104 Vizag stations, IMD-category alerts; ingestion runs 09:00 and 21:00 IST). Still no source: power outages (APEPDCL), tenders (portal moved, session-based), GVMC reservoirs, MLA funds |
 | VZ-20 | Ingestion has no working API keys | The Gemini key in `backend/.env` is rejected; no data.gov.in key (`AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID`) exists | P0 | Create a Gemini key and a free data.gov.in key; add them as GitHub secrets |
 | VZ-21 | Search engines were sent to a dead host | Fixed 5 Oct: robots.txt, sitemap, canonical and share metadata used bare vizag.live, which does not serve the site (VZ-01); now www.vizag.live | ✅ Fixed | Verify www.vizag.live in Google Search Console and submit the sitemap |
+| VZ-22 | Official disaster alerts not used | NDMA's SACHET feed had 51 active Andhra Pradesh alerts on 5 Oct (titles in Telugu; CAP detail has English and areas). ForThePeople's MIT-licensed sachet.ts maps alerts to districts | P1 | Approve porting it; vizag has no other alert source |
+| VZ-23 | Plausible analytics wired but off | Cookieless analytics added 5 Oct; inactive until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set in Vercel | P3 | Create a Plausible account and add www.vizag.live |
 
 ### For the Business Analyst
 
@@ -197,5 +199,7 @@ infrastructure/
 | VZ-19 | Backend | `agents/power_scraper.py`, `tender_scraper.py`, `rainfall_scraper.py`, `gvmc_scraper.py`, `lad_fund_scraper.py` | ◐ Rainfall done (`tests/test_rainfall_scraper.py`); power, tenders, reservoirs, LAD remain | M–L |
 | VZ-20 | Infra | GitHub secrets `GEMINI_API_KEY`, `AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID` | A manual `pulse_ingestion` run shows News, Mandi and Schools as healthy on `/noc` | S |
 | VZ-21 | Frontend | `app/robots.ts`, `app/sitemap.ts`, `app/layout.tsx`, 4 pages | ✅ Done: tsc, lint, build pass | S |
+| VZ-22 | Backend | `agents/alerts_agent.py`, new SACHET reader | AP CAP alerts for Visakhapatnam stored in vizag.alerts with issuer, area and expiry | M |
+| VZ-23 | Infra | Vercel env | Pageviews visible in Plausible | S |
 
 Effort: **S** under half a day · **M** one to two days · **L** more than two days.
