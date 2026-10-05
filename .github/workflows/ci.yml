@@ -8,6 +8,7 @@
 name: CI
 
 on:
+  workflow_call:   # deploy.yml gates on it
   pull_request:
     branches: [main]
   push:
