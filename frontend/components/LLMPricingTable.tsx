@@ -122,6 +122,8 @@ export function LLMPricingTable() {
         return "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20";
       case "mistral":
         return "bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20";
+      case "meta":
+        return "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20";
       default:
         return "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20";
     }
@@ -142,13 +144,13 @@ export function LLMPricingTable() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
             <Sparkles size={12} className="animate-spin-slow" />
-            Live OpenRouter Intelligence & Cost Tracker
+            Live OpenRouter Intelligence &amp; Cost Tracker
           </div>
           <h2 className="text-xl md:text-2xl font-black tracking-tight">
             LLM Model Pricing &amp; Performance Benchmark
           </h2>
           <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Standardized cost benchmark for Google, Anthropic, OpenAI, DeepSeek, and Mistral frontier models.
+            Standardized cost benchmark for Google, Anthropic, OpenAI, DeepSeek, Mistral, and Meta frontier models.
             Compare real token economics and budget your local AI civic pipelines.
           </p>
         </div>
@@ -304,22 +306,25 @@ export function LLMPricingTable() {
           ))}
         </div>
 
-        {/* Search Input */}
-        <div className="relative min-w-[220px]">
-          <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+        {/* Search input */}
+        <div className="relative min-w-[240px]">
+          <Search
+            size={14}
+            className="absolute left-3.5 top-3 text-slate-400 dark:text-slate-500 pointer-events-none"
+          />
           <input
             type="text"
-            placeholder="Search model or lab..."
+            placeholder="Search model, lab, or ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-vizag-green"
+            className="w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-vizag-green shadow-sm"
           />
         </div>
       </div>
 
-      {/* Models Benchmark Grid / Table */}
-      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
-        {/* Mobile View: Cards */}
+      {/* Model Cards & Table Display */}
+      <div className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+        {/* Mobile View: High density Cards */}
         <div className="block lg:hidden divide-y divide-slate-100 dark:divide-white/5">
           {filteredModels.map((m) => {
             const monthlyCost = calculateCost(m);
@@ -327,7 +332,7 @@ export function LLMPricingTable() {
               <div key={m.id} className="p-4 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${getProviderColor(
                           m.provider
@@ -340,11 +345,14 @@ export function LLMPricingTable() {
                           {m.badge}
                         </span>
                       )}
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        {m.latencyTier || "Standard"}
+                      </span>
                     </div>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white mt-1">
+                    <h4 className="font-bold text-slate-900 dark:text-white mt-1 text-sm">
                       {m.name}
                     </h4>
-                    <p className="text-xs font-mono text-slate-400">{m.id}</p>
+                    <span className="text-[11px] font-mono text-slate-400">{m.id}</span>
                   </div>
 
                   <div className="text-right">
