@@ -1,0 +1,35 @@
+# Vizag.live - Full LLM & AI Ingestion Knowledge Base
+
+Vizag.live is an open civic technology and hyper-local intelligence platform for Visakhapatnam, Andhra Pradesh, India.
+Designed for citizens, municipal authorities, researchers, and AI agents.
+
+## Core Domain Capabilities
+
+### 1. Water Supply & Telemetry (/water)
+- Aggregates daily municipal water distribution times across all 98 GVMC wards.
+- Monitors levels in Tatipudi, Raiwada, Gosthani, Thatipudi, and Gambheeram reservoirs.
+- Alerts citizens regarding pipeline repairs, low pressure, and tanker deployment schedules.
+
+### 2. Power & Electric Grid Status (/power)
+- Real-time outage reporting for APEPDCL (Eastern Power Distribution Company of AP Ltd) divisions in Vizag.
+- Feeder breakdown notifications, 33/11kV substation maintenance schedules, and restoration ETAs.
+
+### 3. Beach & Marine Safety (/beach-safety)
+- Real-time surf conditions, wave height, high tide/low tide schedules for RK Beach, Rushikonda, Yarada, and Bheemili.
+- Rip current hazard indicators, safety flag classifications (Green, Yellow, Red), and operational lifeguard outpost locations.
+
+### 4. Air Quality & Environmental Telemetry (/aqi, /pollution)
+- Sensor data from CPCB (Central Pollution Control Board) and APPCB ambient air monitoring stations.
+- Tracks PM2.5, PM10, NO2, SO2, CO, and AQI category (Good, Satisfactory, Moderate, Poor, Very Poor, Severe).
+
+### 5. Civic Pulse & High Impact News (/news)
+- AI-classified local news feed scored by citizen urgency, municipal impact, and authenticity.
+- Covers civic disruption, road works, water supply, health advisories, and weather warnings.
+
+### 6. Public Transport & Corridors (/bus-tracker, /traffic, /port)
+- APSRTC city bus routes connecting RTC Complex, Maddilapalem, Gajuwaka, Pendurthi, and Vizag Steel Plant.
+- Visakhapatnam Port trust traffic, vessel schedules, and freight corridor updates.
+
+### 7. Governance, Civic Representation & Accountability (/councillors, /representatives, /budget)
+- Directory of 98 GVMC Ward Corporators, Mayor, Municipal Commissioner, MLAs, and Member of Parliament.
+- Civic grievance redressal (/report) tracking ward resolution rates and public infrastructure accountability.
