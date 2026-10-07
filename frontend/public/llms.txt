@@ -1,0 +1,29 @@
+# Vizag.live - Hyper-local Civic Intelligence Portal
+> Official hyper-local civic intelligence and real-time citizen portal for Visakhapatnam (Vizag), Andhra Pradesh, India. Live updates on water schedules, power outages, public transport, beach safety, market prices, local jobs, and verified civic news.
+
+## Key Civics & Real-time Services
+- [Civic Pulse News](/news): AI-classified high-impact civic updates and verified city news
+- [Water Supply Schedule](/water): Hyper-local tap water release schedules and reservoir telemetry
+- [Power Outage Tracker](/power): Planned maintenance and power supply incident tracking
+- [Beach & Marine Safety](/beach-safety): Flag warnings, rip current telemetry, and lifeguard stations across Vizag beaches
+- [Market Rates & Mandi Prices](/market-rates): Daily local market commodity, wholesale, and retail prices
+- [AP Welfare Schemes](/schemes): Navaratnalu and state/central government welfare eligibility
+- [Local Jobs Board](/jobs): Municipal, private, industrial, and tech job openings in Vizag
+- [Air Quality Index (AQI)](/aqi): Live pollution telemetry from ambient monitoring stations in Vizag
+- [City Bus Tracker](/bus-tracker): APSRTC bus timings, routes, and corridor statuses
+- [Hospitals & Healthcare](/hospitals): Government and empanelled Aarogyasri hospitals and bed availability
+- [Panchang & Muhurtham](/panchang): Traditional Telugu astronomical calendar and timings
+- [Grievance Reporting](/report): Municipal grievance filing and community resolution tracker
+
+## Civic Administration & Ward Services
+- [GVMC Councillors & Corporators](/councillors): Ward-wise elected corporators and contacts
+- [Elected Representatives](/representatives): Vizag MP, MLAs, and administrative leadership
+- [Property Tax Calculator](/property-tax): GVMC municipal property tax estimates and payment links
+- [MeeSeva & Citizen Certificates](/certificates): Caste, income, birth, death certificate procedures
+- [Public Works & Tenders](/tenders): Active GVMC infrastructure tenders and ward contracts
+- [RTI Portal Guide](/rti): Right to Information filing steps for municipal departments
+
+## Technical & Machine Ingestion Endpoints
+- [Sitemap](/sitemap.xml): Full XML sitemap of all 45+ civic routes
+- [Robots Directives](/robots.txt): Crawler and AI agent ingestion permissions
+- [Full LLM Index](/llms-full.txt): Comprehensive semantic index for LLM reasoning engines
