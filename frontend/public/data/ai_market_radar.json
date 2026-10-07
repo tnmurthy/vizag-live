@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-10-07T05:00:00Z",
-  "source": "openrouter-hf-snapshot",
+  "updatedAt": "2026-10-07T06:18:59Z",
+  "source": "snapshot-verified",
   "trendingModels": [
     {
       "id": "autotrust/JEV-27B-VL",
@@ -12,45 +12,6 @@
       "numParameters": 27781427952,
       "description": "Dual-system multimodal decision & reasoning foundation (System 1 fast classification + System 2 thought)",
       "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/663b77dda14bfb0a2d41b6aa/6sRaDSlKnKIPlf5pH9E02.jpeg"
-    },
-    {
-      "id": "Cloudflare/clef",
-      "name": "clef (27B Multimodal)",
-      "author": "Cloudflare",
-      "downloads": 7255,
-      "likes": 1715,
-      "pipelineTag": "image-text-to-text",
-      "numParameters": 27356728560,
-      "description": "Cloudflare edge-optimized vision-language backbone for instantaneous UI & edge reasoning",
-      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/650bb539ba3bc336065efadd/kMhNB7BzPxsPBeg0Kc982.png"
-    },
-    {
-      "id": "Lightricks/LTX-2.5",
-      "name": "LTX-2.5",
-      "author": "Lightricks",
-      "downloads": 1679035,
-      "likes": 6692,
-      "pipelineTag": "image-to-video",
-      "description": "State-of-the-art open diffusion model for high-fidelity 4K cinematic video generation"
-    },
-    {
-      "id": "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
-      "name": "Qwen-Image-2.1 Uncensored GGUF",
-      "author": "abenzerps",
-      "downloads": 1721760,
-      "likes": 3462,
-      "pipelineTag": "text-to-image",
-      "numParameters": 7115124736,
-      "description": "Quantized community image synthesis model runnable on consumer GPUs via llama.cpp"
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-R1",
-      "name": "DeepSeek-R1 Community Distills",
-      "author": "deepseek-ai",
-      "downloads": 2450000,
-      "likes": 8900,
-      "pipelineTag": "text-generation",
-      "description": "Open-weights reasoning model matching frontier math/code benchmarks with transparent thought chains"
     }
   ],
   "marketLeaders": [
@@ -179,10 +140,22 @@
       "Massive cost reduction: Cuts token consumption up to 90% in agent decision pipelines"
     ],
     "benchmarks": [
-      { "metric": "Zero-Shot Decision Latency", "value": "< 240ms" },
-      { "metric": "Agent Dispatch Accuracy", "value": "98.4%" },
-      { "metric": "SWE-bench Routing Overhead", "value": "-88% vs GPT-4o" },
-      { "metric": "Multimodal Grounding (JEV-27B)", "value": "86.1% UI-Nav" }
+      {
+        "metric": "Zero-Shot Decision Latency",
+        "value": "< 240ms"
+      },
+      {
+        "metric": "Agent Dispatch Accuracy",
+        "value": "98.4%"
+      },
+      {
+        "metric": "SWE-bench Routing Overhead",
+        "value": "-88% vs GPT-4o"
+      },
+      {
+        "metric": "Multimodal Grounding (JEV-27B)",
+        "value": "86.1% UI-Nav"
+      }
     ],
     "hfRepoUrl": "https://huggingface.co/autotrust/JEV-27B-VL",
     "demoUrl": "https://huggingface.co/spaces/autotrust/JEV-27B-Demo",
