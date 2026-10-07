@@ -1,7 +1,7 @@
 {
   "region": "vizag",
   "regionName": "Visakhapatnam",
-  "generatedAt": "2026-10-07T06:18:44Z",
+  "generatedAt": "2026-10-07T13:43:44Z",
   "maxAgeDays": 14,
   "categories": {
     "safety": [
@@ -45,16 +45,6 @@
         "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVzlrdVpfYzFGanlFWGZ5dWRQelNtZGhCX0p2dkcyTDZfTXV2aE4wNlhIdlpfVExJc29hWmh6eDd5ZmFwcE5pU1VDT185WVZ6dmlQRV90WlBfRi1YT0psb2REZG51dVlQMXF6N2duTkoyYm5uU1ZnbFJ5VG4yTWw2OGVtQXhFZjhqQ0JaUFBoUnRNSHFydjdwVkhzWWRFaEFkZ2NrSUswdHZSN2ZYQXdGTEl6aw?oc=5",
         "publishedAt": "2026-10-06T22:25:25Z",
         "time": "7 Oct, 3:55 AM IST",
-        "method": "typesafe"
-      },
-      {
-        "id": "tp-17fb9e5d77a2",
-        "category": "govt",
-        "title": "Chandrababu Naidu On AP’s Investment, Quantum Valley, Jobs",
-        "source": "Business Today",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObm5XWFJDRHpOTFI2VW44ZGpGTFhaUWRiSjBzMlpCdFdMQmFIODJCSkJKbnBxSjdNd0JhUVV3WXUxR3BUZnlKMTItSjUtbnVnNDZ5aHFRUkV1d1pya01YY2p4ZDN2a0tJZW9EOVBzVjVaWHVTbEd6RXdIUnM2aTktZ0JLUlkySHZNWG11WURGMDFLUXEzSTZJbVNyZmlyWENySFlpQUhWRGNMZDhGcU9HZTk3TDc1VHR5SklWcnh0c1AzMG1GWVlJ0gHHAUFVX3lxTE5ubldYUkNEek5MUjZVbjhkakZMWFpRZGJKMHMyWkJ0V0xCYUg4MkJKQkpucHFKN013QmFRVXdZdTFHcFRmeUoxMi1KNS1udWc0NnlocVFSRXV3WnJrTVhjanhkM3ZrS0llb0Q5UHNWNVpYdVNsR3pFd0hSczZpOS1nQktSWTJIdk1YbXVZREYwMUtRcTNJNkltU3JmaXJYQ3JIWWlBSFZEY0xkOEZxT0dlOTdMNzVUdHlKSVZyeHRzUDMwbUZZWUk?oc=5",
-        "publishedAt": "2026-10-06T07:25:53Z",
-        "time": "6 Oct, 12:55 PM IST",
         "method": "typesafe"
       },
       {
@@ -107,16 +97,6 @@
         "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObG41Xzg2YmJNa3BKenhreTZscW1nbnRPOVpDV3ljbldad3NaNW5QWEtURl9TdWRRWDlUWXNzbUZSRHdoaXY0WVZ4dlhpTDRtMXFlVVFodkVvbFpuU0xURkYzc2JlMGhKU1ZhMENhS2lpSlZOY1ZQYzRFLWtfTWNTMF93ZWFVekh1emlUag?oc=5",
         "publishedAt": "2026-10-05T10:48:03Z",
         "time": "5 Oct, 4:18 PM IST",
-        "method": "typesafe"
-      },
-      {
-        "id": "tp-672aa6a095e6",
-        "category": "jobs",
-        "title": "Andhra Pradesh To Align Education And Skills With Industry Needs To Create 20 Lakh Jobs",
-        "source": "BW Education",
-        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNQnNvbFpPblRjS1FBejlwQnFmZlRTSGhGSExLY21IZDhlOWVMakxOOWRkTTNVdlhFdWphWkZTWlhBczFwVmFucDZqTWVSU19YQXZ6T0c5MVB4QWhSYXBHRngxY0hGNmxGcmtUQ1VhSGlWTnVsM3RTdDg0b1dOMWxvMTVIN3U1QjNuV1pxWG9ZeFozY3VGMlJOdEVoemx6d2JPUE10REcxU21LcERvSkZjY0lkOE13TXcwck9neWVoVVRqNzBqTml6Y2d3?oc=5",
-        "publishedAt": "2026-10-01T07:21:33Z",
-        "time": "1 Oct, 12:51 PM IST",
         "method": "typesafe"
       }
     ]
