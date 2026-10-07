@@ -1,9 +1,10 @@
 # ---------------------------------------------------------------------------
-# Tech & AI Pulse — refreshes frontend/public/data/tech_pulse.json and llm_pricing.json
+# Tech & AI Pulse — refreshes frontend/public/data/tech_pulse.json, llm_pricing.json & ai_market_radar.json
 #
 # backend/scripts/tech_pulse.py is shared byte for byte with telangana.live.
 # It writes only when the stories changed, so a quiet run commits nothing.
 # backend/scripts/sync_llm_pricing.py fetches live LLM rates from OpenRouter.
+# backend/scripts/sync_ai_pulse_news.py fetches trending models from Hugging Face & radar updates.
 # The push to main is what deploys: Vercel builds production from main.
 # ---------------------------------------------------------------------------
 
@@ -44,15 +45,18 @@ jobs:
       - name: Refresh LLM pricing snapshot
         run: python backend/scripts/sync_llm_pricing.py
 
+      - name: Refresh AI Market Radar snapshot
+        run: python backend/scripts/sync_ai_pulse_news.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/public/data/tech_pulse.json frontend/public/data/llm_pricing.json
+          git add frontend/public/data/tech_pulse.json frontend/public/data/llm_pricing.json frontend/public/data/ai_market_radar.json
           if git diff --staged --quiet; then
-            echo "No change to the feed or pricing."
+            echo "No change to the feed, pricing or market radar."
             exit 0
           fi
-          git commit -m "chore: update tech pulse feed and llm pricing [automated]"
+          git commit -m "chore: update tech pulse feed, llm pricing and ai market radar [automated]"
           git pull --rebase origin main
           git push origin main
