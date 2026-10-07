@@ -3,11 +3,14 @@ sync_llm_pricing.py: Automated LLM Model Pricing & Cost Benchmark snapshot gener
 
 Fetches the latest model pricing from OpenRouter API (https://openrouter.ai/api/v1/models)
 and updates frontend/public/data/llm_pricing.json.
-Used standalone and also called during CI/CD or the periodic Tech Pulse GitHub Action.
+Dynamically discovers and scores the newest, frontier, and most popular models across
+major AI labs (Google, Anthropic, OpenAI, DeepSeek, Mistral, Meta) while maintaining
+guaranteed representation for baseline frontier models.
 """
 import json
 import logging
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -22,8 +25,8 @@ _REPO_ROOT = os.path.dirname(_BACKEND_DIR)
 DEFAULT_OUT = os.path.join(_REPO_ROOT, "frontend", "public", "data", "llm_pricing.json")
 OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models"
 
-# Target top models to track across major labs
-TARGET_MODELS = {
+# Frontier baseline models across all major AI labs (guaranteed fallback + baseline specs)
+BASELINE_MODELS = {
     # Google
     "google/gemini-2.0-flash-lite-001": {
         "name": "Gemini 2.0 Flash-Lite",
@@ -40,57 +43,48 @@ TARGET_MODELS = {
     "google/gemini-2.0-flash-001": {
         "name": "Gemini 2.0 Flash",
         "provider": "Google",
-        "category": "balanced",
+        "category": "economy",
         "latencyTier": "Fast",
         "badge": "Popular",
         "isPopular": True,
         "defaultInput": 0.10,
         "defaultOutput": 0.40,
         "defaultContext": 1048576,
-        "description": "Google workhorse model with native multimodal capabilities and 1M token context."
+        "description": "Google frontier workhorse model with native multimodal capabilities and 1M token context."
     },
-    "google/gemini-pro-1.5": {
-        "name": "Gemini 1.5 Pro",
+    "google/gemini-2.0-pro-exp-02-05": {
+        "name": "Gemini 2.0 Pro Exp",
         "provider": "Google",
         "category": "balanced",
-        "latencyTier": "Standard",
+        "latencyTier": "Fast",
+        "badge": "Top Google",
         "defaultInput": 1.25,
         "defaultOutput": 5.00,
-        "defaultContext": 2097152,
-        "description": "Deep multimodal understanding with industry-leading 2M token context window."
+        "defaultContext": 2000000,
+        "description": "Google experimental frontier model with massive context window and superior coding & agent capabilities."
     },
     # Anthropic
     "anthropic/claude-3.5-haiku": {
         "name": "Claude 3.5 Haiku",
         "provider": "Anthropic",
-        "category": "economy",
+        "category": "balanced",
         "latencyTier": "Ultra-Fast",
         "defaultInput": 0.80,
         "defaultOutput": 4.00,
         "defaultContext": 200000,
         "description": "Anthropic fast compact model with blazing speed and strong coding/tool performance."
     },
-    "anthropic/claude-3.5-sonnet": {
-        "name": "Claude 3.5 Sonnet",
+    "anthropic/claude-3.7-sonnet": {
+        "name": "Claude 3.7 Sonnet",
         "provider": "Anthropic",
-        "category": "balanced",
+        "category": "reasoning",
         "latencyTier": "Fast",
         "badge": "Top Coder",
         "isPopular": True,
         "defaultInput": 3.00,
         "defaultOutput": 15.00,
         "defaultContext": 200000,
-        "description": "Frontier benchmark model for coding, nuanced reasoning, and architectural tasks."
-    },
-    "anthropic/claude-3-opus": {
-        "name": "Claude 3 Opus",
-        "provider": "Anthropic",
-        "category": "reasoning",
-        "latencyTier": "Standard",
-        "defaultInput": 15.00,
-        "defaultOutput": 75.00,
-        "defaultContext": 200000,
-        "description": "Heavyweight reasoning model designed for open-ended complex synthesis."
+        "description": "Frontier hybrid reasoning and coding model from Anthropic with instantaneous or thinking-step answers."
     },
     # OpenAI
     "openai/gpt-4o-mini": {
@@ -128,6 +122,18 @@ TARGET_MODELS = {
         "defaultContext": 200000,
         "description": "Cost-effective STEM and logic reasoning model with thinking capabilities."
     },
+    "openai/o1": {
+        "name": "o1",
+        "provider": "OpenAI",
+        "category": "reasoning",
+        "latencyTier": "Deep Reasoning",
+        "badge": "Frontier Reasoning",
+        "isPopular": True,
+        "defaultInput": 15.00,
+        "defaultOutput": 60.00,
+        "defaultContext": 200000,
+        "description": "OpenAI flagship deep reasoning foundation model trained with large-scale reinforcement learning."
+    },
     # DeepSeek
     "deepseek/deepseek-chat": {
         "name": "DeepSeek V3",
@@ -153,76 +159,267 @@ TARGET_MODELS = {
         "defaultContext": 64000,
         "description": "Open-weights reinforcement learning reasoning model rivaling top proprietary labs."
     },
-    # Mistral
-    "mistralai/mistral-large": {
-        "name": "Mistral Large",
+    # Mistral & Meta
+    "mistralai/mistral-large-2411": {
+        "name": "Mistral Large 2411",
         "provider": "Mistral",
         "category": "balanced",
         "latencyTier": "Fast",
+        "badge": "Multilingual",
         "defaultInput": 2.00,
         "defaultOutput": 6.00,
         "defaultContext": 128000,
-        "description": "European frontier weights model with high multilingual and reasoning proficiency."
+        "description": "European flagship weights model with high multilingual proficiency and tool calling."
+    },
+    "meta-llama/llama-3.3-70b-instruct": {
+        "name": "Llama 3.3 70B Instruct",
+        "provider": "Meta",
+        "category": "economy",
+        "latencyTier": "Fast",
+        "badge": "Open Source",
+        "isPopular": True,
+        "defaultInput": 0.10,
+        "defaultOutput": 0.32,
+        "defaultContext": 131072,
+        "description": "State-of-the-art open-weights 70B model matching previous-gen 405B capabilities at low cost."
     },
 }
+
+# Provider recognition mappings
+PROVIDER_PATTERNS = [
+    (r"^(google|gemini)/", "Google"),
+    (r"^(anthropic|claude)/", "Anthropic"),
+    (r"^(openai|o1|o3|gpt)/", "OpenAI"),
+    (r"^(deepseek)/", "DeepSeek"),
+    (r"^(mistral|mistralai)/", "Mistral"),
+    (r"^(meta-llama|meta)/", "Meta"),
+]
+
+# Patterns to filter out non-chat, raw base weights, or auxiliary embeddings
+EXCLUDE_ID_PATTERNS = [
+    r":free$", r":nitro$", r":exact$", r":extended$", r":online$",
+    r"-base$", r"-base-", r"-embedding", r"embed", r"whisper",
+    r"rerank", r"moderation", r"tts", r"stt", r"guard",
+    r"clip", r"vl-base", r"router", r"adapter"
+]
+
+FRONTIER_SERIES_KEYWORDS = [
+    "claude-3.7-sonnet", "claude-3-7-sonnet", "claude-3.5-sonnet", "claude-3.5-haiku",
+    "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-2.0-pro", "gemini-2.5-pro",
+    "gpt-4.5", "gpt-4o", "gpt-4o-mini", "o3-mini", "o1", "o1-mini", "o1-preview",
+    "deepseek-r1", "deepseek-chat", "deepseek-v3",
+    "mistral-large-2411", "mistral-large", "mistral-small",
+    "llama-3.3-70b", "llama-3.3-70b-instruct", "llama-3.1-405b", "llama-3.1-70b"
+]
+
+
+def detect_provider(model_id: str) -> str:
+    for pat, prov in PROVIDER_PATTERNS:
+        if re.search(pat, model_id, re.IGNORECASE):
+            return prov
+    prefix = model_id.split("/")[0] if "/" in model_id else "Other"
+    return prefix.capitalize()
+
+
+def compute_category(input_price: float, model_id: str, name: str, reasoning_meta: dict | None = None) -> str:
+    """
+    Computes category automatically:
+    - 'reasoning' if model has reasoning capabilities or input >= $4/M or 'r1'/'o1'/'o3' in name
+    - 'economy' if input <= $0.80/M
+    - 'balanced' for standard workhorses ($0.80 - $3.50/M)
+    """
+    combined = f"{model_id} {name}".lower()
+    has_reasoning = bool(reasoning_meta and (reasoning_meta.get("mandatory") or reasoning_meta.get("default_enabled")))
+    has_reasoning_kw = any(k in combined for k in ["-r1", "/r1", "deepseek-r1", "/o1", "/o3", "o1-", "o3-", "reasoning", "thinking"])
+
+    if has_reasoning or has_reasoning_kw or input_price >= 4.0:
+        return "reasoning"
+    if input_price <= 0.80:
+        return "economy"
+    return "balanced"
+
+
+def compute_latency_tier(context_window: int, category: str, input_price: float, model_id: str) -> str:
+    """
+    Computes latency tier automatically based on context, category, price, and model name.
+    """
+    combined = model_id.lower()
+    if category == "reasoning" or "o1" in combined or "o3" in combined or "r1" in combined:
+        return "Deep Reasoning"
+    if "flash-lite" in combined or "haiku" in combined or "mini" in combined or input_price <= 0.15:
+        return "Ultra-Fast"
+    if "flash" in combined or input_price <= 2.50 or context_window <= 131072:
+        return "Fast"
+    return "Standard"
+
+
+def is_valid_frontier_model(model_obj: dict) -> bool:
+    """Filter out defunct/raw base weights (ensure instruct/chat/reasoning endpoints)."""
+    model_id = model_obj.get("id", "")
+    if not model_id or "/" not in model_id:
+        return False
+
+    for pat in EXCLUDE_ID_PATTERNS:
+        if re.search(pat, model_id, re.IGNORECASE):
+            return False
+
+    arch = model_obj.get("architecture") or {}
+    instruct_type = arch.get("instruct_type")
+    # If explicitly base model with no instruct, exclude
+    if instruct_type == "none":
+        return False
+
+    pricing = model_obj.get("pricing") or {}
+    try:
+        prompt_val = float(pricing.get("prompt", -1))
+        # Exclude placeholder or negative pricing models
+        if prompt_val < 0:
+            return False
+    except (ValueError, TypeError):
+        return False
+
+    return True
+
+
+def score_model_relevance(model_obj: dict) -> float:
+    """Calculates relevance score based on frontier keyword matching, creation recency, and provider."""
+    model_id = model_obj.get("id", "").lower()
+    score = 0.0
+
+    # Keyword priority
+    for kw in FRONTIER_SERIES_KEYWORDS:
+        if kw in model_id:
+            score += 100.0
+            break
+
+    # Major provider priority
+    provider = detect_provider(model_id)
+    if provider in ["Google", "Anthropic", "OpenAI", "DeepSeek", "Mistral", "Meta"]:
+        score += 50.0
+
+    # Recency boost
+    created = model_obj.get("created") or 0
+    if created > 0:
+        # 1 point per 30 days of timestamp
+        score += min(50.0, created / 1000000.0)
+
+    return score
 
 
 def fetch_openrouter_models() -> dict:
     """Fetch live catalog from OpenRouter with headers and timeout."""
     req = urllib.request.Request(
         OPENROUTER_MODELS_URL,
-        headers={"User-Agent": "VizagLiveTechPulse/1.0", "Accept": "application/json"}
+        headers={"User-Agent": "VizagLiveTechPulse/2.0", "Accept": "application/json"}
     )
-    with urllib.request.urlopen(req, timeout=10) as resp:
+    with urllib.request.urlopen(req, timeout=12) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def parse_model_item(model_id: str, live_item: dict | None, baseline_meta: dict | None) -> dict:
+    live_pricing = (live_item or {}).get("pricing", {})
+    prompt_str = live_pricing.get("prompt")
+    completion_str = live_pricing.get("completion")
+
+    default_input = baseline_meta.get("defaultInput", 0.0) if baseline_meta else 0.0
+    default_output = baseline_meta.get("defaultOutput", 0.0) if baseline_meta else 0.0
+    default_context = baseline_meta.get("defaultContext", 128000) if baseline_meta else 128000
+
+    try:
+        p_val = float(prompt_str) if prompt_str is not None else -1.0
+        input_price = round(p_val * 1_000_000, 4) if p_val >= 0 else default_input
+    except (ValueError, TypeError):
+        input_price = default_input
+
+    try:
+        c_val = float(completion_str) if completion_str is not None else -1.0
+        output_price = round(c_val * 1_000_000, 4) if c_val >= 0 else default_output
+    except (ValueError, TypeError):
+        output_price = default_output
+
+    context_window = (live_item or {}).get("context_length") or default_context
+
+    provider = baseline_meta.get("provider") if baseline_meta else detect_provider(model_id)
+    raw_name = (live_item or {}).get("name") or (baseline_meta.get("name") if baseline_meta else model_id.split("/")[-1])
+    # Clean provider prefix in name e.g. "Google: Gemini 2.0 Flash" -> "Gemini 2.0 Flash"
+    clean_name = re.sub(rf"^{provider}:\s*", "", raw_name, flags=re.IGNORECASE) if raw_name else model_id
+
+    reasoning_meta = (live_item or {}).get("reasoning")
+    category = baseline_meta.get("category") if baseline_meta else compute_category(input_price, model_id, clean_name, reasoning_meta)
+    latency_tier = baseline_meta.get("latencyTier") if baseline_meta else compute_latency_tier(context_window, category, input_price, model_id)
+
+    description = baseline_meta.get("description") if baseline_meta else ((live_item or {}).get("description") or "")
+    if description:
+        description = description.split("\n")[0][:180]
+
+    item = {
+        "id": model_id,
+        "name": clean_name,
+        "provider": provider,
+        "category": category,
+        "inputPricePerM": input_price,
+        "outputPricePerM": output_price,
+        "contextWindow": context_window,
+        "description": description,
+        "latencyTier": latency_tier,
+    }
+
+    if baseline_meta and baseline_meta.get("badge"):
+        item["badge"] = baseline_meta["badge"]
+    elif "claude-3.7" in model_id:
+        item["badge"] = "Hybrid Thinking"
+    elif "r1" in model_id:
+        item["badge"] = "Open Reasoning"
+
+    if baseline_meta and baseline_meta.get("isPopular"):
+        item["isPopular"] = True
+    elif any(k in model_id for k in ["flash-001", "gpt-4o", "sonnet", "chat"]):
+        item["isPopular"] = True
+
+    return item
 
 
 def build_pricing_snapshot(live_data: dict | None = None) -> dict:
     live_map = {}
+    valid_live_models = []
+
     if live_data and "data" in live_data:
         for m in live_data["data"]:
-            if "id" in m:
+            if isinstance(m, dict) and "id" in m:
                 live_map[m["id"]] = m
+                if is_valid_frontier_model(m):
+                    valid_live_models.append(m)
 
     models_list = []
-    for model_id, meta in TARGET_MODELS.items():
-        live_m = live_map.get(model_id, {})
-        pricing = live_m.get("pricing", {})
+    included_ids = set()
 
-        prompt_str = pricing.get("prompt")
-        completion_str = pricing.get("completion")
-
-        try:
-            prompt_val = float(prompt_str) if prompt_str is not None else -1
-            input_price = round(prompt_val * 1_000_000, 4) if prompt_val > 0 else meta["defaultInput"]
-        except (ValueError, TypeError):
-            input_price = meta["defaultInput"]
-
-        try:
-            comp_val = float(completion_str) if completion_str is not None else -1
-            output_price = round(comp_val * 1_000_000, 4) if comp_val > 0 else meta["defaultOutput"]
-        except (ValueError, TypeError):
-            output_price = meta["defaultOutput"]
-
-        context_window = live_m.get("context_length") or meta["defaultContext"]
-
-        item = {
-            "id": model_id,
-            "name": meta["name"],
-            "provider": meta["provider"],
-            "category": meta["category"],
-            "inputPricePerM": input_price,
-            "outputPricePerM": output_price,
-            "contextWindow": context_window,
-            "description": meta.get("description", ""),
-            "latencyTier": meta.get("latencyTier", "Standard"),
-        }
-        if meta.get("badge"):
-            item["badge"] = meta["badge"]
-        if meta.get("isPopular"):
-            item["isPopular"] = True
-
+    # Step 1: Always include all baseline frontier releases
+    for model_id, meta in BASELINE_MODELS.items():
+        live_m = live_map.get(model_id)
+        item = parse_model_item(model_id, live_m, meta)
         models_list.append(item)
+        included_ids.add(model_id)
+
+    # Step 2: Dynamically discover and rank newer models added to OpenRouter
+    if valid_live_models:
+        # Score and sort models
+        scored = []
+        for m in valid_live_models:
+            mid = m["id"]
+            if mid in included_ids:
+                continue
+            score = score_model_relevance(m)
+            if score >= 50.0:  # Relevant model from recognized lab or frontier keyword
+                scored.append((score, m.get("created", 0), m))
+
+        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+
+        # Allow top dynamic additions (e.g. up to 10 newest frontier releases)
+        for _, _, m in scored[:8]:
+            mid = m["id"]
+            item = parse_model_item(mid, m, None)
+            models_list.append(item)
+            included_ids.add(mid)
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {
