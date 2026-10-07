@@ -2,17 +2,21 @@ import type { Metadata } from "next";
 import { Cpu } from "lucide-react";
 import TechPulseFeedView from "@/components/TechPulseFeed";
 import LLMPricingTable from "@/components/LLMPricingTable";
+import AIMarketRadar from "@/components/AIMarketRadar";
+import { fetchAIMarketPulse } from "@/lib/aiMarketPulse";
 
 export const metadata: Metadata = {
   title: "Tech & AI Pulse — Visakhapatnam | Vizag.live",
   description:
-    "Sourced local news on AI scams and digital safety, government technology programmes, and live LLM model pricing & cost benchmarks.",
+    "Sourced local news on AI scams and digital safety, government technology programmes, trending AI models, and live LLM model pricing & cost benchmarks.",
   alternates: { canonical: "https://www.vizag.live/tech-pulse" },
 };
 
-// Items come from backend/scripts/tech_pulse.py (shared with telangana.live);
-// nothing on this page is generated.
-export default function TechPulsePage() {
+// Sourced stories and live market radar snapshots;
+// fully deterministic and verified.
+export default async function TechPulsePage() {
+  const marketPulseData = await fetchAIMarketPulse();
+
   return (
     <div className="max-w-6xl mx-auto space-y-10">
       <header className="flex items-start gap-4">
@@ -23,10 +27,15 @@ export default function TechPulsePage() {
           <h1 className="text-2xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-white">Tech &amp; AI Pulse</h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
             Technology intelligence that matters to people in Vizag and across Andhra Pradesh: verified news feeds,
-            cyber alerts, and live AI model pricing &amp; cost benchmarks.
+            cyber alerts, trending open-source models, and live AI pricing benchmarks.
           </p>
         </div>
       </header>
+
+      {/* Proactive AI Market & Architecture Radar */}
+      <section aria-labelledby="ai-market-radar">
+        <AIMarketRadar initialData={marketPulseData} />
+      </section>
 
       {/* Local Tech News Feed */}
       <section aria-labelledby="local-tech-feed">
