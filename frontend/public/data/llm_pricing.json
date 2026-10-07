@@ -1,0 +1,153 @@
+{
+  "updatedAt": "2026-10-07T05:00:00Z",
+  "source": "openrouter-cached",
+  "models": [
+    {
+      "id": "google/gemini-2.0-flash-lite-001",
+      "name": "Gemini 2.0 Flash-Lite",
+      "provider": "Google",
+      "category": "economy",
+      "inputPricePerM": 0.075,
+      "outputPricePerM": 0.30,
+      "contextWindow": 1048576,
+      "description": "Ultra-low latency, high-efficiency model built for high-frequency civic & agent workloads.",
+      "latencyTier": "Ultra-Fast",
+      "badge": "Lowest Cost",
+      "isPopular": true
+    },
+    {
+      "id": "google/gemini-2.0-flash-001",
+      "name": "Gemini 2.0 Flash",
+      "provider": "Google",
+      "category": "balanced",
+      "inputPricePerM": 0.10,
+      "outputPricePerM": 0.40,
+      "contextWindow": 1048576,
+      "description": "Google workhorse model with native multimodal capabilities and 1M token context.",
+      "latencyTier": "Fast",
+      "badge": "Popular",
+      "isPopular": true
+    },
+    {
+      "id": "google/gemini-pro-1.5",
+      "name": "Gemini 1.5 Pro",
+      "provider": "Google",
+      "category": "balanced",
+      "inputPricePerM": 1.25,
+      "outputPricePerM": 5.00,
+      "contextWindow": 2097152,
+      "description": "Deep multimodal understanding with industry-leading 2M token context window.",
+      "latencyTier": "Standard"
+    },
+    {
+      "id": "anthropic/claude-3.5-haiku",
+      "name": "Claude 3.5 Haiku",
+      "provider": "Anthropic",
+      "category": "economy",
+      "inputPricePerM": 0.80,
+      "outputPricePerM": 4.00,
+      "contextWindow": 200000,
+      "description": "Anthropic fast compact model with blazing speed and strong coding/tool performance.",
+      "latencyTier": "Ultra-Fast"
+    },
+    {
+      "id": "anthropic/claude-3.5-sonnet",
+      "name": "Claude 3.5 Sonnet",
+      "provider": "Anthropic",
+      "category": "balanced",
+      "inputPricePerM": 3.00,
+      "outputPricePerM": 15.00,
+      "contextWindow": 200000,
+      "description": "Frontier benchmark model for coding, nuanced reasoning, and architectural tasks.",
+      "latencyTier": "Fast",
+      "badge": "Top Coder",
+      "isPopular": true
+    },
+    {
+      "id": "anthropic/claude-3-opus",
+      "name": "Claude 3 Opus",
+      "provider": "Anthropic",
+      "category": "reasoning",
+      "inputPricePerM": 15.00,
+      "outputPricePerM": 75.00,
+      "contextWindow": 200000,
+      "description": "Heavyweight reasoning model designed for open-ended complex synthesis.",
+      "latencyTier": "Standard"
+    },
+    {
+      "id": "openai/gpt-4o-mini",
+      "name": "GPT-4o mini",
+      "provider": "OpenAI",
+      "category": "economy",
+      "inputPricePerM": 0.15,
+      "outputPricePerM": 0.60,
+      "contextWindow": 128000,
+      "description": "Cost-efficient omni small model for high-volume conversational & extraction tasks.",
+      "latencyTier": "Ultra-Fast",
+      "badge": "Popular",
+      "isPopular": true
+    },
+    {
+      "id": "openai/gpt-4o",
+      "name": "GPT-4o",
+      "provider": "OpenAI",
+      "category": "balanced",
+      "inputPricePerM": 2.50,
+      "outputPricePerM": 10.00,
+      "contextWindow": 128000,
+      "description": "OpenAI flagship versatile multimodal model with strong real-world benchmarks.",
+      "latencyTier": "Fast",
+      "isPopular": true
+    },
+    {
+      "id": "openai/o3-mini",
+      "name": "o3-mini",
+      "provider": "OpenAI",
+      "category": "reasoning",
+      "inputPricePerM": 1.10,
+      "outputPricePerM": 4.40,
+      "contextWindow": 200000,
+      "description": "Cost-effective STEM and logic reasoning model with thinking capabilities.",
+      "latencyTier": "Deep Reasoning",
+      "badge": "Reasoning",
+      "isPopular": true
+    },
+    {
+      "id": "deepseek/deepseek-chat",
+      "name": "DeepSeek V3",
+      "provider": "DeepSeek",
+      "category": "economy",
+      "inputPricePerM": 0.14,
+      "outputPricePerM": 0.28,
+      "contextWindow": 163840,
+      "description": "671B MoE model delivering frontier intelligence at fraction-of-a-cent prices.",
+      "latencyTier": "Fast",
+      "badge": "Extreme Value",
+      "isPopular": true
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1",
+      "provider": "DeepSeek",
+      "category": "reasoning",
+      "inputPricePerM": 0.70,
+      "outputPricePerM": 2.50,
+      "contextWindow": 64000,
+      "description": "Open-weights reinforcement learning reasoning model rivaling top proprietary labs.",
+      "latencyTier": "Deep Reasoning",
+      "badge": "Open Reasoning",
+      "isPopular": true
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large",
+      "provider": "Mistral",
+      "category": "balanced",
+      "inputPricePerM": 2.00,
+      "outputPricePerM": 6.00,
+      "contextWindow": 128000,
+      "description": "European frontier weights model with high multilingual and reasoning proficiency.",
+      "latencyTier": "Fast"
+    }
+  ]
+}
