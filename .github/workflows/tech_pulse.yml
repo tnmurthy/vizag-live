@@ -1,8 +1,9 @@
 # ---------------------------------------------------------------------------
-# Tech & AI Pulse — refreshes frontend/public/data/tech_pulse.json
+# Tech & AI Pulse — refreshes frontend/public/data/tech_pulse.json and llm_pricing.json
 #
 # backend/scripts/tech_pulse.py is shared byte for byte with telangana.live.
 # It writes only when the stories changed, so a quiet run commits nothing.
+# backend/scripts/sync_llm_pricing.py fetches live LLM rates from OpenRouter.
 # The push to main is what deploys: Vercel builds production from main.
 # ---------------------------------------------------------------------------
 
@@ -40,15 +41,18 @@ jobs:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
         run: python backend/scripts/tech_pulse.py --region vizag
 
+      - name: Refresh LLM pricing snapshot
+        run: python backend/scripts/sync_llm_pricing.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/public/data/tech_pulse.json
+          git add frontend/public/data/tech_pulse.json frontend/public/data/llm_pricing.json
           if git diff --staged --quiet; then
-            echo "No change to the feed."
+            echo "No change to the feed or pricing."
             exit 0
           fi
-          git commit -m "chore: update tech pulse feed [automated]"
+          git commit -m "chore: update tech pulse feed and llm pricing [automated]"
           git pull --rebase origin main
           git push origin main
