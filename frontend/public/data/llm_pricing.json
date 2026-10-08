@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-07T06:18:59Z",
+  "updatedAt": "2026-10-08T06:29:16Z",
   "source": "openrouter-live",
   "models": [
     {
@@ -158,8 +158,8 @@
       "name": "Llama 3.3 70B Instruct",
       "provider": "Meta",
       "category": "economy",
-      "inputPricePerM": 0.22,
-      "outputPricePerM": 0.5,
+      "inputPricePerM": 0.1,
+      "outputPricePerM": 0.32,
       "contextWindow": 131072,
       "description": "State-of-the-art open-weights 70B model matching previous-gen 405B capabilities at low cost.",
       "latencyTier": "Fast",
@@ -226,7 +226,7 @@
       "name": "DeepSeek V3.2",
       "provider": "DeepSeek",
       "category": "economy",
-      "inputPricePerM": 0.28,
+      "inputPricePerM": 0.259,
       "outputPricePerM": 0.42,
       "contextWindow": 163840,
       "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse At",

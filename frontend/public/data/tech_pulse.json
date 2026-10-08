@@ -1,7 +1,7 @@
 {
   "region": "vizag",
   "regionName": "Visakhapatnam",
-  "generatedAt": "2026-10-07T13:43:44Z",
+  "generatedAt": "2026-10-08T06:29:06Z",
   "maxAgeDays": 14,
   "categories": {
     "safety": [
@@ -38,16 +38,6 @@
     ],
     "govt": [
       {
-        "id": "tp-e650d1c5fe44",
-        "category": "govt",
-        "title": "AP HC Allows Google-Adani Data Centre Work in Vizag, Subject to PIL Outcome",
-        "source": "Hello Vizag",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVzlrdVpfYzFGanlFWGZ5dWRQelNtZGhCX0p2dkcyTDZfTXV2aE4wNlhIdlpfVExJc29hWmh6eDd5ZmFwcE5pU1VDT185WVZ6dmlQRV90WlBfRi1YT0psb2REZG51dVlQMXF6N2duTkoyYm5uU1ZnbFJ5VG4yTWw2OGVtQXhFZjhqQ0JaUFBoUnRNSHFydjdwVkhzWWRFaEFkZ2NrSUswdHZSN2ZYQXdGTEl6aw?oc=5",
-        "publishedAt": "2026-10-06T22:25:25Z",
-        "time": "7 Oct, 3:55 AM IST",
-        "method": "typesafe"
-      },
-      {
         "id": "tp-dfbc67fc26a8",
         "category": "govt",
         "title": "Instagram takes down content critical of Vizag data centre projects, cites IT Act notices",
@@ -68,16 +58,6 @@
         "method": "typesafe"
       },
       {
-        "id": "tp-0ccc2a39bc7c",
-        "category": "govt",
-        "title": "Infinity Vizag-2026 maps out strategy to transform Visakhapatnam into tech hub",
-        "source": "The Hindu",
-        "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVmNuOWxMWC1lYXlGZTlUQVRZanNDM1dremE4dDg3eV8tUmpWWW1yRkJIRkdMTXQwQWhGSk01RjA5ekhNLTE0SHJ6Uzg0Nktuak5HVjRIUU1UQnV6b2xyeXNURi1ONzJmZGZFQVoxYkNiME01REstdFl0NU94VFVxQU5ZVm1uV2hfVVItcnlTVURZemlodDlIQ29VTHdHT3c4U1JfWVo1UWFjWjZfekdvdUJIQmVUTDE1aTF0SjBrMTVmVzJhNHVGRWp0ZWNPUWdtdjBSVGdRTVY3SUMxaGMxNmtwUdIB6gFBVV95cUxNTmYtS1ctQ1dESVAya3ZWVzc3aGtrYWkzVlZHa3lTVkZTQnZwRHJBN0hhNjRNV0RpdkFiZHMwb2tQYWFBa0VacnRnVUEtbXpsdmlDOEFmSjRhSmQ0UlZBNTRGOVE1bG1GazktWWFnWlByYTYteXktOHBfVy1MN0VsbHg0N1RrQnZCa1NKRDh1ZmI5TDJXWWMxOWFvVm8tZ3RKbDNIZHpzYXpjXzVycEFZUlZ3OF85cnNYWmtQZC1YUFBaRDZIcHg4UnRkbTN5Qm5Sc2ZoRWV1QVBTVjE0NFhXa2M1bmtsVl9oTWc?oc=5",
-        "publishedAt": "2026-09-27T07:00:00Z",
-        "time": "27 Sep, 12:30 PM IST",
-        "method": "typesafe"
-      },
-      {
         "id": "tp-e8098049f546",
         "category": "govt",
         "title": "Google’s $15 billion Vizag AI data centre does not need Centre nod, Nara Lokesh clarifies - CNBC TV18",
@@ -95,8 +75,8 @@
         "title": "APPSC Analyst Grade 2 Recruitment 2026 Notification Out For 18 Posts, Apply Online",
         "source": "Adda247",
         "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObG41Xzg2YmJNa3BKenhreTZscW1nbnRPOVpDV3ljbldad3NaNW5QWEtURl9TdWRRWDlUWXNzbUZSRHdoaXY0WVZ4dlhpTDRtMXFlVVFodkVvbFpuU0xURkYzc2JlMGhKU1ZhMENhS2lpSlZOY1ZQYzRFLWtfTWNTMF93ZWFVekh1emlUag?oc=5",
-        "publishedAt": "2026-10-05T10:48:03Z",
-        "time": "5 Oct, 4:18 PM IST",
+        "publishedAt": "2026-10-05T07:00:00Z",
+        "time": "5 Oct, 12:30 PM IST",
         "method": "typesafe"
       }
     ]
