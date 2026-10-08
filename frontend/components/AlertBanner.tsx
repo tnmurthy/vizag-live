@@ -5,6 +5,7 @@ import { useArea } from '@/lib/AreaContext';
 import CivicCard from './ui/CivicCard';
 import { AlertTriangle, X } from 'lucide-react';
 import Badge from './ui/Badge';
+import WhatsAppShareButton from './WhatsAppShareButton';
 
 export default function AlertBanner() {
   const { selectedArea } = useArea();
@@ -56,12 +57,22 @@ export default function AlertBanner() {
               </p>
             </div>
           </div>
-          <button 
-            onClick={() => setIsVisible(false)}
-            className="p-1.5 rounded-full text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors shrink-0"
-          >
-            <X size={16} />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <WhatsAppShareButton
+              title={alert.title}
+              summary={alert.message}
+              category="Emergency Alert"
+              area={selectedArea?.name || 'Visakhapatnam'}
+              compact={true}
+            />
+            <button 
+              onClick={() => setIsVisible(false)}
+              className="p-1.5 rounded-full text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors shrink-0"
+              aria-label="Dismiss alert"
+            >
+              <X size={16} />
+            </button>
+          </div>
         </div>
       </CivicCard>
     </div>

@@ -14,6 +14,7 @@ import {
   DollarSign,
   Zap,
   Info,
+  Code2,
 } from "lucide-react";
 import {
   fetchLLMPricing,
@@ -21,6 +22,7 @@ import {
   type ModelCategory,
   FALLBACK_MODELS,
 } from "@/lib/llmPricing";
+import EmbedBadgeModal from "./EmbedBadgeModal";
 
 export function LLMPricingTable() {
   const [models, setModels] = useState<LLMModelPricing[]>(FALLBACK_MODELS);
@@ -31,6 +33,7 @@ export function LLMPricingTable() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string>("Loading…");
   const [sourceTag, setSourceTag] = useState<string>("cached");
+  const [isEmbedModalOpen, setIsEmbedModalOpen] = useState(false);
 
   // Calculator State
   const [calcInputTokens, setCalcInputTokens] = useState<number>(100_000);
@@ -155,16 +158,26 @@ export function LLMPricingTable() {
           </p>
         </div>
 
-        <div className="flex flex-row sm:flex-col items-end justify-between sm:justify-center gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-700/50">
-          <button
-            onClick={handleManualRefresh}
-            disabled={isRefreshing}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-white border border-white/10 disabled:opacity-50"
-            title="Refresh live pricing from OpenRouter"
-          >
-            <RefreshCw size={13} className={isRefreshing ? "animate-spin" : ""} />
-            {isRefreshing ? "Syncing..." : "Sync Live Rates"}
-          </button>
+        <div className="flex flex-row sm:flex-col items-end justify-between sm:justify-center gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-700/50">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setIsEmbedModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition-all"
+              title="Embed live benchmark badge or widget on your website"
+            >
+              <Code2 size={13} />
+              <span>Embed Widget</span>
+            </button>
+            <button
+              onClick={handleManualRefresh}
+              disabled={isRefreshing}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 active:scale-95 transition-all text-white border border-white/10 disabled:opacity-50"
+              title="Refresh live pricing from OpenRouter"
+            >
+              <RefreshCw size={13} className={isRefreshing ? "animate-spin" : ""} />
+              {isRefreshing ? "Syncing..." : "Sync"}
+            </button>
+          </div>
           <div className="text-right">
             <span className="block text-[11px] text-slate-400">
               Updated: <span className="text-slate-200 font-medium">{lastUpdated}</span>
@@ -526,6 +539,12 @@ export function LLMPricingTable() {
           View all 300+ models on OpenRouter <ExternalLink size={12} />
         </a>
       </div>
+
+      {/* External Embed Modal for Developers & Blogs */}
+      <EmbedBadgeModal
+        isOpen={isEmbedModalOpen}
+        onClose={() => setIsEmbedModalOpen(false)}
+      />
     </div>
   );
 }

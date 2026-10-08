@@ -47,13 +47,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/volunteers',
     '/water-bill',
     '/water-quality',
-    '/advertise',
     '/privacy',
+    // High-Intent Programmatic Ward & Area Routes
+    '/gajuwaka',
+    '/madhurawada',
+    '/mvp-colony',
+    '/rushikonda',
+    '/pendurthi',
+    '/seethammadhara',
+    '/kurmannapalem',
+    '/auto-nagar',
+    '/anakapalle',
+    '/bheemili',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'daily' as const,
-    priority: route === '' ? 1 : 0.8,
+    priority: route === '' ? 1 : route.startsWith('/') && route.split('/').length === 2 && !['/privacy', '/advertise'].includes(route) ? 0.9 : 0.8,
   }));
 
   return [...staticRoutes];

@@ -21,6 +21,7 @@ import {
   Terminal,
 } from "lucide-react";
 import type { AIMarketPulseData } from "@/lib/aiMarketPulse";
+import WhatsAppShareButton from "./WhatsAppShareButton";
 
 interface AIMarketRadarProps {
   initialData: AIMarketPulseData;
@@ -163,6 +164,13 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
                       <ExternalLink size={12} />
                     </a>
                   )}
+                  <WhatsAppShareButton
+                    title={`${spotlight.name} — ${spotlight.paradigm}`}
+                    summary={spotlight.description}
+                    category="AI Architecture Spotlight"
+                    url="https://www.vizag.live/tech-pulse"
+                    compact={true}
+                  />
                 </div>
               </div>
 

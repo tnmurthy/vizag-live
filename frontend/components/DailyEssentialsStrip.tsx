@@ -5,6 +5,8 @@ import { Flame, Droplet, Zap, CircleDollarSign, TrendingUp, TrendingDown } from 
 import { cn, getBackendUrl, getCityFromArea } from "@/lib/utils";
 import { useArea } from "@/lib/AreaContext";
 
+import WhatsAppShareButton from "./WhatsAppShareButton";
+
 export default function DailyEssentialsStrip() {
   const { selectedArea } = useArea();
   const [items, setItems] = useState<any[]>([]);
@@ -65,6 +67,14 @@ export default function DailyEssentialsStrip() {
     <div className="mb-8 overflow-hidden">
       <div className="flex items-center justify-between mb-3 px-1">
         <h3 className="heading-section text-slate-500">Daily Essentials</h3>
+        <WhatsAppShareButton
+          title="Today's Gold, Silver & Fuel Rates in Vizag"
+          summary={items.slice(0, 3).map(i => `${i.label}: ${i.value}`).join(' | ')}
+          category="Daily Rates"
+          area={selectedArea?.name || 'Visakhapatnam'}
+          url="https://www.vizag.live"
+          compact={true}
+        />
       </div>
       <div className="flex gap-4 overflow-x-auto pb-3 custom-scrollbar px-1">
         {items.map((item, i) => {

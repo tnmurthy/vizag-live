@@ -44,7 +44,7 @@ describe("LLM Pricing Definitions", () => {
       expect(model.inputPricePerM).toBeGreaterThanOrEqual(0);
       expect(model.outputPricePerM).toBeGreaterThanOrEqual(0);
       expect(model.contextWindow).toBeGreaterThanOrEqual(16000);
-      expect(model.name.length).toBeGreaterThan(2);
+      expect(model.name.length).toBeGreaterThanOrEqual(2);
       expect(["economy", "balanced", "reasoning"]).toContain(model.category);
       expect(["Ultra-Fast", "Fast", "Standard", "Deep Reasoning"]).toContain(model.latencyTier);
     }

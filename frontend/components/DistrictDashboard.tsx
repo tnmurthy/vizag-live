@@ -6,6 +6,7 @@ import Link from "next/link";
 import AlertBanner from "@/components/AlertBanner";
 import FundFlowSankey from "@/components/visuals/FundFlowSankey";
 import { getBackendUrl } from '@/lib/utils';
+import WhatsAppShareButton from "@/components/WhatsAppShareButton";
 
 export default function DistrictDashboard({ slug }: { slug: string }) {
   const [officials, setOfficials] = useState<any[]>([]);
@@ -43,10 +44,18 @@ export default function DistrictDashboard({ slug }: { slug: string }) {
           <h1 className="text-4xl font-black tracking-tight uppercase text-slate-900">{areaName}</h1>
           <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Hyper-local Command Center</p>
         </div>
-        <div className="flex gap-2">
-          <div className="px-4 py-2 rounded-lg border border-slate-200 bg-white text-[10px] font-black uppercase tracking-widest text-slate-400 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="px-4 py-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-[10px] font-black uppercase tracking-widest text-slate-400 shadow-sm">
             Ward ID: {slug.toUpperCase()}
           </div>
+          <WhatsAppShareButton
+            title={`${areaName} Hyper-Local Command Center`}
+            summary={`Live civic updates, water timings, power alerts, and local ward info for ${areaName}`}
+            category="Ward Portal"
+            area={areaName}
+            url={`https://www.vizag.live/${slug}`}
+            compact={false}
+          />
         </div>
       </header>
 

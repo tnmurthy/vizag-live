@@ -10,6 +10,25 @@ export const metadata: Metadata = {
   description:
     "Sourced local news on AI scams and digital safety, government technology programmes, trending AI models, and live LLM model pricing & cost benchmarks.",
   alternates: { canonical: "https://www.vizag.live/tech-pulse" },
+  openGraph: {
+    title: "Tech & AI Pulse — Visakhapatnam | Vizag.live",
+    description: "Trending AI models on Hugging Face, OpenRouter pricing benchmark, and tech updates in Vizag.",
+    url: "https://www.vizag.live/tech-pulse",
+    images: [
+      {
+        url: "https://www.vizag.live/api/og?title=Tech%20%26%20AI%20Pulse%20%E2%80%94%20Live%20Intelligence&subtitle=Real-time%20LLM%20pricing%2C%20Hugging%20Face%20trending%20models%20%26%20local%20cyber%20alerts&tag=AI%20RADAR&category=Tech%20Intelligence&metrics=Live%20Benchmark",
+        width: 1200,
+        height: 630,
+        alt: "Tech & AI Pulse Vizag.live",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tech & AI Pulse — Visakhapatnam | Vizag.live",
+    description: "Trending AI models on Hugging Face, OpenRouter pricing benchmark, and tech updates in Vizag.",
+    images: ["https://www.vizag.live/api/og?title=Tech%20%26%20AI%20Pulse%20%E2%80%94%20Live%20Intelligence&subtitle=Real-time%20LLM%20pricing%2C%20Hugging%20Face%20trending%20models%20%26%20local%20cyber%20alerts&tag=AI%20RADAR"],
+  },
 };
 
 // Sourced stories and live market radar snapshots;
