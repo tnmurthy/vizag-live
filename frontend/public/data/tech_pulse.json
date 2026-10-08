@@ -1,7 +1,7 @@
 {
   "region": "vizag",
   "regionName": "Visakhapatnam",
-  "generatedAt": "2026-10-08T06:29:06Z",
+  "generatedAt": "2026-10-08T13:55:54Z",
   "maxAgeDays": 14,
   "categories": {
     "safety": [
@@ -16,13 +16,13 @@
         "method": "typesafe"
       },
       {
-        "id": "tp-4203f87238de",
+        "id": "tp-60140caf77be",
         "category": "safety",
-        "title": "Bhogapuram Airport Warns Against Fake Job Offers and Recruitment Scams",
-        "source": "Hello Vizag",
-        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONnlrc1ViVGJIZkRzOVp3WVRBWlU1VWlic0lBbDRYbzJId2ZpdWhMdG1lcHVJdWNXTElZcGJ5dXdLUEU3bnBFUDY0andPRjF3QUl1UmdteGlsZzBwOGxYOWJ5NHJDMmVZY2U5dHZyN3dTbDdpdnZaallFcTJMR2s2SXNsOXhiOWFXQ19tNTZmcko5NEZKMTRqZm1iSQ?oc=5",
-        "publishedAt": "2026-10-02T02:03:57Z",
-        "time": "2 Oct, 7:33 AM IST",
+        "title": "Vizag Airport News: GMR Warns Job Seekers About Fake Recruitment Offers",
+        "source": "Aviation Jeta",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNT2hUVFhqM1dhLWhucVFjRUp0bEg1LWd0TDB5NWRtenZHNWVTTGl0TENhanl4RUpxVzREMjhZeHlieUxKYktTMGtoeGVRbTMzZzBKTTVveVpMU1ZDYmhzTDI1WjZMbkJOSUxwdzc0X2lTTmJtY3FpcTBhU2hNV2RrVXF4RWliYkRlRjdGQ0xDMGQ0enMyc3pjVHlmVFc?oc=5",
+        "publishedAt": "2026-10-01T14:41:55Z",
+        "time": "1 Oct, 8:11 PM IST",
         "method": "typesafe"
       },
       {
@@ -37,6 +37,16 @@
       }
     ],
     "govt": [
+      {
+        "id": "tp-708c532f54e3",
+        "category": "govt",
+        "title": "Andhra Pradesh signs Rs 21,498 crore investment deals, nearly 57,000 jobs in sight",
+        "source": "Moneycontrol.com",
+        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUjlKU2JDMnhPN25TUnNMeVNTX2RrZzEzTlo2Y3RqbzMyTUxwSXI5WkxCYW9iRlRZM0VIQWlHRjlNZjJucFVGUjNPbFJydzJGM0kzaFc3cVpLbnJhRTVLRy1ORUlzNGVnR2JZbGdSTXhURHhiN0tEcEpnNWNQQ2F6QzRJZGp6RGVLYlNIUV9TM0hSdzRZT2FuODNGMHRfMDl0bTYwOGVfMzZkeEJPMGtKZkJtc3NDU1NSaktEYVV4clU3ZTZOWGluNklmSHVoTU15djdnYtIB2gFBVV95cUxONUVHWnAtQzBBZ2Z6ZHIzRjJfRXZ1RGZKNUIxd0d2LTBOYjEtNk5VQjd4eVJGUWZoX2swTXg2ZExEWklOa0FLWUVGVnJ2WnJnel8wM0QxR2xRLXFCdWxsODFnampJYTlnU3Rfc1kxM0VSLW5OdldHZFBINk5BMF9DSm1aNTB1TzFoRWxRWlhNLUEwYUNPTkNsTzFzNjV0Wjc0VjFtOW1wRy1YbHRfMDQxWmtCR2tpS3N5UENBSElXWmZQVDA2d0RNX19hYXo2ekR4X19Id0R3R0NsZw?oc=5",
+        "publishedAt": "2026-10-08T06:42:59Z",
+        "time": "8 Oct, 12:12 PM IST",
+        "method": "typesafe"
+      },
       {
         "id": "tp-dfbc67fc26a8",
         "category": "govt",
@@ -55,16 +65,6 @@
         "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNdGZVZXcwTHFBb2xGMVNYcFQ4NVlMR3F5ZjJ0bElSZ2RMdDcxa0tMUDdyOWtHRDJ2MzJhaDVweXpsRzZ2TU1yS2lpUWVHU2NDVWpWM1MtMDJ6QTV1S09MclJHTWZjel9UdGRpSjFJU0tPMmdFTFlUcDJxLUlKYUtteXV2X1N4RGdJQV9QM0JURXVOZ2xmZndUdW5PdGoyTk5IYVRwWVBpWVlRa3dFRFRSQTZlVFFUY0NBNkxGeG5zdkZ5WVozNjJKUGYwR0hobElXaHNhZm1Lb1M5NzJ2MWRxTjdpODBvVHlkc0JtNGtoUDTSAfcBQVVfeXFMUDMzdERsSWRDTDR1UkpzZ1Y2aG9fUjlLN05XMl9TVks2TmFLUzlpUHNTWnRVMVlBT1c2bTExNTZXTTFfNHlaWUVWaWtBb3lpYkU5S2RDYjk3aHZIaUpCamctQ1NrOEgwNHlSYjlpUVhES0JVNUt2anotek1HQ0phNXZxYXNaNlU0ZTBBMUY5Uk9pNmZ3MDMxWDVnYWlzMEhETS1xOGE3QjNGZWZfV0pVLTZnT1BiUGxIQ09Zc242QnR2VmJ2Qy1IZWo1TEp3NkFVMDNsM2h0eEk3clNOT1hGLXZfMTM3eHhib3dGdHAwRnBLVGFqMncwVQ?oc=5",
         "publishedAt": "2026-10-04T12:36:38Z",
         "time": "4 Oct, 6:06 PM IST",
-        "method": "typesafe"
-      },
-      {
-        "id": "tp-e8098049f546",
-        "category": "govt",
-        "title": "Google’s $15 billion Vizag AI data centre does not need Centre nod, Nara Lokesh clarifies - CNBC TV18",
-        "source": "LinkedIn",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQODBuRGk1Vl9wWlo0WnJTeXgyS0Z2ZExWYTgwTUVpanhzNVZSV09HblRjS20wQTh2STVvblpiNGxYMGdFV1lJZXdueTVPZlZKSXR2a3pGd2VIX1lnMU1KMzFscURrZHJ0dUFCSng1R05uUkEtdnJFSHNVdjZ6c3ZMM0RtVUJvWW9NUDd3UDZOSzIxRW92TjlzRC1PVjBvcnJ1UFpENVlfYUpscUFPcnNwTzJOMmY?oc=5",
-        "publishedAt": "2026-09-24T09:20:56Z",
-        "time": "24 Sep, 2:50 PM IST",
         "method": "typesafe"
       }
     ],

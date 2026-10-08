@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-08T06:29:16Z",
+  "updatedAt": "2026-10-08T13:56:08Z",
   "source": "openrouter-live",
   "models": [
     {
@@ -173,7 +173,7 @@
       "category": "reasoning",
       "inputPricePerM": 0.68,
       "outputPricePerM": 2.09,
-      "contextWindow": 524288,
+      "contextWindow": 1048576,
       "description": "Mistral Large 4 is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 512K-token context window with",
       "latencyTier": "Deep Reasoning"
     },
