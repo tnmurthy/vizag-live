@@ -1,7 +1,7 @@
 {
   "region": "vizag",
   "regionName": "Visakhapatnam",
-  "generatedAt": "2026-10-09T06:30:27Z",
+  "generatedAt": "2026-10-09T18:27:44Z",
   "maxAgeDays": 14,
   "categories": {
     "safety": [
@@ -51,12 +51,22 @@
         "title": "Andhra Pradesh: ‘Digital Arrest’ Threat Leaves 81-Year-Old Terrified; Transfers ₹10.25 Crore, Police Freeze ₹7.25 Crore",
         "source": "ETV Bharat",
         "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOakp6bndoa0pOZG1ibFc3MHl1SktHNXFJUThIRkJkYUFRSnZ5WkxwWGY3dm56V0NWX3l4ZGRCOGlZRElWUDkzMTVROVpUYVdhVVJpc3lCNk53eGNQRGt2MXdPdXA3U3FOTUY4NEJrRTgwb2YtaWllbEhfZVA5amplaUZ5em5zRmdjT2JELVU0V1ZDTVNWS1paTGVFZ200N2ZyTDc3VTFNdVM3RHU1dlBPbDZWX0NNc2swaEhWOEUxVk5yTl9IcXQwbV9YNGNyaUtNUllTaHF6M0xBOTlFQnBNOEFPOFpkQVJQUUZRODdSYnhxam_SAfgBQVVfeXFMT3gzU1BWUXRtcnhLTndtOUw5ZEd4cXI5S1A4UDU4RlVMTFV0Vm5USmhmU1JEbmpUMmdndmtSdFhCUjRucHZDbElVWXpJOExPQXg3dkpXcjJGSEhuQXlxb3praU5sZHBCb3dTMVo3aHpZVmN5VWtXU2dVWEM3RXVzRm9fOXlqSDJLNndMenBGNi1rS01WNE5WT2x5VWxJMHdKTnlNXzk0bmJxak5haS10N0FLY19KSlJwbDY3bzVwN2NVVGdGWDNRaWdxUnpaZS1zSzRwOGFOZGxPOW1jc2VCSnFNTGJIMjNlb1ZKbGtCbHlJQWdfc0RGU0s?oc=5",
-        "publishedAt": "2026-09-30T12:29:40Z",
-        "time": "30 Sep, 5:59 PM IST",
+        "publishedAt": "2026-09-30T07:00:00Z",
+        "time": "30 Sep, 12:30 PM IST",
         "method": "typesafe"
       }
     ],
     "govt": [
+      {
+        "id": "tp-072258d93aa8",
+        "category": "govt",
+        "title": "Andhra Pradesh Showcases ₹22.6 Lakh Crore Investment Pipeline",
+        "source": "Passionate In Marketing",
+        "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxOVnNmLXo4TmZUWXlKajh6M3pfTHBsbnBPWnZhd205aTJDblJPdk5qcElCbkZLaWF3Sm5xUkkxSy0yWmthanhHVzBVQVh3eUF4bko4enZZU0xfWkF2cEJiMHFZblVZZVh1UjUzSUE0RjdUSThlUWp3UHRDVVBLUlZETHRvX1pGXzRpS3l5TldGUVhXUWRSWjY0VWNSS2NMZ0oxVWwxWHcyczlHRlZHTUp5UXF3LXVWa2lkSmptWm54ZHJJYUVvUVUxQ1k3bXgzUlg0ejVqYjVma2V0UE9WUXVrNVJsOEt6b0FNQnZlMkVHcno2RXF4bng1QkJZTFU5eS1NeGtMYXBLbUZUejZ6REdxb0Z4bWFRQ2YtSWFsX0F6eGEzeFptc3ltaGtIXzVSZi04SDJyMGJDRXVWMkZGT2V5U0xGN2RJd2hMRVBpaXF3N2NJTmJlUTdv?oc=5",
+        "publishedAt": "2026-10-09T15:16:53Z",
+        "time": "9 Oct, 8:46 PM IST",
+        "method": "typesafe"
+      },
       {
         "id": "tp-d0da1cef29b0",
         "category": "govt",
@@ -68,19 +78,9 @@
         "method": "typesafe"
       },
       {
-        "id": "tp-072258d93aa8",
-        "category": "govt",
-        "title": "Andhra Pradesh Showcases ₹22.6 Lakh Crore Investment Pipeline",
-        "source": "Passionate In Marketing",
-        "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxOVnNmLXo4TmZUWXlKajh6M3pfTHBsbnBPWnZhd205aTJDblJPdk5qcElCbkZLaWF3Sm5xUkkxSy0yWmthanhHVzBVQVh3eUF4bko4enZZU0xfWkF2cEJiMHFZblVZZVh1UjUzSUE0RjdUSThlUWp3UHRDVVBLUlZETHRvX1pGXzRpS3l5TldGUVhXUWRSWjY0VWNSS2NMZ0oxVWwxWHcyczlHRlZHTUp5UXF3LXVWa2lkSmptWm54ZHJJYUVvUVUxQ1k3bXgzUlg0ejVqYjVma2V0UE9WUXVrNVJsOEt6b0FNQnZlMkVHcno2RXF4bng1QkJZTFU5eS1NeGtMYXBLbUZUejZ6REdxb0Z4bWFRQ2YtSWFsX0F6eGEzeFptc3ltaGtIXzVSZi04SDJyMGJDRXVWMkZGT2V5U0xGN2RJd2hMRVBpaXF3N2NJTmJlUTdv?oc=5",
-        "publishedAt": "2026-10-09T03:40:27Z",
-        "time": "9 Oct, 9:10 AM IST",
-        "method": "typesafe"
-      },
-      {
         "id": "tp-a46b87220130",
         "category": "govt",
-        "title": "A.P. Positions North Andhra as a Hub for AI, Data Centres, Fintech and Semiconductors",
+        "title": "North Andhra to Become AI, Data Centre, Fintech and Semiconductor Hub",
         "source": "Hello Vizag",
         "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNmhPRUV5SXdLRmgwTFFwSHZ5Z3k1b3BHT2JrN2xoVzRHcWNQNFZ4aEc3bTkzT2c0RUxsa2FkVUY3VWdqTjhpWUhVRHdrLThKOGFfRjFocWpMRFRVbEZ2dENwSlprOXVnMUVnbHRSX3p5ZmV1cDE3ZGdfcnN6WEp0eDc3VmZlYkJpSXZhMFVwcXV1anhaSlNKZmM1enhlcWNFRjUxTkZCd2JrREtl?oc=5",
         "publishedAt": "2026-10-08T21:30:56Z",
@@ -88,23 +88,13 @@
         "method": "typesafe"
       },
       {
-        "id": "tp-61af3418d3d0",
+        "id": "tp-708c532f54e3",
         "category": "govt",
-        "title": "Andhra Pradesh Signs Rs 21,498 Crore Deals, 57,000 Jobs In Sight",
-        "source": "BW People",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVWFMZGp5TmxCNTVlSkNzWW5MTDFpYngxSVlJQnRHWWNxNGJLNUlncVVaVHpPUnpPd19JRWxESnIwWEdRclltVnU2Mmw4ZlFlZzFhYVNlanZyVy1SUWwyVnNqM0R6c1l1RFZEd3VLa2FRMnpFdHdfNnBBdnk3Nzc3TDFhS21WMVp6ajA4TXJlNGNkVnNneE5HQTN4YllQVWgxQU55Wg?oc=5",
-        "publishedAt": "2026-10-08T07:23:30Z",
-        "time": "8 Oct, 12:53 PM IST",
-        "method": "typesafe"
-      },
-      {
-        "id": "tp-12a09d962e3c",
-        "category": "govt",
-        "title": "Andhra Pradesh Secures ₹25,000 Cr Investments in Vizag",
-        "source": "Rediff MoneyWiz",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQaktVd2NrWkU5QmZ6ZXVNdTFRbEpLX1pMZ0UwaFBBR1hjY3ZCeGJpMVFFTTN6c2xoTkNKNkkyM0xNcW9OMkRodDFjVEcxVHY5aTFpVUJhcExyWUljRUdNNHRrU1Vfbm0wdV85X21LajNfblRrZmR2ck5ZMmREdjJzemRUUXdDcXdrb3hZUE9ocWxiMWtuTXAyU00wd2ZNbExaaTJjZGQ5THlxaGVRUHfSAa4BQVVfeXFMUGpLVXdja1pFOUJmemV1TXUxUWxKS19aTGdFMGhQQUdYY2N2QnhiaTFRRU0zenNsaE5DSjZJMjNMTXFvTjJEaHQxY1RHMVR2OWkxaVVCYXBMcllJY0VHTTR0a1NVX25tMHVfOV9tS2ozX25Ua2ZkdnJOWTJkRHYyc3pkVFF3Q3F3a294WVBPaHFsYjFrbk1wMlNNMHdmTWxMWmkyY2RkOUx5cWhlUVB3?oc=5",
-        "publishedAt": "2026-10-08T06:39:28Z",
-        "time": "8 Oct, 12:09 PM IST",
+        "title": "Andhra Pradesh signs Rs 21,498 crore investment deals, nearly 57,000 jobs in sight",
+        "source": "Moneycontrol.com",
+        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUjlKU2JDMnhPN25TUnNMeVNTX2RrZzEzTlo2Y3RqbzMyTUxwSXI5WkxCYW9iRlRZM0VIQWlHRjlNZjJucFVGUjNPbFJydzJGM0kzaFc3cVpLbnJhRTVLRy1ORUlzNGVnR2JZbGdSTXhURHhiN0tEcEpnNWNQQ2F6QzRJZGp6RGVLYlNIUV9TM0hSdzRZT2FuODNGMHRfMDl0bTYwOGVfMzZkeEJPMGtKZkJtc3NDU1NSaktEYVV4clU3ZTZOWGluNklmSHVoTU15djdnYtIB2gFBVV95cUxONUVHWnAtQzBBZ2Z6ZHIzRjJfRXZ1RGZKNUIxd0d2LTBOYjEtNk5VQjd4eVJGUWZoX2swTXg2ZExEWklOa0FLWUVGVnJ2WnJnel8wM0QxR2xRLXFCdWxsODFnampJYTlnU3Rfc1kxM0VSLW5OdldHZFBINk5BMF9DSm1aNTB1TzFoRWxRWlhNLUEwYUNPTkNsTzFzNjV0Wjc0VjFtOW1wRy1YbHRfMDQxWmtCR2tpS3N5UENBSElXWmZQVDA2d0RNX19hYXo2ekR4X19Id0R3R0NsZw?oc=5",
+        "publishedAt": "2026-10-08T06:42:59Z",
+        "time": "8 Oct, 12:12 PM IST",
         "method": "typesafe"
       },
       {
@@ -115,6 +105,16 @@
         "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQLXJLdUdWdlJ4UHJ1Z1pBZDY2MWxLenZsdmRsMUduU1d6ekpZZURlZV8wMW92QU5hdUZTNHRzcHh0MG43cWpXVGwtLWNpc2JENkViSi13bkt0eWJzNzBpM3JCMjhudzBFNkF2NWIzNGozWmkwTTU1SThPS0xwLU9GdFdQV3hORWhoWW9nS29ZbWFGRFNiRllycGlaZkNlQXlpUk50TUNtNUl6ZjRfY2prbVZB?oc=5",
         "publishedAt": "2026-10-05T09:43:47Z",
         "time": "5 Oct, 3:13 PM IST",
+        "method": "typesafe"
+      },
+      {
+        "id": "tp-dcb20deac45b",
+        "category": "govt",
+        "title": "Vizag data centres lack transparency on water, power and jobs, say speakers at HRF meet",
+        "source": "The Hindu",
+        "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNdGZVZXcwTHFBb2xGMVNYcFQ4NVlMR3F5ZjJ0bElSZ2RMdDcxa0tMUDdyOWtHRDJ2MzJhaDVweXpsRzZ2TU1yS2lpUWVHU2NDVWpWM1MtMDJ6QTV1S09MclJHTWZjel9UdGRpSjFJU0tPMmdFTFlUcDJxLUlKYUtteXV2X1N4RGdJQV9QM0JURXVOZ2xmZndUdW5PdGoyTk5IYVRwWVBpWVlRa3dFRFRSQTZlVFFUY0NBNkxGeG5zdkZ5WVozNjJKUGYwR0hobElXaHNhZm1Lb1M5NzJ2MWRxTjdpODBvVHlkc0JtNGtoUDTSAfcBQVVfeXFMUDMzdERsSWRDTDR1UkpzZ1Y2aG9fUjlLN05XMl9TVks2TmFLUzlpUHNTWnRVMVlBT1c2bTExNTZXTTFfNHlaWUVWaWtBb3lpYkU5S2RDYjk3aHZIaUpCamctQ1NrOEgwNHlSYjlpUVhES0JVNUt2anotek1HQ0phNXZxYXNaNlU0ZTBBMUY5Uk9pNmZ3MDMxWDVnYWlzMEhETS1xOGE3QjNGZWZfV0pVLTZnT1BiUGxIQ09Zc242QnR2VmJ2Qy1IZWo1TEp3NkFVMDNsM2h0eEk3clNOT1hGLXZfMTM3eHhib3dGdHAwRnBLVGFqMncwVQ?oc=5",
+        "publishedAt": "2026-10-04T12:36:38Z",
+        "time": "4 Oct, 6:06 PM IST",
         "method": "typesafe"
       }
     ],
