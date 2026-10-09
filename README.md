@@ -105,6 +105,34 @@ Next.js 15, App Router, **44 routes** in `frontend/app/`. Data comes from `lib/s
 | Database (Supabase `xgzxbenwlcmqtloajroi`) | **INACTIVE (paused)**: every database read fails |
 | Ingestion (`pulse_ingestion.yml`) | **untracked**; needs `SUPABASE_*`, `GEMINI_API_KEY`, `AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID` (**none set**) |
 
+## Pending Tasks
+
+_Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [/sources](https://www.vizag.live/sources) corrections log; the handover view is in [HANDOVER.md](HANDOVER.md)._
+
+### Owner actions (accounts and money)
+- [ ] **Rotate leaked keys.** Git history holds old values of the Gemini key (still in local `.env`), the VAPID private key and the data.gov.in (Agmarknet) key. Replace each in its provider dashboard.
+- [ ] **Set the missing GitHub secrets** `GEMINI_API_KEY`, `AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID`, `VAPID_PRIVATE_KEY`. Until then news classification, mandi prices, school data and push notifications do not run, and those tables stay empty.
+- [ ] Renew `vizag.live` for 3–5 years (expires 2027-02-18).
+- [ ] Trademark application (IP India), claim social handles, apply for AdSense.
+
+### Engineering
+- [ ] **Panchang:** `agents/panchang_agent.py` returns nothing; port telangana-live's astronomy-engine computation (TL-42) so `/panchang` shows a real daily reading.
+- [ ] **No source connected** for gold, fuel, traffic, bus arrivals, landmark status, job matches, budget and MeeSeva centres: wire a real source for each, or remove the page.
+- [ ] **Thin link-out pages:** about twenty routes now use `OfficialSourcePage` (court, pollution, port, property tax, water bill, councillors, …). Decide which to keep, merge or mark `noindex` so they do not count as thin content.
+- [ ] **Port page** has no link: vizagport.com did not respond to checks; confirm the Visakhapatnam Port Authority URL.
+- [ ] **CI and backend deploy:** two recent `CI` failures and one failed `Deploy backend` run; find the cause.
+- [ ] **Review remaining fixed content** against official sources: tourism, certificates and schemes guides, and the area list in `components/RegionSelector.tsx` (ward ids unverified).
+
+### Before a sale
+- [ ] Move the `vizag` schema out of the shared Talia Supabase project into its own project (steps in HANDOVER.md).
+- [ ] Re-run `gitleaks` and the licence summary in IP.md; refresh HANDOVER.md.
+
+### Growth (Phase 2)
+- [ ] Email / WhatsApp Channel opt-in (an owned audience).
+- [ ] Telugu versions of the most-read pages.
+- [ ] Original data stories from the site's own history (rainfall, alerts).
+- [ ] Two or three direct local sponsors through `/advertise`, with GST invoices.
+
 ## Remediation Backlog
 
 _Verified 2026-10-02. **P0** = blocks launch, or shows users invented safety or health information; **P1** = pipeline and quality; **P2** = cost and clarity; **P3** = hygiene._
@@ -124,7 +152,7 @@ frontend/
 └── .eslintrc.json               ✅ VZ-06 lint runs (0 errors, 11 advisory warnings)
 
 backend/
-├── main_ingestion.py            ⚠ VZ-05 never scheduled (workflow uncommitted)
+├── main_ingestion.py            ✅ VZ-05 scheduled twice daily (pulse_ingestion.yml)
 ├── agents/
 │   ├── coastal_agent.py         ✅ VZ-03 returns nothing (was MD5-derived)
 │   ├── healthcare_agent.py      ✅ VZ-03 returns nothing (was MD5-derived, incl. phone numbers)
@@ -132,18 +160,18 @@ backend/
 │   ├── rates_scraper.py         ✅ VZ-04 writes nothing · ⚠ VZ-15 old simulated rows may remain
 │   ├── mandi_, power_, tender_, rainfall_, schools_scraper.py
 │   │                            ✅ return empty on failure, never fake data
-│   └── tourism, transport, parity, panchang, jobs, …   ⚠ VZ-13 not audited
-├── agents/gvmc_scraper.py       ⚠ VZ-17 writes an assumed 06:00 water schedule for every area
+│   └── tourism, transport, panchang, jobs, mee_seva, budget   ✅ VZ-13 audited 9 Oct: fixed lists removed (VL-TL45)
+├── agents/gvmc_scraper.py       ✅ VZ-17 no schedule written until GVMC publishes one
 ├── agents/alerts_agent.py       ✅ no longer returns a fake flood alert; lazy Supabase client
 ├── main.py                      ✅ database outage → 503, not an unhandled exception
 └── tests/                       ✅ VZ-07 33/33 pass in CI
 
 infrastructure/
 ├── DNS (Hostinger)              ✅ VZ-01 apex vizag.live 308 → www (5 Oct)
-├── Supabase project            ⚠ VZ-14 paused (INACTIVE)
-├── GitHub secrets               ⚠ VZ-05 / VZ-08 none set (repo or environment)
+├── Supabase project            ✅ VZ-14 `vizag` schema in the shared Talia project
+├── GitHub secrets               ◐ Supabase + TypeSafe set; Gemini, Agmarknet, UDISE, VAPID missing
 ├── .github/workflows/
-│   ├── pulse_ingestion.yml      ⚠ VZ-05 untracked
+│   ├── pulse_ingestion.yml      ✅ VZ-05 committed and running
 │   ├── ci.yml                   ✅ green since 4 Oct
 │   └── deploy.yml               ✅ VZ-08 backend → Cloud Run, keyless (WIF)
 └── uncommitted local work       ⚠ VZ-09 workflow, Dockerfile, migration, 4 modified files
