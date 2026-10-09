@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/water-bill',
     '/water-quality',
     '/privacy',
+    '/sources',
     // High-Intent Programmatic Ward & Area Routes
     '/gajuwaka',
     '/madhurawada',
@@ -63,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'daily' as const,
-    priority: route === '' ? 1 : route.startsWith('/') && route.split('/').length === 2 && !['/privacy', '/advertise'].includes(route) ? 0.9 : 0.8,
+    priority: route === '' ? 1 : route.startsWith('/') && route.split('/').length === 2 && !['/privacy', '/advertise', '/sources'].includes(route) ? 0.9 : 0.8,
   }));
 
   return [...staticRoutes];

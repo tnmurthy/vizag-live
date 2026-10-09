@@ -36,7 +36,7 @@ export default function Footer() {
             <h4 className="font-bold text-white mb-4 uppercase tracking-widest text-xs">Civic Services</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/report" className="hover:text-white transition-colors">Report Issue</Link></li>
-              <li><Link href="/councillors" className="hover:text-white transition-colors">Ward Scorecards</Link></li>
+              <li><Link href="/councillors" className="hover:text-white transition-colors">Councillors</Link></li>
               <li><Link href="/participate" className="hover:text-white transition-colors">Petitions & Action</Link></li>
               <li><Link href="/jobs" className="hover:text-white transition-colors">Career Intelligence Hub</Link></li>
               <li><Link href="/tech-pulse" className="hover:text-white transition-colors">Tech &amp; AI Pulse</Link></li>
@@ -63,6 +63,7 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Vizag.live. Not an official government website.</p>
           <div className="flex gap-4">
+            <Link href="/sources" className="hover:text-slate-300">Data Sources</Link>
             <Link href="/privacy" className="hover:text-slate-300">Privacy Policy</Link>
             <Link href="/advertise" className="hover:text-slate-300">Advertise</Link>
           </div>
