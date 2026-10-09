@@ -6,27 +6,28 @@ import CivicCard from './ui/CivicCard';
 import { AlertTriangle, X } from 'lucide-react';
 import Badge from './ui/Badge';
 import WhatsAppShareButton from './WhatsAppShareButton';
+import { loadOfficialAlerts, type AlertSeverity, type OfficialAlert } from '@/lib/officialAlerts';
 
+const SEVERITY_ORDER: AlertSeverity[] = ['critical', 'high', 'medium', 'low'];
+
+// The banner used to show a made-up heavy-rain and flash-flood warning
+// for whichever area was selected, every day. It now shows the most severe
+// official alert from NDMA SACHET, and nothing when none is active.
 export default function AlertBanner() {
   const { selectedArea } = useArea();
-  const [alert, setAlert] = useState<any>(null);
+  const [alert, setAlert] = useState<OfficialAlert | null>(null);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // Mocking API fetch
-    const mockAlert = {
-      id: 'A-101',
-      severity: 'critical',
-      title: 'HEAVY RAIN WARNING',
-      message: `Flash flood risk in ${selectedArea?.name || 'GVMC area'}. Avoid low-lying areas.`,
-      is_active: true
-    };
-    
-    setAlert(mockAlert);
-    setIsVisible(true);
-  }, [selectedArea]);
+    loadOfficialAlerts().then((alerts) => {
+      const sorted = [...(alerts ?? [])].sort(
+        (x, y) => SEVERITY_ORDER.indexOf(x.severity) - SEVERITY_ORDER.indexOf(y.severity),
+      );
+      setAlert(sorted[0] ?? null);
+    });
+  }, []);
 
-  if (!alert || !alert.is_active || !isVisible) return null;
+  if (!alert || !isVisible) return null;
 
   return (
     <div className="mb-6 animate-banner-in">
@@ -49,7 +50,7 @@ export default function AlertBanner() {
                   {alert.severity}
                 </Badge>
                 <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                  {selectedArea?.name || 'Vizag'}
+                  {alert.issuer}
                 </span>
               </div>
               <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">

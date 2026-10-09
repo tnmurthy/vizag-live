@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Activity, Newspaper, Calendar, Tag } from 'lucide-react';
 import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
-import { stripHtml, extractImageFromHtml, getBackendUrl } from '@/lib/utils';
+import { stripHtml, getBackendUrl } from '@/lib/utils';
 
 interface NewsArticle {
   id: string;
@@ -46,7 +46,6 @@ export default function NewsArticlePage({ params }: { params: Promise<{ id: stri
     fetchArticle();
   }, [params]);
 
-  const heroImage = article?.image_url || (article?.content ? extractImageFromHtml(article.content) : null);
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 animate-in fade-in duration-500">
@@ -83,13 +82,6 @@ export default function NewsArticlePage({ params }: { params: Promise<{ id: stri
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-6 text-slate-900 dark:text-white uppercase">
             {article.title}
           </h1>
-
-          {/* Hero Image */}
-          {heroImage && (
-            <div className="w-full h-64 sm:h-80 rounded-xl overflow-hidden mb-8 border border-slate-100 dark:border-white/10">
-              <img src={heroImage} alt={article.title} className="w-full h-full object-cover" />
-            </div>
-          )}
 
           {/* Content */}
           <div className="prose dark:prose-invert max-w-none mb-8">

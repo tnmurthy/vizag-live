@@ -10,18 +10,18 @@ export default function SOSPage() {
   const [activeTab, setActiveTab] = useState('all');
 
   useEffect(() => {
-    // Mocking API call
+    // National helplines only. Two "local" numbers (0891-23456789,
+    // 0891-98765432) were made up and have been removed.
     setContacts([
+      { id: 0, name: 'Emergency (all services)', phone: '112', cat: 'all', is_local: false },
       { id: 1, name: 'Ambulance', phone: '108', cat: 'medical', is_local: false },
       { id: 2, name: 'Police Control Room', phone: '100', cat: 'police', is_local: false },
       { id: 3, name: 'Fire Department', phone: '101', cat: 'fire', is_local: false },
       { id: 4, name: 'Women Helpline', phone: '181', cat: 'women', is_local: false },
-      { id: 5, name: 'Local Ward Hospital', phone: '0891-23456789', cat: 'medical', is_local: true },
-      { id: 6, name: 'Mandal Police Station', phone: '0891-98765432', cat: 'police', is_local: true },
     ]);
   }, []);
 
-  const filtered = contacts.filter(c => activeTab === 'all' || c.cat === activeTab);
+  const filtered = contacts.filter(c => activeTab === 'all' || c.cat === 'all' || c.cat === activeTab);
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">

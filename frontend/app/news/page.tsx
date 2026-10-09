@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import CivicCard from '@/components/ui/CivicCard';
-import { stripHtml, extractImageFromHtml, getBackendUrl } from '@/lib/utils';
+import { stripHtml, getBackendUrl } from '@/lib/utils';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { useArea } from '@/lib/AreaContext';
@@ -117,13 +117,9 @@ export default function NewsPage() {
             accentColor={item.category === 'weather' ? 'alert' : 'civic'}
           >
             <div className="w-full md:w-48 h-48 rounded-xl bg-slate-50 dark:bg-slate-800 shrink-0 overflow-hidden border border-slate-100 dark:border-white/10 flex items-center justify-center text-5xl relative">
-               {(item.image_url || extractImageFromHtml(item.content)) ? (
-                 <img src={item.image_url || extractImageFromHtml(item.content) || ''} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="" />
-               ) : (
-                 <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-slate-300 dark:text-slate-700">
-                   <Newspaper size={48} />
-                 </div>
-               )}
+               <div className="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-slate-300 dark:text-slate-700">
+                 <Newspaper size={48} />
+               </div>
             </div>
             
             <div className="flex-grow space-y-4 w-full">

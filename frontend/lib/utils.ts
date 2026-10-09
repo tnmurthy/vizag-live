@@ -18,12 +18,6 @@ export function getBackendUrl(): string {
   return 'http://localhost:8000';
 }
 
-export function extractImageFromHtml(html: string): string | null {
-  if (!html) return null;
-  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-  return match ? match[1] : null;
-}
-
 export function getCityFromArea(area?: { name?: string; parent?: string } | null): string {
   if (!area || !area.name) return 'Visakhapatnam';
   const validCities = ['Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati', 'Kurnool'];

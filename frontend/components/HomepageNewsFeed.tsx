@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useArea } from "@/lib/AreaContext";
 import CivicCard from "./ui/CivicCard";
 import Skeleton from "./ui/Skeleton";
-import { stripHtml, extractImageFromHtml , getBackendUrl } from '@/lib/utils';
+import { stripHtml, getBackendUrl } from '@/lib/utils';
 
 const categoryStyle: Record<string, string> = {
   civic:   "bg-blue-50   text-blue-600   dark:bg-blue-900/30   dark:text-blue-400",
@@ -38,32 +38,12 @@ export default function HomepageNewsFeed() {
         const response = await fetch(url);
         if (!response.ok) throw new Error('Failed to fetch news');
         const data = await response.json();
-        // Since the backend might not be fully up, fallback if empty
-        if (data.length === 0) throw new Error('No data');
-        
         setNews(data.slice(0, 4));
       } catch (error) {
-        // Fallback to mock data for demonstration if API fails
-        setNews([
-          {
-            id: 'mock1',
-            category: 'civic',
-            published_at: new Date().toISOString(),
-            title: 'New infrastructure model launched for Greater Visakhapatnam',
-            content: 'The state government announced a revolutionary shift towards transparency in public works, introducing a blockchain-based tracking system for all road repairs.',
-            ai_relevance_score: 92,
-            is_verified: true,
-          },
-          {
-            id: 'mock2',
-            category: 'weather',
-            published_at: new Date(Date.now() - 3600000).toISOString(),
-            title: 'IMD issues yellow alert for Northern districts',
-            content: 'Heavy to very heavy rainfall expected in the next 48 hours. Citizens advised to avoid unnecessary travel.',
-            ai_relevance_score: 85,
-            is_verified: true,
-          }
-        ]);
+        // The feed used to fall back to two invented "verified" stories,
+        // one a made-up IMD alert. With no feed, it now shows nothing.
+        console.error('Could not load the news feed:', error);
+        setNews([]);
       } finally {
         setLoading(false);
       }
@@ -93,16 +73,14 @@ export default function HomepageNewsFeed() {
               </div>
             </CivicCard>
           ))
+        ) : news.length === 0 ? (
+          <p className="text-xs text-slate-500 px-1">No news to show right now.</p>
         ) : (
           news.map((item) => (
             <Link key={item.id} href={`/news/${item.id}`} className="block group">
               <CivicCard className="flex flex-row gap-4 p-4 transition-all group-hover:border-vizag-green/30 group-hover:-translate-y-0.5 group-hover:shadow-md dark:group-hover:bg-white/[0.02] duration-200">
                 <div className="w-20 h-20 rounded-xl bg-slate-100 dark:bg-white/5 flex-shrink-0 flex items-center justify-center text-2xl border border-slate-200 dark:border-white/10 overflow-hidden">
-                  {(item.image_url || extractImageFromHtml(item.content)) ? (
-                    <img src={item.image_url || extractImageFromHtml(item.content) || ''} alt={item.title} className="w-full h-full object-cover" />
-                  ) : (
-                    item.category === 'weather' ? '⛅' : '📰'
-                  )}
+                  {item.category === 'weather' ? '⛅' : '📰'}
                 </div>
                 
                 <div className="flex-1 flex flex-col justify-center min-w-0">

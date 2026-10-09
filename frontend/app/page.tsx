@@ -9,7 +9,6 @@ import { useLocale } from '@/lib/LocaleContext';
 import RegionSelector from '@/components/RegionSelector';
 import AlertBanner from '@/components/AlertBanner';
 import HeroPulseBar from '@/components/HeroPulseBar';
-import StoriesBar from '@/components/StoriesBar';
 import QuickAccessGrid from '@/components/QuickAccessGrid';
 import DailyEssentialsStrip from '@/components/DailyEssentialsStrip';
 import HomepageNewsFeed from '@/components/HomepageNewsFeed';
@@ -115,7 +114,6 @@ export default function Home() {
 
       {/* Hero Section */}
       <HeroPulseBar />
-      <StoriesBar />
       <AlertBanner />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 isolate">

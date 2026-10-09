@@ -26,14 +26,8 @@ export default function BudgetPage() {
         setBudgetItems(data);
       } catch (e) {
         console.error('Failed to load budget data', e);
-        // Fallback mock budget data matching backend model
-        setBudgetItems([
-          { category: "Education", allocation_cr: 250, percentage: 25.0 },
-          { category: "Health & Wellness", allocation_cr: 150, percentage: 15.0 },
-          { category: "Agriculture", allocation_cr: 200, percentage: 20.0 },
-          { category: "Infrastructure", allocation_cr: 300, percentage: 30.0 },
-          { category: "Others", allocation_cr: 100, percentage: 10.0 }
-        ]);
+        // No invented allocation is shown when the feed is down.
+        setBudgetItems([]);
       } finally {
         setLoading(false);
       }

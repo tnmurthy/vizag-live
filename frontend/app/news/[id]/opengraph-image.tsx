@@ -10,8 +10,9 @@ export const size = {
 export const contentType = 'image/png';
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const mockTitle = `Critical Civic Update for Ward ${id}`;
+  await params;
+  // Every shared card used to claim a critical update for "Ward <article id>".
+  const cardTitle = 'Visakhapatnam news on Vizag.live';
 
   return new ImageResponse(
     (
@@ -79,7 +80,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               maxWidth: 900,
             }}
           >
-            {mockTitle}
+            {cardTitle}
           </div>
         </div>
 
