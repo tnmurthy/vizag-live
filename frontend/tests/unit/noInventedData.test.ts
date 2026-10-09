@@ -14,6 +14,8 @@ const read = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 const SOURCE_PAGES = [
   'court', 'pollution', 'port', 'property-tax', 'businesses',
   'labour-rates', 'volunteers', 'jobs', 'public-works', 'fare-calculator',
+  // VL-TL45
+  'councillors', 'representatives', 'participate', 'water-bill', 'tidal',
 ];
 
 describe('invented data stays out', () => {
@@ -57,5 +59,24 @@ describe('invented data stays out', () => {
       const source = read(path);
       expect(source, path).not.toMatch(/<img\b|image_url \|\||extractImageFromHtml/);
     }
+  });
+});
+
+describe('VL-TL45 follow-ups', () => {
+  it('no page keeps a fixed panchang fallback', () => {
+    expect(read('app/panchang/page.tsx')).not.toMatch(/tithi: 'Shukla Dashami'/);
+  });
+
+  it('unused widgets with invented data are gone', () => {
+    for (const path of ['components/PanchangWidget.tsx', 'components/BudgetWidget.tsx']) {
+      expect(existsSync(join(ROOT, path)), path).toBe(false);
+    }
+  });
+
+  it('/sources lists every dataset and is linked from the footer and sitemap', () => {
+    expect(read('components/Footer.tsx')).toContain('href="/sources"');
+    expect(read('app/sitemap.ts')).toContain("'/sources'");
+    const data = read('lib/data/dataSources.ts');
+    for (const ticket of ['VL-TL44', 'VL-TL45']) expect(data).toContain(ticket);
   });
 });

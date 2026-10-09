@@ -31,7 +31,7 @@ export default function MobileMenu() {
       title: "Civic Action",
       items: [
         { name: "Report Issue", href: "/report", icon: AlertTriangle },
-        { name: "Ward Scorecards", href: "/councillors", icon: Users },
+        { name: "Councillors", href: "/councillors", icon: Users },
         { name: "Petitions & Action", href: "/participate", icon: FileText },
         { name: "Public Works", href: "/public-works", icon: Hammer },
         { name: "Govt Schemes", href: "/schemes", icon: FileSearch },

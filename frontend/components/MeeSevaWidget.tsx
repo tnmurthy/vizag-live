@@ -60,7 +60,7 @@ export default function MeeSevaWidget() {
                </div>
             </div>
           )) : (
-            <p className="text-[10px] text-slate-400 italic text-center py-4 uppercase font-bold">Initializing local service points...</p>
+            <p className="text-[10px] text-slate-400 italic text-center py-4 uppercase font-bold">Centre list not available yet. Search Maps for &ldquo;MeeSeva near me&rdquo;.</p>
           )}
         </div>
       </div>

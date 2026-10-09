@@ -56,6 +56,8 @@ export default function TourismPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {isLoading ? (
                 [1,2,3,4].map(i => <div key={i} className="h-40 animate-pulse bg-slate-100 rounded-2xl" />)
+              ) : attractions.length === 0 ? (
+                <p className="text-xs text-slate-500 md:col-span-2">Live status for landmarks is not available yet.</p>
               ) : (
                 attractions.map(spot => (
                   <CivicCard key={spot.id} className="group hover:border-amber-200 transition-all bg-white" accentColor="heritage">

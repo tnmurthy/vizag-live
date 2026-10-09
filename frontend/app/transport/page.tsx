@@ -82,6 +82,9 @@ export default function TransportPage() {
 
       {/* Arrival Board */}
       <div className="space-y-4">
+        {filtered.length === 0 && (
+          <p className="text-xs text-slate-500 text-center py-6">Live arrivals are not available yet.</p>
+        )}
         {filtered.map(arrival => (
           <CivicCard 
             key={arrival.id} 

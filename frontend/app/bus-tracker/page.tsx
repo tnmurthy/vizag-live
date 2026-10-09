@@ -104,7 +104,7 @@ export default function BusTrackerPage() {
                 ))}
               </div>
             ) : (
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center py-6">No arrivals match your search</p>
+              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center py-6">Live bus arrivals are not available yet.</p>
             )}
           </CivicCard>
         </div>

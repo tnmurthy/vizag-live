@@ -225,7 +225,7 @@ async def get_traffic_status(area_id: str):
 async def get_district_odop(area_id: str):
     return _odop_agent.get_district_product(area_id)
 
-@router.get("/pulse/panchang", response_model=PanchangSnapshot)
+@router.get("/pulse/panchang", response_model=Optional[PanchangSnapshot])
 async def get_daily_panchang():
     return _panchang_agent.get_daily_panchang()
 

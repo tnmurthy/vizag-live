@@ -50,3 +50,39 @@ def test_no_agent_derives_values_from_a_hash():
         source = inspect.getsource(module)
         assert "hashlib" not in source, module.__name__
         assert "md5" not in source, module.__name__
+
+
+# VL-TL45: these agents returned fixed lists presented as live: bus arrivals
+# with ETAs, tourist-spot crowd levels and waits, MeeSeva centres with invented
+# phone numbers, job postings (one a "Govt of Vizag" post), a "simulated"
+# budget, and the same panchang every day.
+from agents.civic_pride_agent import BudgetAgent
+from agents.jobs_agent import JobsAgent
+from agents.mee_seva_agent import MeeSevaAgent
+from agents.panchang_agent import PanchangAgent
+from agents.tourism_agent import TourismAgent
+from agents.transport_agent import TransportAgent
+
+
+def test_transit_arrivals_return_nothing_without_a_source():
+    assert TransportAgent().get_live_arrivals("gajuwaka", "bus") == []
+
+
+def test_tourism_status_returns_nothing_without_a_source():
+    assert TourismAgent().get_attractions_status("rk-beach") == []
+
+
+def test_mee_seva_centres_return_nothing_without_a_source():
+    assert MeeSevaAgent().get_nearby_centers("gajuwaka") == []
+
+
+def test_jobs_return_nothing_without_a_source():
+    assert JobsAgent().get_matched_jobs("gajuwaka", {}) == []
+
+
+def test_budget_returns_nothing_without_a_source():
+    assert BudgetAgent().get_budget_breakdown("gajuwaka") == []
+
+
+def test_panchang_returns_nothing_without_a_computation():
+    assert PanchangAgent().get_daily_panchang() is None

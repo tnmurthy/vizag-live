@@ -39,22 +39,8 @@ export default function PanchangPage() {
           throw new Error('API error');
         }
       } catch (error) {
-        // Fallback data
-        setPanchang({
-          date: new Date().toISOString().split('T')[0],
-          tithi: 'Shukla Dashami',
-          nakshatra: 'Uttara Phalguni',
-          yoga: 'Shubha',
-          karana: 'Bava',
-          sunrise: '05:42 AM',
-          sunset: '06:48 PM',
-          moonrise: '02:15 PM',
-          rahu_kalam: '12:00 PM - 01:30 PM',
-          gulika_kalam: '10:30 AM - 12:00 PM',
-          yamagandam: '03:00 PM - 04:30 PM',
-          abhijit_muhurta: '11:45 AM - 12:33 PM',
-          festivals: [],
-        });
+        // No fixed reading stands in when the panchang is unavailable (VL-TL45).
+        setPanchang(null);
       } finally {
         setLoading(false);
       }

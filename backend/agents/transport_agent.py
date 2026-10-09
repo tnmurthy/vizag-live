@@ -12,25 +12,7 @@ class TransitArrival(BaseModel):
 
 class TransportAgent:
     def get_live_arrivals(self, area_id: str, transit_type: str = 'train') -> List[TransitArrival]:
-        # Simulated logic for the stub
-        # In real app, we'd fetch from APSRTC Live Track API
-        return [
-            TransitArrival(
-                id="B-10K",
-                type="bus",
-                route="10K (RTC Complex to Kailasagiri)",
-                station="RTC Complex / Dwaraka Nagar",
-                eta_minutes=4,
-                status="On-time",
-                platform="Platform 2"
-            ),
-            TransitArrival(
-                id="B-38Y",
-                type="bus",
-                route="38Y (Duvvada to RTC Complex)",
-                station="Duvvada Station",
-                eta_minutes=12,
-                status="Delayed",
-                platform="Bus Stop"
-            )
-        ]
+        """No live transit feed is connected, so this returns nothing. It used to
+        return two fixed buses (10K, 38Y) with ETAs and on-time status (VL-TL45)."""
+        return []
+

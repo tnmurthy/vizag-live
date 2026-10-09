@@ -39,11 +39,7 @@ class ODOPAgent:
 
 class BudgetAgent:
     def get_budget_breakdown(self, area_id: Optional[str] = None) -> List[BudgetItem]:
-        # Simulated state-wide or district budget
-        return [
-            BudgetItem(category="Education", allocation_cr=25000, percentage=25.0),
-            BudgetItem(category="Health & Wellness", allocation_cr=15000, percentage=15.0),
-            BudgetItem(category="Agriculture", allocation_cr=20000, percentage=20.0),
-            BudgetItem(category="Infrastructure", allocation_cr=30000, percentage=30.0),
-            BudgetItem(category="Others", allocation_cr=10000, percentage=10.0)
-        ]
+        """No budget source is connected, so this returns nothing. It used to
+        return a simulated allocation (VL-TL45)."""
+        return []
+
