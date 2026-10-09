@@ -18,7 +18,7 @@ const PAGES = {
   hospitals: ['Hospitals in Visakhapatnam', 'Government and private hospitals in Visakhapatnam, with blood bank links.'],
   jobs: ['Jobs in Visakhapatnam', 'Government and private job openings and career resources for Visakhapatnam.'],
   'labour-rates': ['Minimum Wages: Andhra Pradesh', 'Where to find the minimum wages notified by the Andhra Pradesh Labour Department.'],
-  'market-rates': ['Gold, Fuel & Mandi Prices in Vizag', "Today's gold, silver, petrol, diesel and AGMARKNET mandi prices for Visakhapatnam, with source and date."],
+  'market-rates': ['Mandi Prices in Andhra Pradesh', 'Wholesale prices for onion, tomato, dals, grains and cotton in Andhra Pradesh markets, with MSPs, from Agmarknet.'],
   news: ['Visakhapatnam News', 'Local civic news from Visakhapatnam, gathered from verified sources.'],
   noc: ['Data Source Status', 'Health of the data feeds behind Vizag.live: what updated and when.'],
   notices: ['Official Alerts for Visakhapatnam', 'IMD, CWC and AP SDMA disaster and weather alerts for Visakhapatnam from NDMA SACHET.'],

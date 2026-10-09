@@ -21,6 +21,7 @@ never written here, only their names.
 | `pulse_ingestion.yml` | 03:30 and 15:30 | `backend/main_ingestion.py`: GVMC, APEPDCL outages, mandi, news, tenders, rainfall, schools |
 | `sachet_alerts.yml` | every 30 min | NDMA SACHET alerts → `frontend/public/data/alerts.json` |
 | `tech_pulse.yml` | 3× daily | Tech pulse, LLM pricing, AI market radar |
+| `mandi_sync.yml` | 03:00 and 13:00 | Andhra Pradesh mandi prices and MSPs from Agmarknet → `frontend/public/data/mandi.json` |
 | `seo_agent.yml` | daily | SEO report |
 | `deploy.yml` | push to `main` (backend paths) | Builds and deploys the Cloud Run backend |
 
@@ -28,10 +29,11 @@ never written here, only their names.
 
 **GitHub Actions secrets set:** `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TYPESAFE_API_KEY`.
 
-**Referenced by workflows but not set:** `GEMINI_API_KEY`, `AGMARKNET_API_KEY`,
-`UDISE_RESOURCE_ID`, `VAPID_PRIVATE_KEY`. Without them, news classification,
-mandi prices, school data and push notifications do not run, which is why
-those tables are empty.
+**Referenced by workflows but not set:** `GEMINI_API_KEY`, `AGMARKNET_API_KEY`
+(now used only by the schools agent as a data.gov.in key), `UDISE_RESOURCE_ID`,
+`VAPID_PRIVATE_KEY`. Without them, news classification, school data and push
+notifications do not run, which is why those tables are empty. Mandi prices
+need no key (see below).
 
 **Vercel environment variables:** `NEXT_PUBLIC_SUPABASE_URL`,
 `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable; only `vizag.ad_enquiries`

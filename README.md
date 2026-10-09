@@ -111,12 +111,14 @@ _Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [
 
 ### Owner actions (accounts and money)
 - [ ] **Rotate leaked keys.** Git history holds old values of the Gemini key (still in local `.env`), the VAPID private key and the data.gov.in (Agmarknet) key. Replace each in its provider dashboard.
-- [ ] **Set the missing GitHub secrets** `GEMINI_API_KEY`, `AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID`, `VAPID_PRIVATE_KEY`. Until then news classification, mandi prices, school data and push notifications do not run, and those tables stay empty.
+- [ ] **Set the missing GitHub secrets** `GEMINI_API_KEY`, `VAPID_PRIVATE_KEY`. Until then news classification and push notifications do not run.
+- [ ] **Schools data** needs a data.gov.in key (`AGMARKNET_API_KEY`, the name is historical) and `UDISE_RESOURCE_ID`, and the data.gov.in API is currently unreachable; find another UDISE+ source or drop the schools page. Mandi prices no longer need any key.
 - [ ] Renew `vizag.live` for 3–5 years (expires 2027-02-18).
 - [ ] Trademark application (IP India), claim social handles, apply for AdSense.
 
 ### Engineering
 - [ ] **Panchang:** `agents/panchang_agent.py` returns nothing; port telangana-live's astronomy-engine computation (TL-42) so `/panchang` shows a real daily reading.
+- [x] **Mandi prices** (VL-TL49, 2026-10-10): `backend/scripts/mandi_sync.py` reads the public Agmarknet API (no key) twice a day into `public/data/mandi.json` for Andhra Pradesh; shown on `/market-rates` and the farmers page.
 - [ ] **No source connected** for gold, fuel, traffic, bus arrivals, landmark status, job matches, budget and MeeSeva centres: wire a real source for each, or remove the page.
 - [ ] **Thin link-out pages:** about twenty routes now use `OfficialSourcePage` (court, pollution, port, property tax, water bill, councillors, …). Decide which to keep, merge or mark `noindex` so they do not count as thin content.
 - [ ] **Port page** has no link: vizagport.com did not respond to checks; confirm the Visakhapatnam Port Authority URL.

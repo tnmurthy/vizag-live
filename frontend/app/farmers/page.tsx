@@ -6,6 +6,8 @@ import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
 import { Wheat, CloudRain, Leaf, TrendingUp, Sprout, BarChart3, Sun, Droplets } from 'lucide-react';
 import { getBackendUrl } from '@/lib/utils';
+import { loadMandi, type MandiSnapshot } from '@/lib/mandi';
+import { BasketTable, MandiSource } from '@/components/MandiTables';
 
 interface CropAdvisory {
   id: string;
@@ -15,19 +17,10 @@ interface CropAdvisory {
   district: string;
 }
 
-interface MandiPrice {
-  id: string;
-  commodity: string;
-  market: string;
-  min_price: number;
-  max_price: number;
-  modal_price: number;
-  date: string;
-}
 
 export default function FarmersPage() {
   const [advisories, setAdvisories] = useState<CropAdvisory[]>([]);
-  const [mandi, setMandi] = useState<MandiPrice[]>([]);
+  const [mandi, setMandi] = useState<MandiSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -35,28 +28,18 @@ export default function FarmersPage() {
       setLoading(true);
       try {
         const backendUrl = getBackendUrl();
-        const [agriRes, mandiRes] = await Promise.all([
+        const [agriRes, mandiData] = await Promise.all([
           fetch(`${backendUrl}/api/v2/civic/pulse/parity/agri`).catch(() => null),
-          fetch(`${backendUrl}/api/v2/civic/pulse/rates/market`).catch(() => null),
+          loadMandi(),
         ]);
+        setMandi(mandiData);
 
         if (agriRes?.ok) {
           const data = await agriRes.json();
           setAdvisories(data);
-        } else {
-          // Fallback advisory data for AP/Vizag
-          setAdvisories([
-            { id: '1', crop: 'Paddy (Kharif)', season: 'Kharif 2026', advisory: 'Pre-monsoon land preparation recommended. Apply basal dose of DAP at 100 kg/ha.', district: 'Visakhapatnam' },
-            { id: '2', crop: 'Sugar Cane', season: 'Kharif 2026', advisory: 'Anakapalle market rates for Jaggery are rising. Ensure timely harvest and transport.', district: 'Anakapalle' },
-            { id: '3', crop: 'Maize', season: 'Kharif 2026', advisory: 'Seed treatment with Thiram @ 3g/kg recommended. Ensure proper spacing of 60x20 cm.', district: 'Vizianagaram' },
-            { id: '4', crop: 'Groundnut', season: 'Kharif 2026', advisory: 'Apply Gypsum @ 500 kg/ha at the time of pegging for better pod development.', district: 'Srikakulam' },
-          ]);
         }
-
-        if (mandiRes?.ok) {
-          const data = await mandiRes.json();
-          setMandi(data);
-        }
+        // No stand-in advisories: four invented ones with chemical doses used
+        // to show whenever the API was down (VL-TL49).
       } catch (error) {
         console.error('Farmers data fetch error:', error);
       } finally {
@@ -66,12 +49,9 @@ export default function FarmersPage() {
     fetchData();
   }, []);
 
-  const formatCurrency = (val: number) =>
-    new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(val);
-
   const quickLinks = [
-    { name: 'YSR Rythu Bharosa', desc: '₹13,500/year input support', href: '/schemes', icon: Sprout, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
-    { name: 'Mandi Prices', desc: 'Live commodity rates', href: '/market-rates', icon: BarChart3, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-500/10' },
+    { name: 'Farmer Schemes', desc: 'Input support, insurance, PM-KISAN', href: '/schemes', icon: Sprout, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-500/10' },
+    { name: 'Mandi Prices', desc: 'Wholesale prices and MSPs', href: '/market-rates', icon: BarChart3, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-500/10' },
     { name: 'Weather Alerts', desc: 'IMD forecasts & rainfall', href: '/news', icon: CloudRain, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-500/10' },
     { name: 'Water Status', desc: 'Irrigation & supply', href: '/water', icon: Droplets, color: 'text-cyan-500', bg: 'bg-cyan-50 dark:bg-cyan-500/10' },
   ];
@@ -112,9 +92,10 @@ export default function FarmersPage() {
           <Leaf size={24} className="text-green-500" />
           <CloudRain size={24} className="text-blue-500" />
         </div>
-        <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Kharif Season 2026</h2>
+        <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Weather for farmers</h2>
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-          Southwest monsoon expected by June 15. Pre-monsoon preparation advisory active across all districts.
+          For district forecasts and agromet advisories, see{' '}
+          <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer" className="underline">IMD</a>.
         </p>
       </CivicCard>
 
@@ -126,6 +107,9 @@ export default function FarmersPage() {
           </div>
         ) : (
           <div className="space-y-4">
+            {advisories.length === 0 && (
+              <p className="text-sm text-slate-500">No crop advisories are available right now.</p>
+            )}
             {advisories.map((item) => (
               <div key={item.id} className="p-4 rounded-xl bg-white dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 hover:border-green-200 dark:hover:border-green-500/20 transition-colors">
                 <div className="flex items-center flex-wrap gap-3 mb-2">
@@ -141,30 +125,12 @@ export default function FarmersPage() {
       </CivicCard>
 
       {/* Mandi Snapshot */}
-      {mandi.length > 0 && (
-        <CivicCard title="Mandi Price Snapshot" accentColor="alert">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-slate-100 dark:border-white/5">
-                  <th className="pb-3 pr-4">Commodity</th>
-                  <th className="pb-3 pr-4">Market</th>
-                  <th className="pb-3 text-right">Modal Price</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-50 dark:divide-white/5">
-                {mandi.slice(0, 8).map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors">
-                    <td className="py-3 pr-4 font-bold text-slate-900 dark:text-white">{item.commodity}</td>
-                    <td className="py-3 pr-4 text-slate-500 dark:text-slate-400">{item.market}</td>
-                    <td className="py-3 text-right font-mono font-bold text-slate-900 dark:text-white">{formatCurrency(item.modal_price)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <Link href="/market-rates" className="block text-center mt-4 text-xs font-bold uppercase tracking-widest text-vizag-green hover:underline">
-            View All Market Rates →
+      {mandi && (
+        <CivicCard title="Mandi Price Snapshot" accentColor="alert" className="space-y-3">
+          <BasketTable data={mandi} limit={8} />
+          <MandiSource data={mandi} />
+          <Link href="/market-rates" className="block text-center mt-2 text-xs font-bold uppercase tracking-widest text-vizag-green hover:underline">
+            All mandi prices and MSPs →
           </Link>
         </CivicCard>
       )}
@@ -173,10 +139,9 @@ export default function FarmersPage() {
       <CivicCard title="Active Farmer Schemes" accentColor="civic">
         <div className="space-y-3">
           {[
-            { name: 'YSR Rythu Bharosa', benefit: '₹13,500/year', status: 'Active' },
-            { name: 'YSR Bima', benefit: 'Life insurance cover of ₹5 lakh', status: 'Active' },
-            { name: 'PM-KISAN', benefit: '₹6,000/year in 3 instalments', status: 'Active' },
-            { name: 'Crop Insurance (PMFBY)', benefit: 'Premium subsidy for Kharif crops', status: 'Enrollment Open' },
+            { name: 'PM-KISAN', benefit: '₹6,000/year in 3 instalments', status: 'Central' },
+            { name: 'Crop Insurance (PMFBY)', benefit: 'Subsidised crop insurance; enrol before each season cut-off date', status: 'Central' },
+            { name: 'State input support', benefit: 'Andhra Pradesh per-farmer support; see the schemes page for the current scheme', status: 'State' },
           ].map((scheme, i) => (
             <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-white/[0.02] border border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-colors">
               <div>

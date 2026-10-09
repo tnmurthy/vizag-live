@@ -96,13 +96,12 @@ def test_runner_passes_each_agents_count_to_the_monitor():
 def test_every_ingestion_agent_reports_a_count():
     """Each entry point main_ingestion runs must return how much it stored."""
     import inspect
-    from agents import (gvmc_scraper, mandi_scraper, news_agent, power_scraper,
+    from agents import (gvmc_scraper, news_agent, power_scraper,
                         rainfall_scraper, rates_scraper, schools_scraper, tender_scraper)
     entry_points = [
         gvmc_scraper.GVMCScraper.scrape_reservoir_levels,
         gvmc_scraper.GVMCScraper.scrape_supply_timings,
         power_scraper.PowerScraper.scrape_active_outages,
-        mandi_scraper.MandiScraper.scrape_daily_prices,
         rates_scraper.RatesScraper.scrape_and_update_rates,
         news_agent.NewsAgent.discover_news,
         tender_scraper.TenderScraper.scrape_active_tenders,

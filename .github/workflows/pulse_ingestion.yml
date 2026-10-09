@@ -7,7 +7,8 @@ name: Pulse Ingestion Engine (V2)
 # the AP DES weather network, which updates its 24-hour totals at 08:30 IST.
 # Other agents still store nothing until their key or source exists:
 #   - news            needs a working GEMINI_API_KEY secret (VZ-20)
-#   - mandi, schools  need AGMARKNET_API_KEY / UDISE_RESOURCE_ID (data.gov.in)
+#   - schools         needs AGMARKNET_API_KEY / UDISE_RESOURCE_ID (data.gov.in)
+#   - mandi prices    moved to mandi_sync.yml (Agmarknet, no key)
 #   - power, tenders, GVMC reservoirs: source pages are gone (VZ-19)
 # Two runs a day use about 120 of the private repo's 2,000 free minutes.
 

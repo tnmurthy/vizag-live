@@ -3,7 +3,6 @@ import time
 from datetime import datetime
 from agents.gvmc_scraper import GVMCScraper
 from agents.power_scraper import PowerScraper
-from agents.mandi_scraper import MandiScraper
 from agents.rates_scraper import RatesScraper
 from agents.news_agent import NewsAgent
 from agents.tender_scraper import TenderScraper
@@ -30,10 +29,9 @@ class MainIngestion:
         self._execute_agent("Power_Outage_Scraper", lambda: power.scrape_active_outages("Visakhapatnam"))
         
         # 2. Market & News
-        # MandiScraper now calls the live AGMARKNET data.gov.in API.
-        # Requires AGMARKNET_API_KEY in .env  (free: https://data.gov.in/user/register)
-        mandi = MandiScraper()
-        self._execute_agent("Mandi_AGMARKNET", mandi.scrape_daily_prices)
+        # Mandi prices are no longer ingested here: the data.gov.in API the
+        # old MandiScraper used is unavailable. scripts/mandi_sync.py writes a
+        # daily Agmarknet snapshot instead (VL-TL49).
         
         rates = RatesScraper()
         self._execute_agent("Rates_Scraper", rates.scrape_and_update_rates)
