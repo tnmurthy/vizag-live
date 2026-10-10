@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated_at": "2026-10-09T04:25:47.263758+00:00",
+    "generated_at": "2026-10-10T04:11:01.120532+00:00",
     "base_url": "https://www.vizag.live",
     "agent": "VizagLive Autonomous OpenSEO Agent v2.0",
-    "total_routes_checked": 54,
-    "passed_routes": 54,
+    "total_routes_checked": 55,
+    "passed_routes": 55,
     "failed_routes": 0,
-    "warned_routes": 17,
+    "warned_routes": 19,
     "overall_seo_health_score": 100,
     "aeo_discovery_score": 100
   },
@@ -79,6 +79,7 @@
       "/schemes",
       "/seethammadhara",
       "/sos",
+      "/sources",
       "/tech-pulse",
       "/tenders",
       "/tidal",
@@ -134,6 +135,7 @@
       "/schemes",
       "/seethammadhara",
       "/sos",
+      "/sources",
       "/tech-pulse",
       "/tenders",
       "/tidal",
@@ -184,7 +186,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 93
+      "response_time_ms": 35
     },
     {
       "route": "/ai-assistant",
@@ -203,7 +205,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 327
+      "response_time_ms": 51
     },
     {
       "route": "/anakapalle",
@@ -224,7 +226,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 1192
+      "response_time_ms": 1567
     },
     {
       "route": "/aqi",
@@ -243,7 +245,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 327
+      "response_time_ms": 29
     },
     {
       "route": "/auto-nagar",
@@ -264,7 +266,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 614
+      "response_time_ms": 519
     },
     {
       "route": "/beach-safety",
@@ -283,7 +285,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 359
+      "response_time_ms": 35
     },
     {
       "route": "/bheemili",
@@ -304,7 +306,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 288
+      "response_time_ms": 520
     },
     {
       "route": "/budget",
@@ -323,7 +325,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 344
+      "response_time_ms": 28
     },
     {
       "route": "/bus-tracker",
@@ -331,18 +333,20 @@
       "status_code": 200,
       "title": "Vizag Bus Routes | Vizag.live",
       "title_length": 29,
-      "description": "APSRTC city bus routes and services in Visakhapatnam.",
-      "description_length": 53,
+      "description": "APSRTC city bus routes in Visakhapatnam.",
+      "description_length": 40,
       "canonical": "https://www.vizag.live/bus-tracker",
       "og_title": "Vizag Bus Routes | Vizag.live",
-      "og_description": "APSRTC city bus routes and services in Visakhapatnam.",
+      "og_description": "APSRTC city bus routes in Visakhapatnam.",
       "og_image": "https://www.vizag.live/og-image.png",
       "has_json_ld": false,
       "json_ld_types": [],
       "issues": [],
-      "warnings": [],
+      "warnings": [
+        "Description is brief (<50 chars)"
+      ],
       "passed": true,
-      "response_time_ms": 356
+      "response_time_ms": 26
     },
     {
       "route": "/businesses",
@@ -361,7 +365,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 330
+      "response_time_ms": 27
     },
     {
       "route": "/certificates",
@@ -380,26 +384,26 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 321
+      "response_time_ms": 28
     },
     {
       "route": "/councillors",
       "url": "https://www.vizag.live/councillors",
       "status_code": 200,
-      "title": "GVMC Ward Councillors | Vizag.live",
-      "title_length": 34,
-      "description": "Find your Greater Visakhapatnam ward councillor and their contact details.",
-      "description_length": 74,
+      "title": "Councillors & MLAs: Visakhapatnam | Vizag.live",
+      "title_length": 46,
+      "description": "Where to find official details of GVMC councillors, MLAs and MPs for Visakhapatnam.",
+      "description_length": 83,
       "canonical": "https://www.vizag.live/councillors",
-      "og_title": "GVMC Ward Councillors | Vizag.live",
-      "og_description": "Find your Greater Visakhapatnam ward councillor and their contact details.",
+      "og_title": "Councillors & MLAs: Visakhapatnam | Vizag.live",
+      "og_description": "Where to find official details of GVMC councillors, MLAs and MPs for Visakhapatnam.",
       "og_image": "https://www.vizag.live/og-image.png",
       "has_json_ld": false,
       "json_ld_types": [],
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 402
+      "response_time_ms": 52
     },
     {
       "route": "/court",
@@ -418,26 +422,26 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 378
+      "response_time_ms": 27
     },
     {
       "route": "/fare-calculator",
       "url": "https://www.vizag.live/fare-calculator",
       "status_code": 200,
-      "title": "Auto & Cab Fare Calculator | Vizag.live",
-      "title_length": 39,
-      "description": "Estimate auto-rickshaw and cab fares in Visakhapatnam.",
-      "description_length": 54,
+      "title": "Auto & Cab Fares: Visakhapatnam | Vizag.live",
+      "title_length": 44,
+      "description": "Where to find notified auto-rickshaw and taxi fares for Visakhapatnam.",
+      "description_length": 70,
       "canonical": "https://www.vizag.live/fare-calculator",
-      "og_title": "Auto & Cab Fare Calculator | Vizag.live",
-      "og_description": "Estimate auto-rickshaw and cab fares in Visakhapatnam.",
+      "og_title": "Auto & Cab Fares: Visakhapatnam | Vizag.live",
+      "og_description": "Where to find notified auto-rickshaw and taxi fares for Visakhapatnam.",
       "og_image": "https://www.vizag.live/og-image.png",
       "has_json_ld": false,
       "json_ld_types": [],
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 347
+      "response_time_ms": 77
     },
     {
       "route": "/farmers",
@@ -456,7 +460,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 304
+      "response_time_ms": 38
     },
     {
       "route": "/gajuwaka",
@@ -477,7 +481,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 509
+      "response_time_ms": 523
     },
     {
       "route": "/hospitals",
@@ -496,7 +500,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 344
+      "response_time_ms": 50
     },
     {
       "route": "/jobs",
@@ -515,7 +519,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 328
+      "response_time_ms": 25
     },
     {
       "route": "/kurmannapalem",
@@ -536,26 +540,26 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 269
+      "response_time_ms": 288
     },
     {
       "route": "/labour-rates",
       "url": "https://www.vizag.live/labour-rates",
       "status_code": 200,
-      "title": "Minimum Wage Rates: Andhra Pradesh | Vizag.live",
-      "title_length": 47,
-      "description": "Minimum daily wage rates for workers in Andhra Pradesh.",
-      "description_length": 55,
+      "title": "Minimum Wages: Andhra Pradesh | Vizag.live",
+      "title_length": 42,
+      "description": "Where to find the minimum wages notified by the Andhra Pradesh Labour Department.",
+      "description_length": 81,
       "canonical": "https://www.vizag.live/labour-rates",
-      "og_title": "Minimum Wage Rates: Andhra Pradesh | Vizag.live",
-      "og_description": "Minimum daily wage rates for workers in Andhra Pradesh.",
+      "og_title": "Minimum Wages: Andhra Pradesh | Vizag.live",
+      "og_description": "Where to find the minimum wages notified by the Andhra Pradesh Labour Department.",
       "og_image": "https://www.vizag.live/og-image.png",
       "has_json_ld": false,
       "json_ld_types": [],
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 289
+      "response_time_ms": 37
     },
     {
       "route": "/madhurawada",
@@ -576,26 +580,26 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 455
+      "response_time_ms": 563
     },
     {
       "route": "/market-rates",
       "url": "https://www.vizag.live/market-rates",
       "status_code": 200,
-      "title": "Gold, Fuel & Mandi Prices in Vizag | Vizag.live",
-      "title_length": 47,
-      "description": "Today's gold, silver, petrol, diesel and AGMARKNET mandi prices for Visakhapatnam, with source and date.",
-      "description_length": 104,
+      "title": "Mandi Prices in Andhra Pradesh | Vizag.live",
+      "title_length": 43,
+      "description": "Wholesale prices for onion, tomato, dals, grains and cotton in Andhra Pradesh markets, with MSPs, from Agmarknet.",
+      "description_length": 113,
       "canonical": "https://www.vizag.live/market-rates",
-      "og_title": "Gold, Fuel & Mandi Prices in Vizag | Vizag.live",
-      "og_description": "Today's gold, silver, petrol, diesel and AGMARKNET mandi prices for Visakhapatnam, with source and date.",
+      "og_title": "Mandi Prices in Andhra Pradesh | Vizag.live",
+      "og_description": "Wholesale prices for onion, tomato, dals, grains and cotton in Andhra Pradesh markets, with MSPs, from Agmarknet.",
       "og_image": "https://www.vizag.live/og-image.png",
       "has_json_ld": false,
       "json_ld_types": [],
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 319
+      "response_time_ms": 32
     },
     {
       "route": "/mvp-colony",
@@ -616,7 +620,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 267
+      "response_time_ms": 297
     },
     {
       "route": "/news",
@@ -637,7 +641,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 303
+      "response_time_ms": 32
     },
     {
       "route": "/noc",
@@ -656,7 +660,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 348
+      "response_time_ms": 54
     },
     {
       "route": "/notices",
@@ -675,7 +679,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 313
+      "response_time_ms": 28
     },
     {
       "route": "/panchang",
@@ -694,26 +698,28 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 346
+      "response_time_ms": 25
     },
     {
       "route": "/participate",
       "url": "https://www.vizag.live/participate",
       "status_code": 200,
-      "title": "Petitions & Civic Action | Vizag.live",
+      "title": "Take Part: Visakhapatnam | Vizag.live",
       "title_length": 37,
-      "description": "Petitions and ways to take part in civic decisions in Visakhapatnam.",
-      "description_length": 68,
+      "description": "Ways to raise civic problems in Visakhapatnam.",
+      "description_length": 46,
       "canonical": "https://www.vizag.live/participate",
-      "og_title": "Petitions & Civic Action | Vizag.live",
-      "og_description": "Petitions and ways to take part in civic decisions in Visakhapatnam.",
+      "og_title": "Take Part: Visakhapatnam | Vizag.live",
+      "og_description": "Ways to raise civic problems in Visakhapatnam.",
       "og_image": "https://www.vizag.live/og-image.png",
       "has_json_ld": false,
       "json_ld_types": [],
       "issues": [],
-      "warnings": [],
+      "warnings": [
+        "Description is brief (<50 chars)"
+      ],
       "passed": true,
-      "response_time_ms": 312
+      "response_time_ms": 34
     },
     {
       "route": "/pendurthi",
@@ -734,7 +740,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 493
+      "response_time_ms": 554
     },
     {
       "route": "/pharmacy",
@@ -755,7 +761,7 @@
         "Description is brief (<50 chars)"
       ],
       "passed": true,
-      "response_time_ms": 308
+      "response_time_ms": 28
     },
     {
       "route": "/pollution",
@@ -774,7 +780,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 321
+      "response_time_ms": 35
     },
     {
       "route": "/port",
@@ -793,7 +799,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 356
+      "response_time_ms": 27
     },
     {
       "route": "/power",
@@ -812,7 +818,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 341
+      "response_time_ms": 31
     },
     {
       "route": "/privacy",
@@ -831,7 +837,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 311
+      "response_time_ms": 33
     },
     {
       "route": "/property-tax",
@@ -850,7 +856,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 325
+      "response_time_ms": 29
     },
     {
       "route": "/public-works",
@@ -869,7 +875,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 332
+      "response_time_ms": 28
     },
     {
       "route": "/report",
@@ -888,7 +894,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 279
+      "response_time_ms": 27
     },
     {
       "route": "/representatives",
@@ -907,7 +913,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 312
+      "response_time_ms": 24
     },
     {
       "route": "/rti",
@@ -926,7 +932,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 345
+      "response_time_ms": 34
     },
     {
       "route": "/rushikonda",
@@ -947,7 +953,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 500
+      "response_time_ms": 507
     },
     {
       "route": "/schemes",
@@ -966,7 +972,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 300
+      "response_time_ms": 60
     },
     {
       "route": "/seethammadhara",
@@ -987,7 +993,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 452
+      "response_time_ms": 516
     },
     {
       "route": "/sos",
@@ -1006,7 +1012,26 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 296
+      "response_time_ms": 25
+    },
+    {
+      "route": "/sources",
+      "url": "https://www.vizag.live/sources",
+      "status_code": 200,
+      "title": "Data Sources | Vizag.live",
+      "title_length": 25,
+      "description": "Where every live figure on Vizag.live comes from, how often it updates, and our corrections.",
+      "description_length": 92,
+      "canonical": "https://www.vizag.live/sources",
+      "og_title": "Data Sources | Vizag.live",
+      "og_description": "Where every live figure on Vizag.live comes from, how often it updates, and our corrections.",
+      "og_image": "https://www.vizag.live/og-image.png",
+      "has_json_ld": false,
+      "json_ld_types": [],
+      "issues": [],
+      "warnings": [],
+      "passed": true,
+      "response_time_ms": 31
     },
     {
       "route": "/tech-pulse",
@@ -1025,7 +1050,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 387
+      "response_time_ms": 35
     },
     {
       "route": "/tenders",
@@ -1046,26 +1071,26 @@
         "Description is brief (<50 chars)"
       ],
       "passed": true,
-      "response_time_ms": 372
+      "response_time_ms": 36
     },
     {
       "route": "/tidal",
       "url": "https://www.vizag.live/tidal",
       "status_code": 200,
-      "title": "Tide Times: Visakhapatnam | Vizag.live",
-      "title_length": 38,
-      "description": "High and low tide information for the Visakhapatnam coast.",
-      "description_length": 58,
+      "title": "Sea & Tide Conditions: Visakhapatnam | Vizag.live",
+      "title_length": 49,
+      "description": "Where to find official tide, wave and fishermen warnings for the Visakhapatnam coast.",
+      "description_length": 85,
       "canonical": "https://www.vizag.live/tidal",
-      "og_title": "Tide Times: Visakhapatnam | Vizag.live",
-      "og_description": "High and low tide information for the Visakhapatnam coast.",
+      "og_title": "Sea & Tide Conditions: Visakhapatnam | Vizag.live",
+      "og_description": "Where to find official tide, wave and fishermen warnings for the Visakhapatnam coast.",
       "og_image": "https://www.vizag.live/og-image.png",
       "has_json_ld": false,
       "json_ld_types": [],
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 340
+      "response_time_ms": 33
     },
     {
       "route": "/tourism",
@@ -1084,7 +1109,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 338
+      "response_time_ms": 33
     },
     {
       "route": "/traffic",
@@ -1105,7 +1130,7 @@
         "Description is brief (<50 chars)"
       ],
       "passed": true,
-      "response_time_ms": 323
+      "response_time_ms": 39
     },
     {
       "route": "/transport",
@@ -1124,7 +1149,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 335
+      "response_time_ms": 25
     },
     {
       "route": "/visakhapatnam",
@@ -1145,7 +1170,7 @@
         "Missing rel='canonical' tag"
       ],
       "passed": true,
-      "response_time_ms": 485
+      "response_time_ms": 507
     },
     {
       "route": "/volunteers",
@@ -1166,7 +1191,7 @@
         "Description is brief (<50 chars)"
       ],
       "passed": true,
-      "response_time_ms": 336
+      "response_time_ms": 25
     },
     {
       "route": "/water",
@@ -1185,7 +1210,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 305
+      "response_time_ms": 41
     },
     {
       "route": "/water-bill",
@@ -1206,7 +1231,7 @@
         "Description is brief (<50 chars)"
       ],
       "passed": true,
-      "response_time_ms": 334
+      "response_time_ms": 35
     },
     {
       "route": "/water-quality",
@@ -1225,7 +1250,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 343
+      "response_time_ms": 25
     }
   ]
 }
