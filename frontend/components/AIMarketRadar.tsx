@@ -28,15 +28,19 @@ interface AIMarketRadarProps {
 }
 
 export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
-  const [activeTab, setActiveTab] = useState<"trending" | "leaders" | "sunset" | "spotlight">("spotlight");
-  const { trendingModels, marketLeaders, sunsetRadar, spotlight, updatedAt } = initialData;
+  const { trendingModels, marketLeaders, sunsetRadar, spotlight, updatedAt, source } = initialData;
+  // Real trending first; the featured spotlight only when there is none (VL-TL50).
+  const [activeTab, setActiveTab] = useState<"trending" | "leaders" | "sunset" | "spotlight">(
+    trendingModels.length > 0 ? "trending" : "spotlight",
+  );
+  const isLive = source === "hf-trending-live" && trendingModels.length > 0;
 
   const formattedDate = (() => {
     try {
       const d = new Date(updatedAt);
-      return isNaN(d.getTime()) ? "Today" : d.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
+      return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" });
     } catch {
-      return "Current";
+      return "";
     }
   })();
 
@@ -53,13 +57,15 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
               <h2 className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
                 AI Intelligence &amp; Market Radar
               </h2>
+              {isLive && (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                Live Pulse
-              </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                  Live Pulse
+                </span>
+              )}
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Tracking state-of-the-art architectures, Hugging Face trends, arena dominance &amp; deprecations • Updated {formattedDate}
+              Trending models on Hugging Face{formattedDate ? ` · Updated ${formattedDate}` : ""}
             </p>
           </div>
         </div>
@@ -76,7 +82,7 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
             }`}
           >
             <Sparkles size={14} />
-            <span>Jev &amp; Systems</span>
+            <span>Featured: Jev</span>
           </button>
           <button
             type="button"
@@ -90,6 +96,7 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
             <Flame size={14} className="text-orange-500" />
             <span>HF Trending</span>
           </button>
+          {marketLeaders.length > 0 && (
           <button
             type="button"
             onClick={() => setActiveTab("leaders")}
@@ -102,6 +109,8 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
             <Award size={14} className="text-amber-500" />
             <span>Market Leaders</span>
           </button>
+          )}
+          {sunsetRadar.length > 0 && (
           <button
             type="button"
             onClick={() => setActiveTab("sunset")}
@@ -114,6 +123,7 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
             <AlertTriangle size={14} className="text-rose-500" />
             <span>Sunset Watch</span>
           </button>
+          )}
         </div>
       </div>
 
@@ -126,10 +136,10 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 text-xs font-black tracking-wider uppercase rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                      Architecture Breakthrough
+                      Featured
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">
-                      by {spotlight.creator}
+                      by {spotlight.creator}{spotlight.figuresSource ? ` · ${spotlight.figuresSource}` : ""}
                     </span>
                   </div>
                   <h3 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white mt-1">
@@ -237,7 +247,9 @@ export default function AIMarketRadar({ initialData }: AIMarketRadarProps) {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Top models capturing open-source developer velocity across modalities, vision-language, and edge reasoning.
+                {trendingModels.length > 0
+                  ? "Models trending on Hugging Face right now."
+                  : "Trending models are not available right now."}
               </p>
               <a
                 href="https://huggingface.co/models?sort=trending"

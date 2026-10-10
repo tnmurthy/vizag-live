@@ -57,6 +57,9 @@ export interface ArchitectureSpotlight {
   hfRepoUrl?: string;
   demoUrl?: string;
   sdkUsageSnippet?: string;
+  /** A featured model, not a ranking; figures are the developer's own. */
+  featured?: boolean;
+  figuresSource?: string;
 }
 
 export interface AIMarketPulseData {
@@ -68,175 +71,19 @@ export interface AIMarketPulseData {
   spotlight: ArchitectureSpotlight;
 }
 
+// When the radar file cannot be read the page shows no trending, leader or
+// sunset entries. The old fallback inserted JEV-27B-VL as #1 trending with
+// fixed counts and listed 2025 models as today's leaders (VL-TL50).
 export const FALLBACK_MARKET_PULSE: AIMarketPulseData = {
-  updatedAt: "2026-10-07T05:00:00Z",
-  source: "snapshot-verified",
-  trendingModels: [
-    {
-      id: "autotrust/JEV-27B-VL",
-      name: "JEV-27B-VL",
-      author: "autotrust",
-      downloads: 1525286,
-      likes: 1041,
-      pipelineTag: "image-text-to-text",
-      numParameters: 27781427952,
-      description: "Dual-system multimodal decision & reasoning foundation (System 1 fast classification + System 2 thought)",
-      avatarUrl: "https://cdn-avatars.huggingface.co/v1/production/uploads/663b77dda14bfb0a2d41b6aa/6sRaDSlKnKIPlf5pH9E02.jpeg"
-    },
-    {
-      id: "Cloudflare/clef",
-      name: "clef (27B Multimodal)",
-      author: "Cloudflare",
-      downloads: 7255,
-      likes: 1715,
-      pipelineTag: "image-text-to-text",
-      numParameters: 27356728560,
-      description: "Cloudflare edge-optimized vision-language backbone for instantaneous UI & edge reasoning",
-      avatarUrl: "https://cdn-avatars.huggingface.co/v1/production/uploads/650bb539ba3bc336065efadd/kMhNB7BzPxsPBeg0Kc982.png"
-    },
-    {
-      id: "Lightricks/LTX-2.5",
-      name: "LTX-2.5",
-      author: "Lightricks",
-      downloads: 1679035,
-      likes: 6692,
-      pipelineTag: "image-to-video",
-      description: "State-of-the-art open diffusion model for high-fidelity 4K cinematic video generation"
-    },
-    {
-      id: "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
-      name: "Qwen-Image-2.1 Uncensored GGUF",
-      author: "abenzerps",
-      downloads: 1721760,
-      likes: 3462,
-      pipelineTag: "text-to-image",
-      numParameters: 7115124736,
-      description: "Quantized community image synthesis model runnable on consumer GPUs via llama.cpp"
-    },
-    {
-      id: "deepseek-ai/DeepSeek-R1",
-      name: "DeepSeek-R1 Community Distills",
-      author: "deepseek-ai",
-      downloads: 2450000,
-      likes: 8900,
-      pipelineTag: "text-generation",
-      description: "Open-weights reasoning model matching frontier math/code benchmarks with transparent thought chains"
-    }
-  ],
-  marketLeaders: [
-    {
-      id: "anthropic/claude-3.7-sonnet",
-      name: "Claude 3.7 Sonnet (Hybrid Reasoning)",
-      provider: "Anthropic",
-      role: "code-specialist",
-      arenaElo: 1385,
-      codingBenchmarkScore: "70.3% SWE-bench Verified",
-      pricingSummary: "$3.00 / $15.00 per 1M tokens",
-      speedTokensPerSec: 72,
-      sweetSpot: "Gold standard for full-stack engineering, multi-turn bug hunting, and tool use",
-      isDominant: true
-    },
-    {
-      id: "deepseek/deepseek-r1",
-      name: "DeepSeek R1 (Full 671B)",
-      provider: "DeepSeek",
-      role: "reasoning",
-      arenaElo: 1362,
-      codingBenchmarkScore: "49.2% SWE-bench Verified",
-      pricingSummary: "$0.55 / $2.19 per 1M tokens",
-      speedTokensPerSec: 38,
-      sweetSpot: "Exceptional cost-to-reasoning ratio; excels at formal logic, math & algorithmic synthesis",
-      isDominant: true
-    },
-    {
-      id: "google/gemini-2.0-flash-001",
-      name: "Gemini 2.0 Flash",
-      provider: "Google",
-      role: "frontier-agent",
-      arenaElo: 1340,
-      codingBenchmarkScore: "62.8% HumanEval+",
-      pricingSummary: "$0.10 / $0.40 per 1M tokens",
-      speedTokensPerSec: 135,
-      sweetSpot: "Ultra-fast multimodal agent loops with 1M native context window at near-zero token cost",
-      isDominant: false
-    },
-    {
-      id: "openai/o3-mini",
-      name: "OpenAI o3-mini",
-      provider: "OpenAI",
-      role: "reasoning",
-      arenaElo: 1358,
-      codingBenchmarkScore: "73.1% CodeForces Elo equivalent",
-      pricingSummary: "$1.10 / $4.40 per 1M tokens",
-      speedTokensPerSec: 85,
-      sweetSpot: "High-speed reasoning with configurable effort tiers for competition math and STEM analysis",
-      isDominant: false
-    }
-  ],
-  sunsetRadar: [
-    {
-      id: "gpt-3.5-turbo-legacy",
-      modelName: "GPT-3.5-Turbo (0301 / 0613 checkpoints)",
-      provider: "OpenAI",
-      status: "deprecated",
-      cutoffDate: "Deprecated / Sunset Phase",
-      statusBadge: "Critical",
-      impactSummary: "All legacy 0301/0613 endpoints shut down. Traffic must route to GPT-4o mini or Gemini 2.0 Flash.",
-      recommendedSuccessor: {
-        id: "openai/gpt-4o-mini",
-        name: "GPT-4o mini",
-        speedDelta: "+2.4x Faster",
-        costDelta: "66% Cheaper ($0.15 vs $0.50)"
-      }
-    },
-    {
-      id: "claude-2-legacy",
-      modelName: "Claude 2.0 & Claude 2.1",
-      provider: "Anthropic",
-      status: "deprecated",
-      cutoffDate: "Retiring from Anthropic API",
-      statusBadge: "Critical",
-      impactSummary: "Early Anthropic 200k models being phased out in favor of 3.5 Haiku and Sonnet architectures.",
-      recommendedSuccessor: {
-        id: "anthropic/claude-3.5-haiku",
-        name: "Claude 3.5 Haiku",
-        speedDelta: "+4.1x Faster",
-        costDelta: "80% Cheaper ($0.80 vs $8.00)"
-      }
-    },
-    {
-      id: "gemini-1.0-pro-preview",
-      modelName: "Gemini 1.0 Pro & early 1.5 preview checkpoints",
-      provider: "Google",
-      status: "sunset-imminent",
-      cutoffDate: "Mid 2025",
-      statusBadge: "Warning",
-      impactSummary: "v1beta endpoints for Gemini 1.0 pro returning deprecation warnings; upgrade to 2.0 Flash or Flash-Lite.",
-      recommendedSuccessor: {
-        id: "google/gemini-2.0-flash-lite-001",
-        name: "Gemini 2.0 Flash-Lite",
-        speedDelta: "+3.8x Faster",
-        costDelta: "85% Cheaper ($0.075 vs $0.50)"
-      }
-    },
-    {
-      id: "claude-3-opus-legacy",
-      modelName: "Claude 3 Opus (Original)",
-      provider: "Anthropic",
-      status: "legacy-support",
-      cutoffDate: "Superseded by 3.5 Sonnet / 3.7",
-      statusBadge: "Notice",
-      impactSummary: "3 Opus remains available but costs $15/$75 per M tokens while 3.5/3.7 Sonnet outscores it in code and logic.",
-      recommendedSuccessor: {
-        id: "anthropic/claude-3.7-sonnet",
-        name: "Claude 3.7 Sonnet",
-        speedDelta: "+2.1x Faster",
-        costDelta: "80% Cheaper ($3/$15 vs $15/$75)"
-      }
-    }
-  ],
+  updatedAt: "",
+  source: "unavailable",
+  trendingModels: [],
+  marketLeaders: [],
+  sunsetRadar: [],
   spotlight: {
     id: "jev-router-spotlight",
+    featured: true,
+    figuresSource: "As reported by TypeSafe AI",
     name: "Jev & JEV-27B Architecture",
     creator: "TypeSafe AI & AutoTrust Lab",
     paradigm: "System 1 Probabilistic Decision Router + System 2 Multimodal Reasoning",
@@ -294,7 +141,7 @@ export async function fetchAIMarketPulse(): Promise<AIMarketPulseData> {
     const data = await res.json();
     return data;
   } catch (e) {
-    console.warn("Could not load /data/ai_market_radar.json, using verified baseline:", e);
+    console.warn("Could not load /data/ai_market_radar.json:", e);
     return FALLBACK_MARKET_PULSE;
   }
 }
