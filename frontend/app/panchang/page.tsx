@@ -5,6 +5,7 @@ import CivicCard from '@/components/ui/CivicCard';
 import Badge from '@/components/ui/Badge';
 import { Sun, Moon, Star, Calendar, Clock, Sunrise, Sunset } from 'lucide-react';
 import { getBackendUrl } from '@/lib/utils';
+import { computePanchang } from '@/lib/panchang';
 
 interface PanchangData {
   date: string;
@@ -30,17 +31,31 @@ export default function PanchangPage() {
     const fetchPanchang = async () => {
       setLoading(true);
       try {
+        let res: Response | null = null;
         const backendUrl = getBackendUrl();
-        const res = await fetch(`${backendUrl}/api/v2/civic/pulse/panchang`);
-        if (res.ok) {
+        // If external backend is explicitly configured and not localhost, try it
+        if (backendUrl && !backendUrl.includes('localhost')) {
+          try {
+            res = await fetch(`${backendUrl}/api/v2/civic/pulse/panchang`);
+          } catch {
+            res = null;
+          }
+        }
+        // Fall back to Next.js native API route
+        if (!res || !res.ok) {
+          res = await fetch('/api/v2/civic/pulse/panchang');
+        }
+
+        if (res && res.ok) {
           const data = await res.json();
           setPanchang(data);
         } else {
-          throw new Error('API error');
+          // Client-side astronomical calculation fallback
+          setPanchang(computePanchang());
         }
-      } catch (error) {
-        // No fixed reading stands in when the panchang is unavailable (VL-TL45).
-        setPanchang(null);
+      } catch {
+        // Fall back to deterministic client-side calculation
+        setPanchang(computePanchang());
       } finally {
         setLoading(false);
       }
