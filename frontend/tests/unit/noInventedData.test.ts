@@ -27,6 +27,12 @@ describe('invented data stays out', () => {
     });
   }
 
+  it('/port includes official Visakhapatnam Port Authority sources', () => {
+    const source = read('app/port/page.tsx');
+    expect(source).toContain('vpt.shipping.gov.in');
+    expect(source).toContain('Visakhapatnam Port Authority');
+  });
+
   it('mock career data, fake admin panel and canned assistant are gone', () => {
     for (const path of ['lib/data/careerData.ts', 'components/AdminCMSModal.tsx', 'components/AICareerAssistant.tsx', 'components/StoriesBar.tsx']) {
       expect(existsSync(join(ROOT, path)), path).toBe(false);
@@ -57,7 +63,7 @@ describe('invented data stays out', () => {
   it('news views show no publisher photos', () => {
     for (const path of ['app/news/page.tsx', 'app/news/[id]/page.tsx', 'components/HomepageNewsFeed.tsx']) {
       const source = read(path);
-      expect(source, path).not.toMatch(/<img\b|image_url \|\||extractImageFromHtml/);
+      expect(source, path).not.toMatch(/<img\b|image_url \||extractImageFromHtml/);
     }
   });
 });
