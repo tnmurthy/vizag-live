@@ -120,7 +120,7 @@ _Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [
 - [x] **Mandi prices** (VL-TL49, 2026-10-10): `backend/scripts/mandi_sync.py` reads the public Agmarknet API (no key) twice a day into `public/data/mandi.json` for Andhra Pradesh; shown on `/market-rates` and the farmers page.
 - [ ] **No source connected** for gold, fuel, traffic, bus arrivals, landmark status, job matches, budget and MeeSeva centres: wire a real source for each, or remove the page.
 - [ ] **Thin link-out pages:** about twenty routes now use `OfficialSourcePage` (court, pollution, port, property tax, water bill, councillors, …). Decide which to keep, merge or mark `noindex` so they do not count as thin content.
-- [ ] **Port page** has no link: vizagport.com did not respond to checks; confirm the Visakhapatnam Port Authority URL.
+- [x] **Port page** (VL-TL52, 2026-10-12): Linked official Visakhapatnam Port Authority portal (https://vpt.shipping.gov.in/) under Ministry of Ports, Shipping and Waterways, daily berthing programmes, and MarineTraffic live AIS port tracking.
 - [ ] **CI and backend deploy:** two recent `CI` failures and one failed `Deploy backend` run; find the cause.
 - [ ] **Review remaining fixed content** against official sources: tourism, certificates and schemes guides, and the area list in `components/RegionSelector.tsx` (ward ids unverified).
 
@@ -154,7 +154,8 @@ frontend/
 
 backend/
 ├── main_ingestion.py            ✅ VZ-05 scheduled twice daily (pulse_ingestion.yml)
-├── agents/\n│   ├── coastal_agent.py         ✅ VZ-03 returns nothing (was MD5-derived)
+├── agents/
+│   ├── coastal_agent.py         ✅ VZ-03 returns nothing (was MD5-derived)
 │   ├── healthcare_agent.py      ✅ VZ-03 returns nothing (was MD5-derived, incl. phone numbers)
 │   ├── environment_agent.py     ✅ VZ-04 AQI and traffic return null (were MD5-derived)
 │   ├── rates_scraper.py         ✅ VZ-04 writes nothing · ⚠ VZ-15 old simulated rows may remain
