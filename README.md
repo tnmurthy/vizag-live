@@ -107,7 +107,9 @@ Next.js 15, App Router, **44 routes** in `frontend/app/`. Data comes from `lib/s
 
 ## Pending Tasks
 
-_Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [/sources](https://www.vizag.live/sources) corrections log; the handover view is in [HANDOVER.md](HANDOVER.md)._\n\n### Owner actions (accounts and money)
+_Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [/sources](https://www.vizag.live/sources) corrections log; the handover view is in [HANDOVER.md](HANDOVER.md)._
+
+### Owner actions (accounts and money)
 - [ ] **Rotate leaked keys.** Git history holds old values of the Gemini key (still in local `.env`), the VAPID private key and the data.gov.in (Agmarknet) key. Replace each in its provider dashboard.
 - [ ] **Set the missing GitHub secrets** `GEMINI_API_KEY`, `VAPID_PRIVATE_KEY`. Until then news classification and push notifications do not run.
 - [ ] **Schools data** needs a data.gov.in key (`AGMARKNET_API_KEY`, the name is historical) and `UDISE_RESOURCE_ID`, and the data.gov.in API is currently unreachable; find another UDISE+ source or drop the schools page. Mandi prices no longer need any key.
@@ -138,7 +140,7 @@ _Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [
 
 _Verified 2026-10-02. **P0** = blocks launch, or shows users invented safety or health information; **P1** = pipeline and quality; **P2** = cost and clarity; **P3** = hygiene._
 
-**Update, 2 Oct (later):** VZ-02, VZ-03 and VZ-04 fixed and live; VZ-01 mostly fixed (`www` live, apex still parked). New: VZ-14 (database paused), VZ-15 (possible simulated rows in the rate tables), VZ-16 (\"official\" wording). The rules behind these fixes are in [docs/DATA_STANDARDS.md](docs/DATA_STANDARDS.md), shared with telangana-live.
+**Update, 2 Oct (later):** VZ-02, VZ-03 and VZ-04 fixed and live; VZ-01 mostly fixed (`www` live, apex still parked). New: VZ-14 (database paused), VZ-15 (possible simulated rows in the rate tables), VZ-16 (\\\"official\\\" wording). The rules behind these fixes are in [docs/DATA_STANDARDS.md](docs/DATA_STANDARDS.md), shared with telangana-live.
 
 ### Where the issues live
 
@@ -199,7 +201,7 @@ infrastructure/
 | VZ-15 | Simulated gold/fuel rows may still be in the database | Market-rates page would show old invented prices once the DB is back | ✅ Closed | Moot: the old database was not migrated; the new schema started empty |
 | VZ-16 | Site calls itself \"official\" and \"Powered by AI + 45 Sources\", but also says \"Not an official government website\" | Misleading; a trust and ad-policy risk | P2 | Choose the wording |
 | VZ-17 | Water schedules are assumed, not sourced | `scrape_supply_timings` writes 06:00 / 60 min for any area as if scheduled | ✅ Fixed | 4 Oct: no schedule is written until a real GVMC source exists |
-| VZ-18 | Tech & AI Pulse added (4 Oct) | `/tech-pulse`: digital safety, government & AI, jobs & skills for Vizag and AP, from sourced, dated news; shared generator with telangana.live | ✅ Live | Set the `TYPESAFE_API_KEY` secret so the scheduled run uses judgment, not the keyword fallback; add a header link in `app/layout.tsx` |
+| VZ-18 | Tech & AI Pulse added (4 Oct) | /tech-pulse: digital safety, government & AI, jobs & skills for Vizag and AP, from sourced, dated news; shared generator with telangana.live. Brand logo badge updated to VL and header link live in app/layout.tsx | ✅ Live | Set the `TYPESAFE_API_KEY` secret so the scheduled run uses judgment, not the keyword fallback |
 | VZ-19 | Scraper sources are gone | APEPDCL outage pages and GVMC reservoirs return 404; `tender.ap.gov.in`, `rains.apsdma.ap.gov.in`, `planning.ap.gov.in` no longer resolve. Those pages stay empty | ◐ Partly fixed | 5 Oct: rainfall live from desweather.ap.gov.in (104 Vizag stations, IMD-category alerts; ingestion runs 09:00 and 21:00 IST). Still no source: power outages (APEPDCL), tenders (portal moved, session-based), GVMC reservoirs, MLA funds |
 | VZ-20 | Ingestion has no working API keys | The Gemini key in `backend/.env` is rejected; no data.gov.in key (`AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID`) exists | P0 | Create a Gemini key and a free data.gov.in key; add them as GitHub secrets |
 | VZ-21 | Search engines were sent to a dead host | Fixed 5 Oct: robots.txt, sitemap, canonical and share metadata used bare vizag.live, which does not serve the site (VZ-01); now www.vizag.live | ✅ Fixed | Verify www.vizag.live in Google Search Console and submit the sitemap |
@@ -227,7 +229,7 @@ infrastructure/
 | VZ-11 | Infra | Datadog synthetics | Passing or removed | S |
 | VZ-12 | Infra | Vercel project settings | ✅ Done | S |
 | VZ-13 | Backend | remaining agents | ✅ Done: `tests/test_scrapers_no_invented_values.py`, `tests/test_monitoring_tower.py` | M |
-| VZ-15 | Data | `gold_rates`, `fuel_prices` tables | ✅ Closed (no data migrated) | VZ-19 | Backend | `agents/power_scraper.py`, `tender_scraper.py`, `rainfall_scraper.py`, `gvmc_scraper.py`, `lad_fund_scraper.py` | Rainfall agent reads desweather.ap.gov.in; others each have a reachable source or are removed | M–L |ites nothing | S |
+| VZ-15 | Data | `gold_rates`, `fuel_prices` tables | ✅ Closed (no data migrated) |
 | VZ-19 | Backend | `agents/power_scraper.py`, `tender_scraper.py`, `rainfall_scraper.py`, `gvmc_scraper.py`, `lad_fund_scraper.py` | ◐ Rainfall done (`tests/test_rainfall_scraper.py`); power, tenders, reservoirs, LAD remain | M–L |
 | VZ-20 | Infra | GitHub secrets `GEMINI_API_KEY`, `AGMARKNET_API_KEY`, `UDISE_RESOURCE_ID` | A manual `pulse_ingestion` run shows News, Mandi and Schools as healthy on `/noc` | S |
 | VZ-21 | Frontend | `app/robots.ts`, `app/sitemap.ts`, `app/layout.tsx`, 4 pages | ✅ Done: tsc, lint, build pass | S |
