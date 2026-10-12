@@ -86,7 +86,7 @@ export default function RootLayout({
             <header className="sticky top-0 z-[100] w-full bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-white/10 shadow-sm px-4 h-16 flex items-center justify-between">
                <div className="flex items-center gap-6">
                   <Link href="/" className="text-xl font-black tracking-tighter text-slate-900 dark:text-white flex items-center gap-2">
-                    <span className="w-8 h-8 rounded bg-vizag-green text-white flex items-center justify-center text-xs">TL</span>
+                    <span className="w-8 h-8 rounded bg-vizag-green text-white flex items-center justify-center text-xs">VL</span>
                     <span className="hidden sm:inline">VIZAG.LIVE</span>
                   </Link>
                   
@@ -98,6 +98,7 @@ export default function RootLayout({
                       <Link href="/schemes" className="hover:text-vizag-green transition-colors">Schemes</Link>
                       <Link href="/jobs" className="hover:text-vizag-green transition-colors">Jobs</Link>
                       <Link href="/panchang" className="hover:text-vizag-green transition-colors">Panchang</Link>
+                      <Link href="/tech-pulse" className="hover:text-vizag-green transition-colors">Tech Pulse</Link>
                    </nav>
                </div>
                
