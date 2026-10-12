@@ -41,4 +41,11 @@ describe('per-page metadata', () => {
     expect(existsSync(join(__dirname, '..', '..', 'public', 'og-image.png'))).toBe(true);
     expect(readFileSync(join(APP, 'layout.tsx'), 'utf8')).not.toMatch(/og-image\.jpg/);
   });
+
+  it('layout branding displays VL badge and includes Tech Pulse in nav (VZ-18)', () => {
+    const layout = readFileSync(join(APP, 'layout.tsx'), 'utf8');
+    expect(layout).toContain('>VL</span>');
+    expect(layout).not.toContain('>TL</span>');
+    expect(layout).toContain('href="/tech-pulse"');
+  });
 });
