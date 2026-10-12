@@ -22,7 +22,9 @@ npm run dev
 Tables live in the `vizag` schema of the shared Supabase project "Talia".
 Apply `supabase/migrations/20261004_vizag_schema.sql` there, and list `vizag`
 under Dashboard → Integrations → Data API → Exposed schemas. Older migration
-files are kept for history only.\n\n## Features (status verified 2026-10-04)
+files are kept for history only.
+
+## Features (status verified 2026-10-04)
 
 The site deploys from `main` on Vercel. Its data pages read from the FastAPI
 backend, which is not hosted yet (VZ-08), so pages that need it show "not
@@ -105,9 +107,7 @@ Next.js 15, App Router, **44 routes** in `frontend/app/`. Data comes from `lib/s
 
 ## Pending Tasks
 
-_Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [/sources](https://www.vizag.live/sources) corrections log; the handover view is in [HANDOVER.md](HANDOVER.md)._
-
-### Owner actions (accounts and money)
+_Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [/sources](https://www.vizag.live/sources) corrections log; the handover view is in [HANDOVER.md](HANDOVER.md)._\n\n### Owner actions (accounts and money)
 - [ ] **Rotate leaked keys.** Git history holds old values of the Gemini key (still in local `.env`), the VAPID private key and the data.gov.in (Agmarknet) key. Replace each in its provider dashboard.
 - [ ] **Set the missing GitHub secrets** `GEMINI_API_KEY`, `VAPID_PRIVATE_KEY`. Until then news classification and push notifications do not run.
 - [ ] **Schools data** needs a data.gov.in key (`AGMARKNET_API_KEY`, the name is historical) and `UDISE_RESOURCE_ID`, and the data.gov.in API is currently unreachable; find another UDISE+ source or drop the schools page. Mandi prices no longer need any key.
@@ -116,6 +116,7 @@ _Last reviewed 2026-10-09. Fixes are recorded in git history and on the public [
 
 ### Engineering
 - [x] **Panchang** (VL-TL50, 2026-10-11): Ported telangana-live's astronomical ephemeris calculation to Visakhapatnam coordinates (17.6868° N, 83.2185° E); live on `/panchang` via Next.js Edge route and client fallback, with unit tests.
+- [x] **Astrologer AI Guidance** (VL-TL53, 2026-10-12): Ported "Ask Astrologer AI" Gemini 2.0 Flash muhurta advisor to `/api/v2/civic/pulse/panchang/query` and integrated into `/panchang` with strict prompt boundary isolation and unit test suite.
 - [x] **Mandi prices** (VL-TL49, 2026-10-10): `backend/scripts/mandi_sync.py` reads the public Agmarknet API (no key) twice a day into `public/data/mandi.json` for Andhra Pradesh; shown on `/market-rates` and the farmers page.
 - [ ] **No source connected** for gold, fuel, traffic, bus arrivals, landmark status, job matches, budget and MeeSeva centres: wire a real source for each, or remove the page.
 - [ ] **Thin link-out pages:** about twenty routes now use `OfficialSourcePage` (court, pollution, port, property tax, water bill, councillors, …). Decide which to keep, merge or mark `noindex` so they do not count as thin content.
@@ -153,8 +154,7 @@ frontend/
 
 backend/
 ├── main_ingestion.py            ✅ VZ-05 scheduled twice daily (pulse_ingestion.yml)
-├── agents/
-│   ├── coastal_agent.py         ✅ VZ-03 returns nothing (was MD5-derived)
+├── agents/\n│   ├── coastal_agent.py         ✅ VZ-03 returns nothing (was MD5-derived)
 │   ├── healthcare_agent.py      ✅ VZ-03 returns nothing (was MD5-derived, incl. phone numbers)
 │   ├── environment_agent.py     ✅ VZ-04 AQI and traffic return null (were MD5-derived)
 │   ├── rates_scraper.py         ✅ VZ-04 writes nothing · ⚠ VZ-15 old simulated rows may remain
