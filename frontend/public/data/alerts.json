@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "IN-1791982155863008_8",
+    "type": "weather",
+    "severity": "high",
+    "title": "Moderate Thunderstorm with lightning, gusty wind 40-50kmph and moderate rainfall is very likely to occur at a few places over Bheemunipatnam,Kapuluppada,Visakhapatnam,Kommadi areas of Visakhapatnam district in next 3 hours.",
+    "event": "Moderate Thunderstorms",
+    "message": "Take safe shelters, do not take shelter under trees.",
+    "area": "Bheemunipatnam,Kapuluppada,Visakhapatnam,Kommadi",
+    "issuer": "Andhra-Pradesh-SDMA",
+    "issuedAt": "2026-10-14T12:54:58Z",
+    "expiresAt": "2026-10-14T15:40:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1791982155863008"
+  }
+]
