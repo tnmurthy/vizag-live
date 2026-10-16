@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-10-15T17:35:06Z",
+  "updatedAt": "2026-10-16T07:52:46Z",
   "state": "Andhra Pradesh",
-  "fromDate": "2026-10-13",
-  "toDate": "2026-10-15",
+  "fromDate": "2026-10-14",
+  "toDate": "2026-10-16",
   "source": "Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture",
   "sourceUrl": "https://agmarknet.gov.in/",
   "minArrivalTonnes": 5.0,
@@ -10,15 +10,15 @@
     {
       "name": "Onion",
       "group": "Vegetables",
-      "price": 3535.05,
-      "yearAgo": 584.55,
+      "price": 3619.51,
+      "yearAgo": 571.03,
       "unit": "Rs./quintal"
     },
     {
       "name": "Tomato",
       "group": "Vegetables",
-      "price": 1849.96,
-      "yearAgo": 1848.26,
+      "price": 1814.7,
+      "yearAgo": 1875.8,
       "unit": "Rs./quintal"
     },
     {
@@ -31,22 +31,22 @@
     {
       "name": "Rice",
       "group": "Cereals",
-      "price": 5147.35,
-      "yearAgo": 4450.0,
+      "price": 5070.14,
+      "yearAgo": 4419.05,
       "unit": "Rs./quintal"
     },
     {
       "name": "Tur (red gram)",
       "group": "Pulses",
-      "price": 8169.39,
-      "yearAgo": 6373.7,
+      "price": 8095.29,
+      "yearAgo": 6397.61,
       "unit": "Rs./quintal"
     },
     {
       "name": "Bengal gram",
       "group": "Pulses",
-      "price": 6581.18,
-      "yearAgo": 4528.99,
+      "price": 6589.61,
+      "yearAgo": 4999.32,
       "unit": "Rs./quintal"
     },
     {
@@ -59,50 +59,50 @@
     {
       "name": "Black gram (urad)",
       "group": "Pulses",
-      "price": 8826.65,
+      "price": 8898.25,
       "yearAgo": 4897.0,
       "unit": "Rs./quintal"
     },
     {
       "name": "Groundnut",
       "group": "Oil Seeds",
-      "price": 7053.36,
-      "yearAgo": 5824.71,
+      "price": 7292.73,
+      "yearAgo": 5665.44,
       "unit": "Rs./quintal"
     },
     {
       "name": "Dry chillies",
       "group": "Spices",
-      "price": 22326.48,
-      "yearAgo": 13585.6,
+      "price": 22517.21,
+      "yearAgo": 13599.07,
       "unit": "Rs./quintal"
     },
     {
       "name": "Turmeric",
       "group": "Spices",
-      "price": 16767.9,
-      "yearAgo": 9684.47,
+      "price": 17811.95,
+      "yearAgo": 10415.89,
       "unit": "Rs./quintal"
     },
     {
       "name": "Cotton",
       "group": "Fibre Crops",
-      "price": 9396.76,
-      "yearAgo": 7244.13,
+      "price": 9539.99,
+      "yearAgo": 7280.97,
       "unit": "Rs./quintal"
     },
     {
       "name": "Paddy",
       "group": "Cereals",
-      "price": 2841.0,
-      "yearAgo": 2468.35,
+      "price": 2801.34,
+      "yearAgo": 2557.19,
       "unit": "Rs./quintal"
     },
     {
       "name": "Maize",
       "group": "Cereals",
-      "price": 2360.87,
-      "yearAgo": 2407.72,
+      "price": 2454.91,
+      "yearAgo": 2347.26,
       "unit": "Rs./quintal"
     }
   ],
@@ -113,24 +113,24 @@
       "group": "Cereals",
       "msp": 2900.0,
       "price": null,
-      "arrivalTonnes": 1.4,
-      "reportedDate": "13-10-2026"
+      "arrivalTonnes": 0.9,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Maize",
       "group": "Cereals",
       "msp": 2410.0,
-      "price": 2125.02,
-      "arrivalTonnes": 97.17,
-      "reportedDate": "13-10-2026"
+      "price": 2409.34,
+      "arrivalTonnes": 65.37,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Paddy(Common)",
       "group": "Cereals",
       "msp": 2441.0,
-      "price": 2802.45,
-      "arrivalTonnes": 78.88,
-      "reportedDate": "13-10-2026"
+      "price": 2924.51,
+      "arrivalTonnes": 99.38,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Ragi(Finger Millet)",
@@ -138,63 +138,63 @@
       "msp": 5205.0,
       "price": null,
       "arrivalTonnes": 0.1,
-      "reportedDate": "13-10-2026"
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Cotton",
       "group": "Fibre Crops",
       "msp": 8267.0,
-      "price": 9199.33,
-      "arrivalTonnes": 968.0,
-      "reportedDate": "13-10-2026"
+      "price": 9499.04,
+      "arrivalTonnes": 686.3,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Groundnut",
       "group": "Oil Seeds",
       "msp": 7517.0,
-      "price": 5701.82,
-      "arrivalTonnes": 20.69,
-      "reportedDate": "13-10-2026"
+      "price": 8397.65,
+      "arrivalTonnes": 11.33,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Sunflower/Sunflower Seed",
       "group": "Oil Seeds",
       "msp": 8343.0,
-      "price": 8069.0,
-      "arrivalTonnes": 12.5,
-      "reportedDate": "13-10-2026"
+      "price": null,
+      "arrivalTonnes": null,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Bengal Gram(Gram)(Whole)",
       "group": "Pulses",
       "msp": 5875.0,
       "price": null,
-      "arrivalTonnes": 0.5,
-      "reportedDate": "13-10-2026"
+      "arrivalTonnes": 0.7,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Black Gram(Urd Beans)(Whole)",
       "group": "Pulses",
       "msp": 8200.0,
       "price": null,
-      "arrivalTonnes": 2.1,
-      "reportedDate": "13-10-2026"
+      "arrivalTonnes": 0.8,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Green Gram(Moong)(Whole)",
       "group": "Pulses",
       "msp": 8780.0,
       "price": null,
-      "arrivalTonnes": null,
-      "reportedDate": "13-10-2026"
+      "arrivalTonnes": 0.1,
+      "reportedDate": "14-10-2026"
     },
     {
       "name": "Red gram/Arhar/Tur(whole)",
       "group": "Pulses",
       "msp": 8450.0,
       "price": null,
-      "arrivalTonnes": 0.4,
-      "reportedDate": "13-10-2026"
+      "arrivalTonnes": 0.6,
+      "reportedDate": "14-10-2026"
     }
   ]
 }
