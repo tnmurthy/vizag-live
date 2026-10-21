@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-21T08:15:07Z",
+  "updatedAt": "2026-10-21T17:53:21Z",
   "state": "Andhra Pradesh",
   "fromDate": "2026-10-19",
   "toDate": "2026-10-21",
@@ -59,14 +59,14 @@
     {
       "name": "Groundnut",
       "group": "Oil Seeds",
-      "price": 5477.7,
+      "price": 5497.57,
       "yearAgo": 5100.0,
       "unit": "Rs./quintal"
     },
     {
       "name": "Dry chillies",
       "group": "Spices",
-      "price": 21119.95,
+      "price": 21954.65,
       "yearAgo": null,
       "unit": "Rs./quintal"
     },
@@ -80,14 +80,14 @@
     {
       "name": "Paddy",
       "group": "Cereals",
-      "price": 2888.38,
+      "price": 2887.35,
       "yearAgo": 2328.04,
       "unit": "Rs./quintal"
     },
     {
       "name": "Maize",
       "group": "Cereals",
-      "price": 2414.33,
+      "price": 2415.16,
       "yearAgo": 2495.7,
       "unit": "Rs./quintal"
     }
