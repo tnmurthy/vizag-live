@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-22T08:16:44Z",
+  "updatedAt": "2026-10-22T17:50:31Z",
   "state": "Andhra Pradesh",
   "fromDate": "2026-10-20",
   "toDate": "2026-10-22",
@@ -45,7 +45,7 @@
     {
       "name": "Bengal gram",
       "group": "Pulses",
-      "price": 6431.67,
+      "price": 6432.81,
       "yearAgo": 4510.0,
       "unit": "Rs./quintal"
     },
@@ -59,21 +59,21 @@
     {
       "name": "Black gram (urad)",
       "group": "Pulses",
-      "price": 8953.94,
+      "price": 8942.45,
       "yearAgo": 4697.0,
       "unit": "Rs./quintal"
     },
     {
       "name": "Groundnut",
       "group": "Oil Seeds",
-      "price": 5235.88,
+      "price": 5375.9,
       "yearAgo": 4673.86,
       "unit": "Rs./quintal"
     },
     {
       "name": "Dry chillies",
       "group": "Spices",
-      "price": 21955.44,
+      "price": 22266.75,
       "yearAgo": 13543.59,
       "unit": "Rs./quintal"
     },
@@ -87,21 +87,21 @@
     {
       "name": "Cotton",
       "group": "Fibre Crops",
-      "price": 8196.32,
+      "price": 9451.35,
       "yearAgo": 7415.0,
       "unit": "Rs./quintal"
     },
     {
       "name": "Paddy",
       "group": "Cereals",
-      "price": 2853.72,
+      "price": 2852.44,
       "yearAgo": 2372.42,
       "unit": "Rs./quintal"
     },
     {
       "name": "Maize",
       "group": "Cereals",
-      "price": 2431.9,
+      "price": 2431.89,
       "yearAgo": 2477.93,
       "unit": "Rs./quintal"
     }
