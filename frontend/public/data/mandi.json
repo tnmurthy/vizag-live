@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-23T08:13:36Z",
+  "updatedAt": "2026-10-23T17:40:46Z",
   "state": "Andhra Pradesh",
   "fromDate": "2026-10-21",
   "toDate": "2026-10-23",
@@ -17,7 +17,7 @@
     {
       "name": "Tomato",
       "group": "Vegetables",
-      "price": 2400.63,
+      "price": 2496.5,
       "yearAgo": 2386.05,
       "unit": "Rs./quintal"
     },
@@ -38,21 +38,21 @@
     {
       "name": "Tur (red gram)",
       "group": "Pulses",
-      "price": 8495.85,
+      "price": 8443.04,
       "yearAgo": 6555.22,
       "unit": "Rs./quintal"
     },
     {
       "name": "Bengal gram",
       "group": "Pulses",
-      "price": 6493.06,
+      "price": 6494.74,
       "yearAgo": 4008.14,
       "unit": "Rs./quintal"
     },
     {
       "name": "Green gram (moong)",
       "group": "Pulses",
-      "price": 7582.5,
+      "price": 7715.56,
       "yearAgo": null,
       "unit": "Rs./quintal"
     },
@@ -66,14 +66,14 @@
     {
       "name": "Groundnut",
       "group": "Oil Seeds",
-      "price": 5712.53,
+      "price": 5982.18,
       "yearAgo": 5960.59,
       "unit": "Rs./quintal"
     },
     {
       "name": "Dry chillies",
       "group": "Spices",
-      "price": 22289.86,
+      "price": 22405.74,
       "yearAgo": 13558.3,
       "unit": "Rs./quintal"
     },
@@ -87,21 +87,21 @@
     {
       "name": "Cotton",
       "group": "Fibre Crops",
-      "price": 9449.37,
+      "price": 9463.66,
       "yearAgo": 7325.89,
       "unit": "Rs./quintal"
     },
     {
       "name": "Paddy",
       "group": "Cereals",
-      "price": 3014.77,
+      "price": 3012.5,
       "yearAgo": 2369.38,
       "unit": "Rs./quintal"
     },
     {
       "name": "Maize",
       "group": "Cereals",
-      "price": 2526.93,
+      "price": 2526.87,
       "yearAgo": 2464.94,
       "unit": "Rs./quintal"
     }
