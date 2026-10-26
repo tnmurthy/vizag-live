@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "IN-1792993500931008_8",
+    "type": "weather",
+    "severity": "high",
+    "title": "Cyclone is Likely to occur over Alluri Sitharama Raju, Anakapalli, Bapatla, Dr. B.R. Ambedkar Konaseema, East Godavari, Eluru, Guntur, Kakinada, Krishna, NTR, Palnadu, Parvathipuram Manyam, Polavaram, Srikakulam, Visakhapatnam, Vizianagaram, West Godavari of Andhra Pradesh. Please follow SDMA guidelines.",
+    "event": "Cyclone",
+    "message": "Please follow SDMA guidelines.",
+    "area": "17 districts of Andhra Pradesh",
+    "issuer": "Andhra-Pradesh-SDMA",
+    "issuedAt": "2026-10-26T05:45:00Z",
+    "expiresAt": "2026-10-27T05:45:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1792993500931008"
+  }
+]
