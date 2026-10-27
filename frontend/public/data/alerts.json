@@ -1,18 +1,5 @@
 [
   {
-    "id": "IN-1793118941012008_8",
-    "type": "weather",
-    "severity": "critical",
-    "title": "Westcentral Bay Of Bengal Near Latitude 16.35N And Longitude 82.40E, 70 Km South-Southeast Of Kakinada , 80 Km East of Narsapur 110 Km South of Tuni, 130 Km East of Machilipatanam, 180 South-Southwest of Visakhapatnam",
-    "event": "Cyclone",
-    "message": "The very severe cyclonic storm Arnab [Pronunciation :Ornab] over Westcentral Bay of Bengal moved west-northwestwards with a speed of 18 kmph during past 6 hours, and lay centered at 1730 hrs IST of today, the 27th October, 2026 over Westcentral Bay of Bengal off Andhra Pradesh coast, near latitude 16.3N and longitude 82.7E, about 90 km southeast of Kakinada (Andhra Pradesh), 170 km south- southwest of Vishakhapatnam (Andhra Pradesh), 170 km east-northeast of Machilipatnam (Andhra Pradesh), 240 km east-northeast of Bapatla (Andhra Pradesh), and 410 km southwest of Gopalpur (Odisha). It is very likely to continue to move nearly west-northwestwards during next few hours, then northwestwards and cross Andhra Pradesh Yanam coasts between Bapatla and Visakhapatnam, close to south of Yanam as a very severe cyclonic storm with the maximum sustained wind speed of 125-135 kmph gusting to 150 kmph during early hours of 28th October, 2026.",
-    "area": "17 districts of Andhra Pradesh",
-    "issuer": "Andhra-Pradesh-SDMA",
-    "issuedAt": "2026-10-27T17:10:00Z",
-    "expiresAt": "2026-10-27T19:30:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1793118941012008"
-  },
-  {
     "id": "IN-1793090014432008_8",
     "type": "weather",
     "severity": "critical",
