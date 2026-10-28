@@ -1,15 +1,1 @@
-[
-  {
-    "id": "IN-1793090014432008_8",
-    "type": "weather",
-    "severity": "critical",
-    "title": "Extremely Heavy Rain is most likely to occur at isolated places over Anakapalli, Dr. B.R. Ambedkar Konaseema, East Godavari, Eluru, Kakinada, Srikakulam, Visakhapatnam, Vizianagaram, West Godavari in next 24 hours.",
-    "event": "Extremely Heavy Rain",
-    "message": "Please follow SDMA guidelines.",
-    "area": "9 districts of Andhra Pradesh",
-    "issuer": "Andhra-Pradesh-SDMA",
-    "issuedAt": "2026-10-27T09:01:48Z",
-    "expiresAt": "2026-10-28T03:01:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1793090014432008"
-  }
-]
+[]
