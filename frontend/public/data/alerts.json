@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "IN-1795018909404008_68",
+    "type": "weather",
+    "severity": "critical",
+    "title": "SEVERE CYCLONIC STORM AKVAN with maximum wind speed of 90-100 gusting to 110 Kmph lays centred at 1730 IST of 18.11.26 near latitude 13.6N and longitude 85.3E, 540 Km of Kalingapatnam, Cyclone Warning for ASR, Anakapalli, Parvathipuram Manyam, Srikakulam, Visakhapatnam, Vizianagaram.",
+    "event": "Cyclone",
+    "message": "The Severe Cyclonic Storm Akvan [Pronunciation: Akvan] over the westcentral and adjoining central parts of south Bay of Bengal moved north-northwestwards with the speed of 09 kmph during past 06 hours and lay centered at 1730 hours IST of today, the 18th November, 2026 over the same region, near Latitude 13.6N and Longitude 85.3E, about 500 km southeast of Narsapur (Andhra Pradesh), 540 km south-southeast of Kalingapatnam (Andhra Pradesh), 560 km east of Chennai (Tamil Nadu), 630 km south of Gopalpur (Odisha) and 690 km south of Puri (Odisha). Continuing to move north-northwestward, it is likely to cross North Andhra Pradesh Yanam and South Odisha coasts between Narsapur and Puri, by noon of 20th November, 2026 as a severe cyclonic storm with the maximum sustained wind speed of 90-100 kmph gusting to 110 kmph.",
+    "area": "Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Srikakulam, Visakhapatnam, Vizianagaram districts of Andhra Pradesh",
+    "issuer": "IMD-Visakhapatnam",
+    "issuedAt": "2026-11-18T16:21:05Z",
+    "expiresAt": "2026-11-18T19:16:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795018909404008"
+  }
+]
