@@ -1,16 +1,16 @@
 [
   {
-    "id": "IN-1795040226348008_68",
+    "id": "IN-1795117181135008_68",
     "type": "weather",
-    "severity": "critical",
-    "title": "Extremely Heavy Rain is very likely to occur at isolated places over Alluri Sitharama Raju, Anakapalli, Kakinada, Srikakulam, Visakhapatnam, Vizianagaram in next 24 hours.",
-    "event": "Extremely Heavy Rain",
+    "severity": "high",
+    "title": "Very Heavy Rain associated with squally wind 40-50kmph gusting to 60kmph is very likely to occur at a few places over Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts in next 3 hours.",
+    "event": "Very Heavy Rain",
     "message": "Avoid going to areas that face the water logging problems often.",
-    "area": "Alluri Sitharama Raju, Anakapalli, Kakinada, Srikakulam, Visakhapatnam, Vizianagaram districts of Andhra Pradesh",
+    "area": "Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts of Andhra Pradesh",
     "issuer": "IMD-Visakhapatnam",
-    "issuedAt": "2026-11-18T22:16:28Z",
-    "expiresAt": "2026-11-19T22:13:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795040226348008"
+    "issuedAt": "2026-11-19T19:38:56Z",
+    "expiresAt": "2026-11-19T22:37:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795117181135008"
   },
   {
     "id": "IN-1795050596037008_8",
@@ -37,5 +37,18 @@
     "issuedAt": "2026-11-19T11:14:09Z",
     "expiresAt": "2026-11-20T11:11:00Z",
     "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795086886189008"
+  },
+  {
+    "id": "IN-1795109438532008_68",
+    "type": "weather",
+    "severity": "high",
+    "title": "Very Heavy Rain is very likely to occur at a few places over Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam in next 12 hours.",
+    "event": "Very Heavy Rain",
+    "message": "Avoid going to areas that face the water logging problems often.",
+    "area": "Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts of Andhra Pradesh",
+    "issuer": "IMD-Visakhapatnam",
+    "issuedAt": "2026-11-19T17:30:01Z",
+    "expiresAt": "2026-11-20T17:29:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795109438532008"
   }
 ]
