@@ -1,31 +1,5 @@
 [
   {
-    "id": "IN-1795039977725008_68",
-    "type": "weather",
-    "severity": "critical",
-    "title": "The SEVERE CYCLONIC STORM AKVAN with maximum wind speed of 90-100 gusting to 110 Kmph lays centred at 2330 IST of 18.11.26 near latitude 13.9N and longitude 85.3E, 510 Km south-southeast of Kalingapatnam, Andhra Pradesh. Cyclone Warning for ASR, PVP Manyam, Srikakulam, VSKP, Vizianagaram, AKP.",
-    "event": "Cyclone",
-    "message": "The Severe Cyclonic Storm Akvan [Pronunciation: Akvan] over westcentral and adjoining central parts of south Bay of Bengal moved northwards with the speed of 05 kmph during past 06 hours and lay centered at 2330 hours IST of yesterday, the 18th November, 2026 over westcentral Bay of Bengal, near Latitude 13.9N and Longitude 85.3E, about 480 km southeast of Narsapur (Andhra Pradesh), 510 km south-southeast of Kalingapatnam (Andhra Pradesh), 560 km east of Chennai (Tamil Nadu), 600 km south of Gopalpur (Odisha) and 660 km south of Puri (Odisha). It is likely to move north-northwestward and cross North Andhra Pradesh Yanam and South Odisha coasts between Narsapur and Puri, by noon of 20th November, 2026 with the maximum sustained wind speed of 90-100 kmph gusting to 110 kmph.",
-    "area": "Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Srikakulam, Visakhapatnam, Vizianagaram districts of Andhra Pradesh",
-    "issuer": "IMD-Visakhapatnam",
-    "issuedAt": "2026-11-18T22:12:08Z",
-    "expiresAt": "2026-11-19T01:07:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795039977725008"
-  },
-  {
-    "id": "IN-1795041656904008_68",
-    "type": "weather",
-    "severity": "critical",
-    "title": "Heavy Rain with Gale wind speed reaching 60-70 Kmph Gusting to 80 Kmph is very likely to occur at a few places over Anakapalli, Kakinada, Srikakulam, Visakhapatnam, Vizianagaram in next 3 hours.",
-    "event": "Heavy Rain",
-    "message": "Please follow SDMA guidelines.",
-    "area": "Anakapalli, Kakinada, Srikakulam, Visakhapatnam, Vizianagaram districts of Andhra Pradesh",
-    "issuer": "IMD-Visakhapatnam",
-    "issuedAt": "2026-11-18T22:40:24Z",
-    "expiresAt": "2026-11-19T01:30:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795041656904008"
-  },
-  {
     "id": "IN-1795040226348008_68",
     "type": "weather",
     "severity": "critical",
@@ -37,5 +11,31 @@
     "issuedAt": "2026-11-18T22:16:28Z",
     "expiresAt": "2026-11-19T22:13:00Z",
     "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795040226348008"
+  },
+  {
+    "id": "IN-1795064783267008_68",
+    "type": "weather",
+    "severity": "high",
+    "title": "Gale wind speed reaching 60-70 kmph Gusting 80 kmph is very likely to occur at most places over Alluri Sitharama Raju, Anakapalli, Kakinada, Parvathipuram Manyam, Srikakulam, Visakhapatnam, Vizianagaram in next 3 hours.",
+    "event": "Gale wind",
+    "message": "Please follow SDMA guidelines.",
+    "area": "Alluri Sitharama Raju, Anakapalli, Kakinada, Parvathipuram Manyam, Srikakulam, Visakhapatnam, Vizianagaram districts of Andhra Pradesh",
+    "issuer": "IMD-Visakhapatnam",
+    "issuedAt": "2026-11-19T05:05:08Z",
+    "expiresAt": "2026-11-19T08:03:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795064783267008"
+  },
+  {
+    "id": "IN-1795050596037008_8",
+    "type": "natural_disaster",
+    "severity": "high",
+    "title": "SDMA Alert is Likely to occur over Palmanpeta to Bheemunipatnam. Please follow SDMA guidelines.",
+    "event": "SDMA Alert",
+    "message": "Please follow SDMA guidelines.",
+    "area": "Palmanpeta to Bheemunipatnam",
+    "issuer": "Andhra-Pradesh-SDMA",
+    "issuedAt": "2026-11-19T01:09:56Z",
+    "expiresAt": "2026-11-20T01:10:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795050596037008"
   }
 ]
