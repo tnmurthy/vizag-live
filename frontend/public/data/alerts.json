@@ -1,29 +1,16 @@
 [
   {
-    "id": "IN-1795117181135008_68",
+    "id": "IN-1795138501841008_68",
     "type": "weather",
-    "severity": "high",
-    "title": "Very Heavy Rain associated with squally wind 40-50kmph gusting to 60kmph is very likely to occur at a few places over Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts in next 3 hours.",
+    "severity": "critical",
+    "title": "Very Heavy Rain accompained with 50-60kmph gusting to 70kmph is very likely to occur at a few places over Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts in next 3 hours.",
     "event": "Very Heavy Rain",
     "message": "Avoid going to areas that face the water logging problems often.",
     "area": "Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts of Andhra Pradesh",
     "issuer": "IMD-Visakhapatnam",
-    "issuedAt": "2026-11-19T19:38:56Z",
-    "expiresAt": "2026-11-19T22:37:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795117181135008"
-  },
-  {
-    "id": "IN-1795050596037008_8",
-    "type": "natural_disaster",
-    "severity": "high",
-    "title": "SDMA Alert is Likely to occur over Palmanpeta to Bheemunipatnam. Please follow SDMA guidelines.",
-    "event": "SDMA Alert",
-    "message": "Please follow SDMA guidelines.",
-    "area": "Palmanpeta to Bheemunipatnam",
-    "issuer": "Andhra-Pradesh-SDMA",
-    "issuedAt": "2026-11-19T01:09:56Z",
-    "expiresAt": "2026-11-20T01:10:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795050596037008"
+    "issuedAt": "2026-11-20T01:33:37Z",
+    "expiresAt": "2026-11-20T04:31:00Z",
+    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795138501841008"
   },
   {
     "id": "IN-1795086886189008_68",
