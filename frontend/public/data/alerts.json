@@ -1,31 +1,5 @@
 [
   {
-    "id": "IN-1795138501841008_68",
-    "type": "weather",
-    "severity": "critical",
-    "title": "Very Heavy Rain accompained with 50-60kmph gusting to 70kmph is very likely to occur at a few places over Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts in next 3 hours.",
-    "event": "Very Heavy Rain",
-    "message": "Avoid going to areas that face the water logging problems often.",
-    "area": "Alluri Sitharama Raju, Anakapalli, Parvathipuram Manyam, Visakhapatnam districts of Andhra Pradesh",
-    "issuer": "IMD-Visakhapatnam",
-    "issuedAt": "2026-11-20T01:33:37Z",
-    "expiresAt": "2026-11-20T04:31:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795138501841008"
-  },
-  {
-    "id": "IN-1795086886189008_68",
-    "type": "weather",
-    "severity": "high",
-    "title": "Heavy Rain is very likely to occur at a few places over Alluri Sitharama Raju, Anakapalli, Kakinada, Parvathipuram Manyam, Visakhapatnam in next 24 hours.",
-    "event": "Heavy Rain",
-    "message": "Avoid going to areas that face the water logging problems often.",
-    "area": "Alluri Sitharama Raju, Anakapalli, Kakinada, Parvathipuram Manyam, Visakhapatnam districts of Andhra Pradesh",
-    "issuer": "IMD-Visakhapatnam",
-    "issuedAt": "2026-11-19T11:14:09Z",
-    "expiresAt": "2026-11-20T11:11:00Z",
-    "link": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1795086886189008"
-  },
-  {
     "id": "IN-1795109438532008_68",
     "type": "weather",
     "severity": "high",
