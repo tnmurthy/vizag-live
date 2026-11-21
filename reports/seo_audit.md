@@ -1,5 +1,5 @@
 # 🌐 Vizag.live Autonomous SEO & AEO Health Audit
-**Generated:** 2026-11-20T05:36:34.844097+00:00  
+**Generated:** 2026-11-21T05:30:10.259700+00:00  
 **Target Host:** `https://www.vizag.live`  
 **Overall SEO Score:** `100%` | **AEO Discovery Score:** `100%`
 
@@ -26,61 +26,61 @@
 ## 4. Route Health Breakdown
 | Route | Status | Res Time | Title | Description | Schema LD | Issues / Warnings |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `/` | ✅ 200 | 401ms | ✅ | ✅ | ✅ (WebSite) | ⚠️ Description exceeds recommended 160 chars<br>⚠️ Missing rel='canonical' tag |
-| `/ai-assistant` | ✅ 200 | 367ms | ✅ | ✅ | — | Clean |
-| `/anakapalle` | ✅ 200 | 1457ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/aqi` | ✅ 200 | 277ms | ✅ | ✅ | — | Clean |
-| `/auto-nagar` | ✅ 200 | 269ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/beach-safety` | ✅ 200 | 309ms | ✅ | ✅ | — | Clean |
-| `/bheemili` | ✅ 200 | 310ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/budget` | ✅ 200 | 306ms | ✅ | ✅ | — | Clean |
-| `/bus-tracker` | ✅ 200 | 321ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
-| `/businesses` | ✅ 200 | 314ms | ✅ | ✅ | — | Clean |
-| `/certificates` | ✅ 200 | 292ms | ✅ | ✅ | — | Clean |
-| `/councillors` | ✅ 200 | 293ms | ✅ | ✅ | — | Clean |
-| `/court` | ✅ 200 | 341ms | ✅ | ✅ | — | Clean |
-| `/fare-calculator` | ✅ 200 | 470ms | ✅ | ✅ | — | Clean |
-| `/farmers` | ✅ 200 | 288ms | ✅ | ✅ | — | Clean |
-| `/gajuwaka` | ✅ 200 | 271ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/hospitals` | ✅ 200 | 363ms | ✅ | ✅ | — | Clean |
-| `/jobs` | ✅ 200 | 303ms | ✅ | ✅ | — | Clean |
-| `/kurmannapalem` | ✅ 200 | 460ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/labour-rates` | ✅ 200 | 304ms | ✅ | ✅ | — | Clean |
-| `/madhurawada` | ✅ 200 | 258ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/market-rates` | ✅ 200 | 296ms | ✅ | ✅ | — | Clean |
-| `/mvp-colony` | ✅ 200 | 490ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/news` | ✅ 200 | 331ms | ✅ | ✅ | ✅ (CollectionPage) | Clean |
+| `/` | ✅ 200 | 312ms | ✅ | ✅ | ✅ (WebSite) | ⚠️ Description exceeds recommended 160 chars<br>⚠️ Missing rel='canonical' tag |
+| `/ai-assistant` | ✅ 200 | 347ms | ✅ | ✅ | — | Clean |
+| `/anakapalle` | ✅ 200 | 559ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/aqi` | ✅ 200 | 344ms | ✅ | ✅ | — | Clean |
+| `/auto-nagar` | ✅ 200 | 308ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/beach-safety` | ✅ 200 | 307ms | ✅ | ✅ | — | Clean |
+| `/bheemili` | ✅ 200 | 515ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/budget` | ✅ 200 | 344ms | ✅ | ✅ | — | Clean |
+| `/bus-tracker` | ✅ 200 | 381ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
+| `/businesses` | ✅ 200 | 328ms | ✅ | ✅ | — | Clean |
+| `/certificates` | ✅ 200 | 308ms | ✅ | ✅ | — | Clean |
+| `/councillors` | ✅ 200 | 300ms | ✅ | ✅ | — | Clean |
+| `/court` | ✅ 200 | 328ms | ✅ | ✅ | — | Clean |
+| `/fare-calculator` | ✅ 200 | 387ms | ✅ | ✅ | — | Clean |
+| `/farmers` | ✅ 200 | 346ms | ✅ | ✅ | — | Clean |
+| `/gajuwaka` | ✅ 200 | 290ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/hospitals` | ✅ 200 | 330ms | ✅ | ✅ | — | Clean |
+| `/jobs` | ✅ 200 | 328ms | ✅ | ✅ | — | Clean |
+| `/kurmannapalem` | ✅ 200 | 525ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/labour-rates` | ✅ 200 | 359ms | ✅ | ✅ | — | Clean |
+| `/madhurawada` | ✅ 200 | 528ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/market-rates` | ✅ 200 | 407ms | ✅ | ✅ | — | Clean |
+| `/mvp-colony` | ✅ 200 | 595ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/news` | ✅ 200 | 340ms | ✅ | ✅ | ✅ (CollectionPage) | Clean |
 | `/noc` | ✅ 200 | 306ms | ✅ | ✅ | — | Clean |
-| `/notices` | ✅ 200 | 331ms | ✅ | ✅ | — | Clean |
-| `/panchang` | ✅ 200 | 284ms | ✅ | ✅ | — | Clean |
-| `/participate` | ✅ 200 | 305ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
-| `/pendurthi` | ✅ 200 | 456ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/pharmacy` | ✅ 200 | 324ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
-| `/pollution` | ✅ 200 | 531ms | ✅ | ✅ | — | Clean |
-| `/port` | ✅ 200 | 300ms | ✅ | ✅ | — | Clean |
-| `/power` | ✅ 200 | 368ms | ✅ | ✅ | — | Clean |
-| `/privacy` | ✅ 200 | 318ms | ✅ | ✅ | — | Clean |
-| `/property-tax` | ✅ 200 | 592ms | ✅ | ✅ | — | Clean |
-| `/public-works` | ✅ 200 | 294ms | ✅ | ✅ | — | Clean |
-| `/report` | ✅ 200 | 322ms | ✅ | ✅ | — | Clean |
-| `/representatives` | ✅ 200 | 298ms | ✅ | ✅ | — | Clean |
-| `/rti` | ✅ 200 | 320ms | ✅ | ✅ | — | Clean |
-| `/rushikonda` | ✅ 200 | 280ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/schemes` | ✅ 200 | 282ms | ✅ | ✅ | — | Clean |
-| `/seethammadhara` | ✅ 200 | 278ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/sos` | ✅ 200 | 299ms | ✅ | ✅ | — | Clean |
-| `/sources` | ✅ 200 | 335ms | ✅ | ✅ | — | Clean |
-| `/tech-pulse` | ✅ 200 | 327ms | ✅ | ✅ | — | Clean |
-| `/tenders` | ✅ 200 | 304ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
-| `/tidal` | ✅ 200 | 341ms | ✅ | ✅ | — | Clean |
-| `/tourism` | ✅ 200 | 294ms | ✅ | ✅ | — | Clean |
-| `/traffic` | ✅ 200 | 258ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
-| `/transport` | ✅ 200 | 345ms | ✅ | ✅ | — | Clean |
-| `/visakhapatnam` | ✅ 200 | 520ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
-| `/volunteers` | ✅ 200 | 274ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
-| `/water` | ✅ 200 | 339ms | ✅ | ✅ | — | Clean |
-| `/water-bill` | ✅ 200 | 351ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
-| `/water-quality` | ✅ 200 | 369ms | ✅ | ✅ | — | Clean |
+| `/notices` | ✅ 200 | 341ms | ✅ | ✅ | — | Clean |
+| `/panchang` | ✅ 200 | 349ms | ✅ | ✅ | — | Clean |
+| `/participate` | ✅ 200 | 360ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
+| `/pendurthi` | ✅ 200 | 552ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/pharmacy` | ✅ 200 | 382ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
+| `/pollution` | ✅ 200 | 326ms | ✅ | ✅ | — | Clean |
+| `/port` | ✅ 200 | 349ms | ✅ | ✅ | — | Clean |
+| `/power` | ✅ 200 | 336ms | ✅ | ✅ | — | Clean |
+| `/privacy` | ✅ 200 | 339ms | ✅ | ✅ | — | Clean |
+| `/property-tax` | ✅ 200 | 329ms | ✅ | ✅ | — | Clean |
+| `/public-works` | ✅ 200 | 368ms | ✅ | ✅ | — | Clean |
+| `/report` | ✅ 200 | 351ms | ✅ | ✅ | — | Clean |
+| `/representatives` | ✅ 200 | 327ms | ✅ | ✅ | — | Clean |
+| `/rti` | ✅ 200 | 383ms | ✅ | ✅ | — | Clean |
+| `/rushikonda` | ✅ 200 | 326ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/schemes` | ✅ 200 | 339ms | ✅ | ✅ | — | Clean |
+| `/seethammadhara` | ✅ 200 | 532ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/sos` | ✅ 200 | 367ms | ✅ | ✅ | — | Clean |
+| `/sources` | ✅ 200 | 355ms | ✅ | ✅ | — | Clean |
+| `/tech-pulse` | ✅ 200 | 418ms | ✅ | ✅ | — | Clean |
+| `/tenders` | ✅ 200 | 344ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
+| `/tidal` | ✅ 200 | 359ms | ✅ | ✅ | — | Clean |
+| `/tourism` | ✅ 200 | 383ms | ✅ | ✅ | — | Clean |
+| `/traffic` | ✅ 200 | 802ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
+| `/transport` | ✅ 200 | 349ms | ✅ | ✅ | — | Clean |
+| `/visakhapatnam` | ✅ 200 | 303ms | ✅ | ✅ | — | ⚠️ Missing rel='canonical' tag |
+| `/volunteers` | ✅ 200 | 325ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
+| `/water` | ✅ 200 | 365ms | ✅ | ✅ | — | Clean |
+| `/water-bill` | ✅ 200 | 358ms | ✅ | ✅ | — | ⚠️ Description is brief (<50 chars) |
+| `/water-quality` | ✅ 200 | 336ms | ✅ | ✅ | — | Clean |
 
 ---
 *Report autonomously compiled by OpenSEO Agent for Vizag.live.*
