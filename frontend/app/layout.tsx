@@ -27,7 +27,9 @@ export const metadata: Metadata = {
     default: "Vizag.live | Visakhapatnam rates, alerts, news and civic services",
     template: "%s | Vizag.live",
   },
-  description: "Hyper-local dashboard for Visakhapatnam: gold, fuel and mandi prices, official weather and disaster alerts, local news, transport and civic services. Not an official government website.",
+  description: "Visakhapatnam dashboard: gold, fuel and mandi prices, official weather and disaster alerts, local news and civic services. Not a government website.",
+  // './' resolves against each page's own URL, so pages without their own canonical (e.g. the client-side home page) still get a self-referencing one.
+  alternates: { canonical: "./" },
   manifest: "/manifest.json",
   other: { "google-adsense-account": ADSENSE_CLIENT },
   appleWebApp: {

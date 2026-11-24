@@ -49,6 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/water-quality',
     '/privacy',
     '/sources',
+    '/schools',
+    '/advertise',
     // High-Intent Programmatic Ward & Area Routes
     '/gajuwaka',
     '/madhurawada',

@@ -7,6 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${areaName} News & Local Updates | Vizag.live`,
     description: `Get real-time civic updates, water timings, power alerts, and local news for ${areaName}, Vizag. Pulse-monitored hyper-local intelligence.`,
+    alternates: { canonical: `https://www.vizag.live/${slug}` },
     openGraph: {
       title: `${areaName} Local Command Center`,
       description: `Live civic dashboard for ${areaName} citizens.`,
@@ -31,5 +32,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <DistrictDashboard slug={slug} />;
+  const areaName = slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `${areaName} News & Local Updates`,
+    url: `https://www.vizag.live/${slug}`,
+    about: { '@type': 'Place', name: `${areaName}, Visakhapatnam` },
+    isPartOf: { '@type': 'WebSite', name: 'Vizag.live', url: 'https://www.vizag.live' },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Vizag.live', item: 'https://www.vizag.live' },
+        { '@type': 'ListItem', position: 2, name: areaName, item: `https://www.vizag.live/${slug}` },
+      ],
+    },
+  };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <DistrictDashboard slug={slug} />
+    </>
+  );
 }
