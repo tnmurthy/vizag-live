@@ -1,5 +1,5 @@
 # 🌐 Vizag.live Autonomous SEO & AEO Health Audit
-**Generated:** 2026-12-02T19:57:10.888208+00:00  
+**Generated:** 2026-12-03T23:36:17.269873+00:00  
 **Target Host:** `https://www.vizag.live`  
 **Overall SEO Score:** `100%` | **AEO Discovery Score:** `100%`
 
@@ -26,63 +26,63 @@
 ## 4. Route Health Breakdown
 | Route | Status | Res Time | Title | Description | Schema LD | Issues / Warnings |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `/` | ✅ 200 | 13ms | ✅ | ✅ | ✅ (WebSite) | Clean |
-| `/advertise` | ✅ 200 | 325ms | ✅ | ✅ | — | Clean |
-| `/ai-assistant` | ✅ 200 | 355ms | ✅ | ✅ | — | Clean |
-| `/anakapalle` | ✅ 200 | 1277ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/aqi` | ✅ 200 | 243ms | ✅ | ✅ | — | Clean |
-| `/auto-nagar` | ✅ 200 | 472ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/beach-safety` | ✅ 200 | 12ms | ✅ | ✅ | — | Clean |
-| `/bheemili` | ✅ 200 | 256ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/budget` | ✅ 200 | 379ms | ✅ | ✅ | — | Clean |
-| `/bus-tracker` | ✅ 200 | 250ms | ✅ | ✅ | — | Clean |
-| `/businesses` | ✅ 200 | 268ms | ✅ | ✅ | — | Clean |
-| `/certificates` | ✅ 200 | 309ms | ✅ | ✅ | — | Clean |
-| `/councillors` | ✅ 200 | 296ms | ✅ | ✅ | — | Clean |
-| `/court` | ✅ 200 | 285ms | ✅ | ✅ | — | Clean |
-| `/fare-calculator` | ✅ 200 | 267ms | ✅ | ✅ | — | Clean |
-| `/farmers` | ✅ 200 | 315ms | ✅ | ✅ | — | Clean |
-| `/gajuwaka` | ✅ 200 | 424ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/hospitals` | ✅ 200 | 287ms | ✅ | ✅ | — | Clean |
-| `/jobs` | ✅ 200 | 274ms | ✅ | ✅ | — | Clean |
-| `/kurmannapalem` | ✅ 200 | 275ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/labour-rates` | ✅ 200 | 14ms | ✅ | ✅ | — | Clean |
-| `/madhurawada` | ✅ 200 | 241ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/market-rates` | ✅ 200 | 265ms | ✅ | ✅ | — | Clean |
-| `/mvp-colony` | ✅ 200 | 417ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/news` | ✅ 200 | 254ms | ✅ | ✅ | ✅ (CollectionPage) | Clean |
-| `/noc` | ✅ 200 | 307ms | ✅ | ✅ | — | Clean |
-| `/notices` | ✅ 200 | 291ms | ✅ | ✅ | — | Clean |
-| `/panchang` | ✅ 200 | 250ms | ✅ | ✅ | — | Clean |
-| `/participate` | ✅ 200 | 497ms | ✅ | ✅ | — | Clean |
-| `/pendurthi` | ✅ 200 | 453ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/pharmacy` | ✅ 200 | 300ms | ✅ | ✅ | — | Clean |
-| `/pollution` | ✅ 200 | 297ms | ✅ | ✅ | — | Clean |
-| `/port` | ✅ 200 | 448ms | ✅ | ✅ | — | Clean |
-| `/power` | ✅ 200 | 293ms | ✅ | ✅ | — | Clean |
-| `/privacy` | ✅ 200 | 242ms | ✅ | ✅ | — | Clean |
-| `/property-tax` | ✅ 200 | 293ms | ✅ | ✅ | — | Clean |
-| `/public-works` | ✅ 200 | 273ms | ✅ | ✅ | — | Clean |
-| `/report` | ✅ 200 | 289ms | ✅ | ✅ | — | Clean |
-| `/representatives` | ✅ 200 | 314ms | ✅ | ✅ | — | Clean |
-| `/rti` | ✅ 200 | 317ms | ✅ | ✅ | — | Clean |
-| `/rushikonda` | ✅ 200 | 498ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/schemes` | ✅ 200 | 302ms | ✅ | ✅ | — | Clean |
-| `/schools` | ✅ 200 | 254ms | ✅ | ✅ | — | Clean |
-| `/seethammadhara` | ✅ 200 | 455ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/sos` | ✅ 200 | 333ms | ✅ | ✅ | — | Clean |
-| `/sources` | ✅ 200 | 274ms | ✅ | ✅ | — | Clean |
-| `/tech-pulse` | ✅ 200 | 286ms | ✅ | ✅ | — | Clean |
-| `/tenders` | ✅ 200 | 303ms | ✅ | ✅ | — | Clean |
-| `/tidal` | ✅ 200 | 286ms | ✅ | ✅ | — | Clean |
-| `/tourism` | ✅ 200 | 304ms | ✅ | ✅ | — | Clean |
-| `/traffic` | ✅ 200 | 282ms | ✅ | ✅ | — | Clean |
-| `/transport` | ✅ 200 | 304ms | ✅ | ✅ | — | Clean |
-| `/visakhapatnam` | ✅ 200 | 440ms | ✅ | ✅ | ✅ (WebPage) | Clean |
-| `/volunteers` | ✅ 200 | 13ms | ✅ | ✅ | — | Clean |
-| `/water` | ✅ 200 | 306ms | ✅ | ✅ | — | Clean |
-| `/water-bill` | ✅ 200 | 262ms | ✅ | ✅ | — | Clean |
-| `/water-quality` | ✅ 200 | 290ms | ✅ | ✅ | — | Clean |
+| `/` | ✅ 200 | 51ms | ✅ | ✅ | ✅ (WebSite) | Clean |
+| `/advertise` | ✅ 200 | 54ms | ✅ | ✅ | — | Clean |
+| `/ai-assistant` | ✅ 200 | 48ms | ✅ | ✅ | — | Clean |
+| `/anakapalle` | ✅ 200 | 1138ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/aqi` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/auto-nagar` | ✅ 200 | 301ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/beach-safety` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/bheemili` | ✅ 200 | 439ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/budget` | ✅ 200 | 43ms | ✅ | ✅ | — | Clean |
+| `/bus-tracker` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/businesses` | ✅ 200 | 44ms | ✅ | ✅ | — | Clean |
+| `/certificates` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/councillors` | ✅ 200 | 45ms | ✅ | ✅ | — | Clean |
+| `/court` | ✅ 200 | 44ms | ✅ | ✅ | — | Clean |
+| `/fare-calculator` | ✅ 200 | 46ms | ✅ | ✅ | — | Clean |
+| `/farmers` | ✅ 200 | 66ms | ✅ | ✅ | — | Clean |
+| `/gajuwaka` | ✅ 200 | 270ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/hospitals` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/jobs` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/kurmannapalem` | ✅ 200 | 433ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/labour-rates` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/madhurawada` | ✅ 200 | 447ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/market-rates` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/mvp-colony` | ✅ 200 | 268ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/news` | ✅ 200 | 39ms | ✅ | ✅ | ✅ (CollectionPage) | Clean |
+| `/noc` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/notices` | ✅ 200 | 56ms | ✅ | ✅ | — | Clean |
+| `/panchang` | ✅ 200 | 43ms | ✅ | ✅ | — | Clean |
+| `/participate` | ✅ 200 | 44ms | ✅ | ✅ | — | Clean |
+| `/pendurthi` | ✅ 200 | 465ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/pharmacy` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/pollution` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/port` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/power` | ✅ 200 | 41ms | ✅ | ✅ | — | Clean |
+| `/privacy` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/property-tax` | ✅ 200 | 49ms | ✅ | ✅ | — | Clean |
+| `/public-works` | ✅ 200 | 38ms | ✅ | ✅ | — | Clean |
+| `/report` | ✅ 200 | 44ms | ✅ | ✅ | — | Clean |
+| `/representatives` | ✅ 200 | 45ms | ✅ | ✅ | — | Clean |
+| `/rti` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/rushikonda` | ✅ 200 | 267ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/schemes` | ✅ 200 | 44ms | ✅ | ✅ | — | Clean |
+| `/schools` | ✅ 200 | 47ms | ✅ | ✅ | — | Clean |
+| `/seethammadhara` | ✅ 200 | 260ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/sos` | ✅ 200 | 44ms | ✅ | ✅ | — | Clean |
+| `/sources` | ✅ 200 | 41ms | ✅ | ✅ | — | Clean |
+| `/tech-pulse` | ✅ 200 | 41ms | ✅ | ✅ | — | Clean |
+| `/tenders` | ✅ 200 | 38ms | ✅ | ✅ | — | Clean |
+| `/tidal` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/tourism` | ✅ 200 | 43ms | ✅ | ✅ | — | Clean |
+| `/traffic` | ✅ 200 | 43ms | ✅ | ✅ | — | Clean |
+| `/transport` | ✅ 200 | 64ms | ✅ | ✅ | — | Clean |
+| `/visakhapatnam` | ✅ 200 | 436ms | ✅ | ✅ | ✅ (WebPage) | Clean |
+| `/volunteers` | ✅ 200 | 44ms | ✅ | ✅ | — | Clean |
+| `/water` | ✅ 200 | 39ms | ✅ | ✅ | — | Clean |
+| `/water-bill` | ✅ 200 | 40ms | ✅ | ✅ | — | Clean |
+| `/water-quality` | ✅ 200 | 45ms | ✅ | ✅ | — | Clean |
 
 ---
 *Report autonomously compiled by OpenSEO Agent for Vizag.live.*
