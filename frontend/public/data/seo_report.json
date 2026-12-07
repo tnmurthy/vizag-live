@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T05:40:39.079711+00:00",
+    "generated_at": "2026-12-07T06:01:54.402088+00:00",
     "base_url": "https://www.vizag.live",
     "agent": "VizagLive Autonomous OpenSEO Agent v2.0",
     "total_routes_checked": 57,
@@ -163,7 +163,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 14
+      "response_time_ms": 30
     },
     {
       "route": "/advertise",
@@ -182,7 +182,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 285
+      "response_time_ms": 320
     },
     {
       "route": "/ai-assistant",
@@ -201,7 +201,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 261
+      "response_time_ms": 299
     },
     {
       "route": "/anakapalle",
@@ -222,7 +222,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 962
+      "response_time_ms": 1208
     },
     {
       "route": "/aqi",
@@ -241,7 +241,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 304
+      "response_time_ms": 347
     },
     {
       "route": "/auto-nagar",
@@ -262,7 +262,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 432
+      "response_time_ms": 445
     },
     {
       "route": "/beach-safety",
@@ -281,7 +281,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 262
+      "response_time_ms": 306
     },
     {
       "route": "/bheemili",
@@ -302,7 +302,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 421
+      "response_time_ms": 424
     },
     {
       "route": "/budget",
@@ -321,7 +321,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 289
+      "response_time_ms": 286
     },
     {
       "route": "/bus-tracker",
@@ -340,7 +340,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 325
+      "response_time_ms": 280
     },
     {
       "route": "/businesses",
@@ -359,7 +359,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 280
+      "response_time_ms": 283
     },
     {
       "route": "/certificates",
@@ -378,7 +378,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 264
+      "response_time_ms": 267
     },
     {
       "route": "/councillors",
@@ -397,7 +397,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 18
+      "response_time_ms": 266
     },
     {
       "route": "/court",
@@ -416,7 +416,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 354
+      "response_time_ms": 518
     },
     {
       "route": "/fare-calculator",
@@ -435,7 +435,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 320
+      "response_time_ms": 278
     },
     {
       "route": "/farmers",
@@ -454,7 +454,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 296
+      "response_time_ms": 303
     },
     {
       "route": "/gajuwaka",
@@ -475,7 +475,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 495
+      "response_time_ms": 429
     },
     {
       "route": "/hospitals",
@@ -513,7 +513,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 316
+      "response_time_ms": 261
     },
     {
       "route": "/kurmannapalem",
@@ -534,7 +534,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 413
+      "response_time_ms": 277
     },
     {
       "route": "/labour-rates",
@@ -553,7 +553,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 290
+      "response_time_ms": 286
     },
     {
       "route": "/madhurawada",
@@ -574,7 +574,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 242
+      "response_time_ms": 419
     },
     {
       "route": "/market-rates",
@@ -593,7 +593,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 330
+      "response_time_ms": 235
     },
     {
       "route": "/mvp-colony",
@@ -614,7 +614,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 410
+      "response_time_ms": 414
     },
     {
       "route": "/news",
@@ -635,7 +635,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 272
+      "response_time_ms": 258
     },
     {
       "route": "/noc",
@@ -654,7 +654,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 261
+      "response_time_ms": 295
     },
     {
       "route": "/notices",
@@ -673,7 +673,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 296
+      "response_time_ms": 336
     },
     {
       "route": "/panchang",
@@ -692,7 +692,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 269
+      "response_time_ms": 18
     },
     {
       "route": "/participate",
@@ -711,7 +711,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 326
+      "response_time_ms": 338
     },
     {
       "route": "/pendurthi",
@@ -732,7 +732,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 508
+      "response_time_ms": 510
     },
     {
       "route": "/pharmacy",
@@ -751,7 +751,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 344
+      "response_time_ms": 278
     },
     {
       "route": "/pollution",
@@ -770,7 +770,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 269
+      "response_time_ms": 291
     },
     {
       "route": "/port",
@@ -789,7 +789,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 250
+      "response_time_ms": 298
     },
     {
       "route": "/power",
@@ -808,7 +808,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 11
+      "response_time_ms": 16
     },
     {
       "route": "/privacy",
@@ -827,7 +827,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 275
+      "response_time_ms": 343
     },
     {
       "route": "/property-tax",
@@ -846,7 +846,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 316
+      "response_time_ms": 250
     },
     {
       "route": "/public-works",
@@ -865,7 +865,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 252
+      "response_time_ms": 344
     },
     {
       "route": "/report",
@@ -884,7 +884,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 260
+      "response_time_ms": 270
     },
     {
       "route": "/representatives",
@@ -903,7 +903,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 273
+      "response_time_ms": 257
     },
     {
       "route": "/rti",
@@ -922,7 +922,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 280
+      "response_time_ms": 297
     },
     {
       "route": "/rushikonda",
@@ -943,7 +943,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 437
+      "response_time_ms": 517
     },
     {
       "route": "/schemes",
@@ -962,7 +962,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 236
+      "response_time_ms": 354
     },
     {
       "route": "/schools",
@@ -981,7 +981,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 279
+      "response_time_ms": 278
     },
     {
       "route": "/seethammadhara",
@@ -1002,7 +1002,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 428
+      "response_time_ms": 496
     },
     {
       "route": "/sos",
@@ -1021,7 +1021,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 271
+      "response_time_ms": 262
     },
     {
       "route": "/sources",
@@ -1040,7 +1040,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 335
+      "response_time_ms": 285
     },
     {
       "route": "/tech-pulse",
@@ -1059,7 +1059,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 367
+      "response_time_ms": 422
     },
     {
       "route": "/tenders",
@@ -1078,7 +1078,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 266
+      "response_time_ms": 314
     },
     {
       "route": "/tidal",
@@ -1097,7 +1097,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 282
+      "response_time_ms": 267
     },
     {
       "route": "/tourism",
@@ -1116,7 +1116,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 279
+      "response_time_ms": 308
     },
     {
       "route": "/traffic",
@@ -1135,7 +1135,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 333
+      "response_time_ms": 303
     },
     {
       "route": "/transport",
@@ -1154,7 +1154,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 270
+      "response_time_ms": 291
     },
     {
       "route": "/visakhapatnam",
@@ -1175,7 +1175,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 411
+      "response_time_ms": 443
     },
     {
       "route": "/volunteers",
@@ -1194,7 +1194,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 238
+      "response_time_ms": 317
     },
     {
       "route": "/water",
@@ -1213,7 +1213,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 14
+      "response_time_ms": 312
     },
     {
       "route": "/water-bill",
@@ -1232,7 +1232,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 259
+      "response_time_ms": 288
     },
     {
       "route": "/water-quality",
@@ -1251,7 +1251,7 @@
       "issues": [],
       "warnings": [],
       "passed": true,
-      "response_time_ms": 13
+      "response_time_ms": 295
     }
   ]
 }
